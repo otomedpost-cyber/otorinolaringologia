@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Средние отиты — Интерактивный справочник оториноларинголога (otitis-media-handbook)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Светлая клиническая палитра и типографика Inter */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --border-subtle: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent-blue: #1d4ed8;
+      --accent-teal: #0f766e;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      overflow-x: clip;
+    }
+
+    /* Прокрутка широких таблиц */
+    .table-wrap::-webkit-scrollbar {
+      height: 7px;
+    }
+    .table-wrap::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .table-wrap::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .table-wrap::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Выделение выбранной нозологической формы в таблицах */
+    .row-selected {
+      background-color: #eff6ff !important;
+      box-shadow: inset 4px 0 0 #1d4ed8;
+    }
+    .row-selected td:first-child {
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    /* Подсветка совпадений при поиске */
+    mark.search-hit {
+      background-color: #fef08a;
+      color: #0f172a;
+      padding: 0 2px;
+      border-radius: 4px;
+    }
+
+    section[data-section].section-hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ВЕРХНЯЯ ПАНЕЛЬ НАВИГАЦИИ И ИНСТРУМЕНТЫ GITHUB -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="py-3 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+        <!-- Заголовок и метаданные репозитория -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-blue-700 text-white flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3a7 7 0 0 0-7 7c0 2.5 1.2 4.2 2.4 5.6.9 1 1.6 2.1 1.6 3.4a3 3 0 0 0 6 0c0-1.5.8-2.7 2-3.8A7.5 7.5 0 0 0 18 10a6 6 0 0 0-6-7Z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 10a2 2 0 1 1 3 1.7c-.6.4-1 1-1 1.8" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-semibold uppercase tracking-wider text-teal-700 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-full">
+                Оториноларингология
+              </span>
+              <span class="text-xs font-mono text-slate-600 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full">
+                otitis-media-handbook
+              </span>
+            </div>
+            <h1 class="text-base sm:text-xl font-bold text-slate-900 truncate mt-0.5">
+              Средние отиты — Клинический справочник
+            </h1>
+          </div>
+        </div>
+
+        <!-- Поиск + кнопки копирования кода и скачивания index.html -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <div class="relative flex-1 sm:w-72 lg:w-80">
+            <label for="globalSearchInput" class="sr-only">Поиск по справочнику</label>
+            <div class="relative flex items-center">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35" />
+              </svg>
+              <input
+                id="globalSearchInput"
+                type="search"
+                placeholder="Поиск: Козлов, Стратиева, КТ, парацентез..."
+                class="w-full pl-9 pr-14 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+              />
+              <button
+                id="clearSearchBtn"
+                type="button"
+                class="hidden absolute right-2 px-2 py-1 text-xs font-medium text-slate-600 hover:text-slate-900 bg-slate-200/80 hover:bg-slate-200 rounded-lg transition"
+              >
+                Сброс
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              id="copyCodeBtn"
+              type="button"
+              class="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 flex items-center gap-1.5 transition"
+            >
+              <svg class="w-4 h-4 text-blue-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span id="copyCodeLabel">Копировать код</span>
+            </button>
+            <button
+              id="downloadHtmlBtn"
+              type="button"
+              class="px-3 py-2 text-xs font-semibold rounded-xl bg-blue-700 hover:bg-blue-800 text-white flex items-center gap-1.5 transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+              </svg>
+              <span>Скачать index.html</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Строка статуса поиска / уведомлений -->
+      <div id="statusBanner" class="hidden mb-2 px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900 flex items-center justify-between gap-2">
+        <span id="statusBannerText"></span>
+        <button id="closeBannerBtn" type="button" class="text-blue-700 hover:text-blue-950 font-semibold">Закрыть</button>
+      </div>
+
+      <!-- Навигация по разделам -->
+      <nav aria-label="Разделы справочника" class="flex items-center gap-1.5 overflow-x-auto pb-2.5 pt-0.5">
+        <button data-nav-tab="all" class="nav-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-blue-700 text-white transition">
+          Все разделы
+        </button>
+        <button data-nav-tab="classification" class="nav-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+          1. Классификация
+        </button>
+        <button data-nav-tab="forms-detail" class="nav-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+          2. Подробно по формам
+        </button>
+        <button data-nav-tab="examination" class="nav-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+          3. Обследование
+        </button>
+        <button data-nav-tab="differential" class="nav-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+          4. Дифдиагностика и жалобы
+        </button>
+        <button data-nav-tab="treatment" class="nav-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+          5. Тактика лечения
+        </button>
+        <button data-nav-tab="cases" class="nav-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+          6. Задачи и красные флаги
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ОСНОВНОЙ КОНТЕНТ -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-6 space-y-8">
+
+    <!-- СЕЛЕКТОР НОЗОЛОГИЧЕСКИХ ФОРМ -->
+    <section aria-labelledby="selectorHeading" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-blue-700">Интерактивный селектор форм</span>
+          <h2 id="selectorHeading" class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">
+            Выберите нозологическую форму среднего отита
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Выбор формы обновляет сводную карточку и подсвечивает соответствующие строки в таблицах обследования, дифдиагностики и лечения.
+          </p>
+        </div>
+        <button
+          id="clearFormFocusBtn"
+          type="button"
+          class="px-3 py-1.5 text-xs font-medium rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 self-start lg:self-auto transition"
+        >
+          Показать все формы без выделения
+        </button>
+      </div>
+
+      <div id="formSelectorButtons" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-2.5 mb-5"></div>
+      <div id="activeFormCard" class="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 sm:p-5 transition"></div>
+    </section>
+
+    <!-- РАЗДЕЛ 1: КЛАССИФИКАЦИЯ -->
+    <section id="section-classification" data-section="classification" class="searchable-block bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-6">
+      <div class="border-b border-slate-100 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Раздел 1</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Классификация средних отитов</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Систематизация по длительности, преимущественной локализации в полостях среднего уха, стадиям и клиническим формам.
+          </p>
+        </div>
+        <span class="text-xs font-mono text-slate-600 bg-slate-100 px-3 py-1 rounded-full self-start sm:self-auto">
+          GitHub: otitis-media-handbook
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+          <h3 class="font-bold text-sm uppercase tracking-wide text-blue-800 mb-2">
+            Длительность, характер воспаления и целостность перепонки
+          </h3>
+          <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
+            <li><strong>По длительности:</strong> острые и хронические процессы.</li>
+            <li><strong>По характеру воспаления и стадиям:</strong> катаральные, серозные и гнойные формы.</li>
+            <li><strong>По перфорации:</strong> перфоративные и неперфоративные варианты (в том числе при формах острого воспаления среднего уха).</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+          <h3 class="font-bold text-sm uppercase tracking-wide text-teal-800 mb-2">
+            Преимущественная локализация в полостях среднего уха
+          </h3>
+          <p class="text-xs text-slate-600 mb-2">
+            Воспаление способно распространяться на все три отдела среднего уха (барабанная полость, слуховая труба, клетки сосцевидного отростка), но нозологию определяют по преимущественному поражению:
+          </p>
+          <ul class="space-y-1.5 text-sm text-slate-700 list-disc pl-5">
+            <li><strong>Барабанная полость:</strong> острый средний отит (ОСО).</li>
+            <li><strong>Слуховая труба:</strong> евстахиит / тубоотит.</li>
+            <li><strong>Сосцевидный отросток:</strong> мастоидит.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- ОСО -->
+        <div class="rounded-2xl border border-slate-200 p-4 bg-white space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-bold text-slate-900 text-base">Острый средний отит (ОСО)</h3>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Острый</span>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-slate-800 mb-1">Стадии течения:</p>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-1 list-disc pl-4">
+              <li><strong>I — доперфоративная</strong> (катаральный / простой неперфоративный; далее гнойный доперфоративный);</li>
+              <li><strong>II — перфоративная</strong> (гнойный перфоративный);</li>
+              <li><strong>III — репаративная</strong> (I–III периоды).</li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-slate-800 mb-1">Формы по М.Я. Козлову (5 форм):</p>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-1 list-disc pl-4">
+              <li>явный острый средний отит;</li>
+              <li>латентный острый средний отит;</li>
+              <li>экссудативно-аллергический рецидивирующий средний отит;</li>
+              <li>острый средний отит при инфекционных болезнях;</li>
+              <li>травматический острый средний отит.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Евстахиит и ЭСО -->
+        <div class="rounded-2xl border border-slate-200 p-4 bg-white space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-bold text-slate-900 text-base">Евстахиит и ЭСО</h3>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200">Тубарный блок</span>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-slate-800 mb-1">Евстахиит (тубоотит):</p>
+            <p class="text-xs sm:text-sm text-slate-700">
+              Воспаление и отёк слизистой оболочки слуховой трубы с нарушением дренажной и вентиляционной функций, снижением давления («вакуум») и транссудацией.
+            </p>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-slate-800 mb-1">Экссудативный средний отит (по О.В. Стратиевой и соавт.):</p>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-1 list-disc pl-4">
+              <li><strong>I стадия — начальная экссудативная</strong> (катаральная);</li>
+              <li><strong>II стадия — секреторная</strong> (серозный, мукоидный секрет);</li>
+              <li><strong>III стадия — дегенеративная</strong> (адгезивный процесс).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Хронический средний отит -->
+        <div class="rounded-2xl border border-slate-200 p-4 bg-white space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-bold text-slate-900 text-base">Хронический средний отит</h3>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-300">Хронический</span>
+          </div>
+          <p class="text-xs text-slate-600">
+            Ключевой морфологический критерий разграничения — наличие <strong>кариеса (деструкции) кости</strong>:
+          </p>
+          <ul class="text-xs sm:text-sm text-slate-700 space-y-2 list-disc pl-4">
+            <li>
+              <strong>Мезотимпанит (хронический туботимпанальный):</strong> поражение преимущественно слизистой оболочки без кариеса кости; стойкая <em>центральная (некраевая)</em> перфорация в натянутой части (<em>pars tensa</em>), при зондировании аттика стенки гладкие.
+            </li>
+            <li>
+              <strong>Эпитимпанит (хронический эпитимпаноантральный):</strong> воспаление слизистой с <em>деструкцией/кариесом кости</em> (аттик, антрум, клетки сосцевидного отростка) и в большинстве случаев формированием <em>холестеатомы</em>; стойкая <em>краевая</em> перфорация в верхних отделах / ненатянутой (шрапнелловой) мембране, возможны грануляции и полипы.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 2: ПОДРОБНЫЕ АККОРДЕОНЫ ПО КАЖДОЙ ФОРМЕ -->
+    <section id="section-forms-detail" data-section="forms-detail" class="searchable-block bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-5">
+      <div class="border-b border-slate-100 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Раздел 2</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Подробные клинические карточки по каждой форме</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Жалобы и анамнез, отоскопия / отомикроскопия / зондирование, функциональные и дополнительные методы, а также тактика лечения.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="openAllAccordionsBtn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition">
+            Раскрыть все
+          </button>
+          <button id="closeAllAccordionsBtn" type="button" class="px-3 py-1.5 text-xs font-medium rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Свернуть все
+          </button>
+        </div>
+      </div>
+
+      <div id="formsAccordionContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- РАЗДЕЛ 3: СВОДНАЯ ТАБЛИЦА ОБСЛЕДОВАНИЯ -->
+    <section id="section-examination" data-section="examination" class="searchable-block bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-5">
+      <div class="border-b border-slate-100 pb-4 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Раздел 3</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Сводная таблица параметров обследования</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Пустые ячейки указывают на то, что метод не является рутинным или не требуется в базовом алгоритме при данной форме.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5" id="examColFilterGroup" role="group" aria-label="Фильтр по методам обследования">
+          <button data-exam-col="all" class="exam-col-btn px-3 py-1.5 text-xs font-semibold rounded-xl bg-blue-700 text-white transition">Все столбцы</button>
+          <button data-exam-col="anamnesis" class="exam-col-btn px-3 py-1.5 text-xs font-medium rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Жалобы и анамнез</button>
+          <button data-exam-col="otoscopy" class="exam-col-btn px-3 py-1.5 text-xs font-medium rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Отоскопия / зонд</button>
+          <button data-exam-col="hearing" class="exam-col-btn px-3 py-1.5 text-xs font-medium rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Слух, труба, импеданс</button>
+          <button data-exam-col="lab" class="exam-col-btn px-3 py-1.5 text-xs font-medium rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Лаборатория / посев</button>
+          <button data-exam-col="imaging" class="exam-col-btn px-3 py-1.5 text-xs font-medium rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Рентген / КТ / МРТ</button>
+        </div>
+      </div>
+
+      <div class="table-wrap overflow-x-auto rounded-xl border border-slate-200">
+        <table id="examMatrixTable" class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-slate-900 text-white">
+              <th class="p-3 font-semibold min-w-[175px] sticky left-0 bg-slate-900 z-10">Форма</th>
+              <th data-col="anamnesis" class="p-3 font-semibold min-w-[205px]">Жалобы и анамнез</th>
+              <th data-col="otoscopy" class="p-3 font-semibold min-w-[225px]">Отоскопия / микроскопия / зондирование</th>
+              <th data-col="hearing" class="p-3 font-semibold min-w-[215px]">Слух, пробы трубы, тимпанометрия, ОАЭ</th>
+              <th data-col="lab" class="p-3 font-semibold min-w-[180px]">ОАК / ОАМ / бакпосев</th>
+              <th data-col="imaging" class="p-3 font-semibold min-w-[225px]">Рентген / КТ / МРТ височных костей и мозга</th>
+            </tr>
+          </thead>
+          <tbody id="examMatrixBody" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 4: ДИФФЕРЕНЦИАЛЬНАЯ ДИАГНОСТИКА И РАЗНИЦА ЖАЛОБ -->
+    <section id="section-differential" data-section="differential" class="searchable-block bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-5">
+      <div class="border-b border-slate-100 pb-4 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Раздел 4</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Дифференциальная диагностика и разница жалоб</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Сравнение симптомов, отоскопических и отомикроскопических признаков, а также отличий от наружного отита и фурункула.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5" id="symptomFilterGroup" role="group" aria-label="Фильтр по признакам">
+          <button data-symptom-filter="all" class="symptom-filter-btn px-3 py-1.5 text-xs font-semibold rounded-xl bg-teal-700 text-white transition">Все признаки</button>
+          <button data-symptom-filter="pain" class="symptom-filter-btn px-3 py-1.5 text-xs font-medium rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Боль и локализация</button>
+          <button data-symptom-filter="hearing" class="symptom-filter-btn px-3 py-1.5 text-xs font-medium rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Слух, шум, оторея</button>
+          <button data-symptom-filter="otoscopy" class="symptom-filter-btn px-3 py-1.5 text-xs font-medium rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Отоскопия / перепонка</button>
+          <button data-symptom-filter="keyDiff" class="symptom-filter-btn px-3 py-1.5 text-xs font-medium rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Ключевые отличия</button>
+        </div>
+      </div>
+
+      <div class="table-wrap overflow-x-auto rounded-xl border border-slate-200">
+        <table id="diffTable" class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-slate-900 text-white">
+              <th class="p-3 font-semibold min-w-[175px] sticky left-0 bg-slate-900 z-10">Форма</th>
+              <th data-diff-col="pain" class="p-3 font-semibold min-w-[215px]">Боль и локализация</th>
+              <th data-diff-col="hearing" class="p-3 font-semibold min-w-[205px]">Слух, шум и отделяемое</th>
+              <th data-diff-col="otoscopy" class="p-3 font-semibold min-w-[230px]">Отоскопия / перепонка</th>
+              <th data-diff-col="keyDiff" class="p-3 font-semibold min-w-[240px]">Ключевые отличия</th>
+            </tr>
+          </thead>
+          <tbody id="diffTableBody" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+          <h3 class="font-bold text-slate-900 text-sm mb-1.5">Среднее ухо vs Наружный отит</h3>
+          <p class="text-xs sm:text-sm text-slate-700">
+            При ОСО первичен процесс в барабанной полости, боль глубокая пульсирующая/колющая/ноющая/сверлящая с иррадиацией и снижением слуха. При наружном отите боль усиливается при надавливании на козелок, потягивании за ушную раковину и жевании, а слух существенно не нарушен (если нет обтурации прохода).
+          </p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+          <h3 class="font-bold text-slate-900 text-sm mb-1.5">Мастоидит vs Фурункул задней стенки</h3>
+          <p class="text-xs sm:text-sm text-slate-700">
+            При фурункуле боль при нажатии на козелок, жевании и потягивании ушной раковины, сужение в перепончато-хрящевом отделе, слух обычно сохранён. При мастоидите — боль при пальпации/перкуссии сосцевидного отростка, нависание верхнезадней стенки в <em>костном</em> отделе, снижение слуха.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 5: ТАКТИКА ЛЕЧЕНИЯ -->
+    <section id="section-treatment" data-section="treatment" class="searchable-block bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-5">
+      <div class="border-b border-slate-100 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Раздел 5</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Матрица тактики лечения при каждом виде среднего отита</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Режим и госпитализация, местная терапия (сосудосуживающие в нос, транстубарное введение, туалет уха без ототоксичности), системная терапия, физиотерапия и хирургия.
+        </p>
+      </div>
+
+      <div class="table-wrap overflow-x-auto rounded-xl border border-slate-200">
+        <table id="treatmentTable" class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-slate-900 text-white">
+              <th class="p-3 font-semibold min-w-[175px] sticky left-0 bg-slate-900 z-10">Вид отита</th>
+              <th class="p-3 font-semibold min-w-[180px]">Режим / госпитализация</th>
+              <th class="p-3 font-semibold min-w-[225px]">Местная терапия</th>
+              <th class="p-3 font-semibold min-w-[205px]">Системная терапия</th>
+              <th class="p-3 font-semibold min-w-[195px]">Физиотерапия и прочее</th>
+              <th class="p-3 font-semibold min-w-[215px]">Хирургия / вмешательства</th>
+            </tr>
+          </thead>
+          <tbody id="treatmentTableBody" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 6: СИТУАЦИОННЫЕ ЗАДАЧИ И КРАСНЫЕ ФЛАГИ -->
+    <section id="section-cases" data-section="cases" class="searchable-block bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-6">
+      <div class="border-b border-slate-100 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Раздел 6</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">Ситуационные задачи с пошаговой проверкой и «красные флаги»</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Выберите предполагаемую форму или поэтапно проверьте своё решение (1. Форма и патогенез → 2. Дифдиагноз и обследование → 3. Тактика лечения).
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="expandAllCasesBtn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition">
+            Открыть все этапы
+          </button>
+          <button id="collapseAllCasesBtn" type="button" class="px-3 py-1.5 text-xs font-medium rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Скрыть все этапы
+          </button>
+        </div>
+      </div>
+
+      <div id="casesContainer" class="space-y-4"></div>
+
+      <!-- ЧЕК-ЛИСТ КРАСНЫХ ФЛАГОВ -->
+      <div class="rounded-2xl border-2 border-red-200 bg-red-50/50 p-4 sm:p-5 space-y-3">
+        <div class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86 18.2 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-red-950 text-base sm:text-lg">
+              Чек-лист «красных флагов»: показания к экстренной госпитализации и операции
+            </h3>
+            <p class="text-xs sm:text-sm text-red-900/80 mt-0.5">
+              Отмечайте выявленные симптомы — при их наличии требуются срочная госпитализация, профильная визуализация (КТ/МРТ, при показаниях с контрастом) и хирургическое решение.
+            </p>
+          </div>
+        </div>
+
+        <div id="redFlagsChecklist" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1"></div>
+
+        <div id="redFlagsStatusBar" class="rounded-xl bg-white border border-red-200 px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
+          <span id="redFlagsCountText" class="font-semibold text-slate-800">Отмечено признаков: 0 из 8</span>
+          <span id="redFlagsAdviceText" class="text-slate-600">Тревожные признаки осложнений не отмечены.</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 mt-10">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Оториноларингология • Справочник по средним отитам (otitis-media-handbook)</span>
+      <span>Единый файл HTML/CSS/JS • Готов к размещению как index.html на GitHub</span>
+    </div>
+  </footer>
+
+  <script>
+    const OTITIS_FORMS = [
+      {
+        id: 'aso',
+        shortName: 'Острый средний отит',
+        badge: 'Барабанная полость',
+        duration: 'Острый процесс',
+        localization: 'Преимущественно барабанная полость (воспаление может распространяться на все три отдела среднего уха)',
+        summary: 'Острое воспаление среднего уха: доперфоративная (катаральный / простой неперфоративный; далее гнойный доперфоративный), перфоративная и репаративная (I–III периоды) стадии; 5 форм по М.Я. Козлову.',
+        classificationDetail: 'Стадии: I — доперфоративная (катаральный / простой неперфоративный; гнойный доперфоративный), II — перфоративная (гнойный перфоративный), III — репаративная (I–III периоды). По М.Я. Козлову: явный, латентный, экссудативно-аллергический рецидивирующий, при инфекционных заболеваниях, травматический.',
+        complaints: 'Боль в глубине уха (пульсирующая, ноющая, колющая, сверлящая), иррадиация в висок, темя, затылок, зубы; усиливается при сморкании и глотании, часто стихает при перфорации. Заложенность, снижение слуха, шум; гноетечение в перфоративной стадии; лихорадка и общее недомогание (особенно у детей).',
+        exam: {
+          anamnesis: 'Анамнез (ОРВИ, нос/носоглотка, аденоиды, инфекции), характер и иррадиация боли, гноетечение, температура и общее состояние (особенно у детей).',
+          otoscopy: 'Ведущий метод: гиперемия, выбухание/изменение контуров перепонки (доперфоративная стадия); перфорация и гной (перфоративная). При необходимости — воронка Зигле, микроскоп; у грудных детей — туалет и повторный осмотр.',
+          hearing: 'Речь, камертоны; по показаниям — аудиометрия, ОАЭ, тимпанометрия.',
+          lab: 'ОАК, ОАМ; бактериологический посев отделяемого (при гноетечении).',
+          imaging: 'При подозрении на осложнения — рентгенография, КТ, МРТ височных костей / головного мозга с контрастом.'
+        },
+        diff: {
+          pain: 'Глубокая боль (пульсирующая, ноющая, колющая, сверлящая) с иррадиацией в висок, темя, затылок, зубы; усиливается при сморкании/глотании.',
+          hearing: 'Снижение слуха, заложенность, шум; гноетечение в перфоративной стадии.',
+          otoscopy: 'Гиперемия и выбухание (доперфоративная) либо перфорация и гной (перфоративная).',
+          keyDiff: 'Первичен процесс в среднем ухе. У детей гиперемию отличают от реакции на крик/осмотр; от наружного отита — по боли при нажатии на козелок/потягивании раковины и слуху.'
+        },
+        treatment: {
+          regime: 'Домашний режим, при выраженной лихорадке — постельный; при осложнениях — госпитализация.',
+          local: 'Сосудосуживающие в нос; в доперфоративной стадии — местные средства/турунды/компрессы (при перфорации — осторожно с учётом безопасности); мукоактивные по показаниям.',
+          systemic: 'Обезболивающие/жаропонижающие (парацетамол, ибупрофен); системные антибиотики по показаниям, дезинтоксикация.',
+          physio: 'Витамины; продувания осторожно не ранее 10–15 дней после нормализации перепонки; тепловые процедуры по показаниям.',
+          surgery: 'Парацентез (при выраженном выбухании, боли/интоксикации, затруднённом оттоке) или тимпанопункция; при осложнениях — на височной кости.'
+        }
+      },
+      {
+        id: 'eustachitis',
+        shortName: 'Евстахиит (тубоотит)',
+        badge: 'Слуховая труба',
+        duration: 'Тубарная дисфункция',
+        localization: 'Преимущественно слуховая труба (устье и просвет трубы)',
+        summary: 'Воспаление и отёк слизистой слуховой трубы с нарушением дренажной и вентиляционной функций, снижением давления в барабанной полости и кондуктивной заложенностью.',
+        classificationDetail: 'Преимущественное поражение слуховой трубы с нарушением вентиляции и дренажа барабанной полости; тесно связан с патологией носа и носоглотки.',
+        complaints: 'Заложенность уха, кондуктивное снижение слуха, шум, аутофония, переливание жидкости. Боль обычно отсутствует или слабая; температура чаще нормальная/субфебрильная.',
+        exam: {
+          anamnesis: 'Заложенность, шум, аутофония, переливание жидкости, слабая/отсутствующая боль; нос, пазухи и носоглотка.',
+          otoscopy: 'Втяжение перепонки: резко выступает короткий отросток молоточка, заострена рукоятка, чётче складки, смещён световой конус; возможна жидкость за перепонкой.',
+          hearing: 'Пробы проходимости и функции слуховой трубы (глоток, Тойнби, Вальсальвы, продувание с отоскопом), речь, камертоны, аудиометрия, тимпанометрия (типы C/D), акустический рефлекс, эндоскопия носоглотки.',
+          lab: '',
+          imaging: ''
+        },
+        diff: {
+          pain: 'Боль обычно отсутствует или слабая (в отличие от выраженной боли при остром гнойном среднем отите).',
+          hearing: 'Заложенность, кондуктивное снижение слуха, шум, аутофония, переливание жидкости; гноетечения нет.',
+          otoscopy: 'Втяжение перепонки, выстояние короткого отростка молоточка, смещение светового конуса, возможна жидкость.',
+          keyDiff: 'Ведущая роль тубарной дисфункции и патологии носа/носоглотки; важны пробы функции трубы, тимпанометрия и эндоскопия носоглотки.'
+        },
+        treatment: {
+          regime: 'Санация и лечение патологии полости носа и носоглотки.',
+          local: 'Сосудосуживающие (или вяжущие при обильном секрете) капли в нос для снятия отёка устья слуховой трубы; транстубарное введение водных растворов по показаниям.',
+          systemic: '',
+          physio: 'Продувание слуховых труб, пневмомассаж барабанной перепонки; физиотерапия по показаниям.',
+          surgery: ''
+        }
+      },
+      {
+        id: 'ome',
+        shortName: 'Экссудативный средний отит',
+        badge: 'Экссудат / секрет',
+        duration: 'Стадии по О.В. Стратиевой',
+        localization: 'Барабанная полость и полости среднего уха на фоне тубарной дисфункции',
+        summary: 'Скопление экссудата/секрета в барабанной полости. Стадии по О.В. Стратиевой и соавт.: I — начальная экссудативная (катаральная), II — секреторная, III — дегенеративная (адгезивный процесс).',
+        classificationDetail: 'По О.В. Стратиевой и соавт.: I. начальная экссудативная (катаральная), II. секреторная (серозный, мукоидный секрет), III. дегенеративная (адгезивный процесс).',
+        complaints: 'Часто малосимптомное течение; постепенно нарастающее снижение слуха, переливание жидкости или заложенность, шум. Выраженная боль и лихорадка нехарактерны.',
+        exam: {
+          anamnesis: 'Постепенное снижение слуха, заложенность/переливание, часто малосимптомное течение, длительность/стадия, нос и носоглотка.',
+          otoscopy: 'Отоскопия, микро- или отоэндоскопия: пузырьки воздуха или уровень/скопление жидкости за барабанной перепонкой.',
+          hearing: 'Пробы функции слуховой трубы; тимпанометрия (уплощённая кривая), акустический рефлекс; речь, камертоны, аудиометрия, ОАЭ; эндоскопия носоглотки.',
+          lab: '',
+          imaging: 'При стойком/рецидивирующем течении или подозрении на вялотекущий мастоидит/деструкцию — рентгенография или КТ височных костей.'
+        },
+        diff: {
+          pain: 'Выраженная боль нехарактерна; течение часто малосимптомное.',
+          hearing: 'Постепенно нарастающее снижение слуха, переливание/заложенность, шум; отореи из прохода нет.',
+          otoscopy: 'Пузырьки или уровень/скопление жидкости за барабанной перепонкой (микро-/отоэндоскопия).',
+          keyDiff: 'Наиболее информативна тимпанометрия (уплощённая кривая); при затяжном/рецидивирующем течении оценивают носоглотку и при показаниях — височные кости.'
+        },
+        treatment: {
+          regime: 'Раннее комплексное лечение; санация носа, пазух и носоглотки.',
+          local: 'Средства для улучшения функции слуховой трубы; транстубарное введение препаратов (ферменты, ГКС, муколитики и др.) по показаниям.',
+          systemic: 'По показаниям — антигистаминные; биостимуляторы, витамины группы В, кокарбоксилаза, АТФ.',
+          physio: 'Продувание по Политцеру или через катетер с массажем воронкой Зигле; микроволны, УВЧ, электро-/фонофорез.',
+          surgery: ''
+        }
+      },
+      {
+        id: 'mastoiditis',
+        shortName: 'Мастоидит',
+        badge: 'Сосцевидный отросток',
+        duration: 'Типичный / атипичный',
+        localization: 'Пещера (антрум) и клетки сосцевидного отростка височной кости',
+        summary: 'Гнойно-воспалительный процесс в сосцевидном отростке с деструкцией перегородок ячеек; выделяют типичные и атипичные/вторичные формы.',
+        classificationDetail: 'Поражение сосцевидного отростка (пещера и воздухоносные клетки); различают типичное течение и атипичные/осложнённые варианты.',
+        complaints: 'Возобновление или усиление боли в ухе и заушной области (до половины головы, ночью), боль при пальпации/перкуссии отростка; снижение слуха, шум; обильный или изменившийся гной; лихорадка (при атипичных формах симптомы могут быть стёртыми).',
+        exam: {
+          anamnesis: 'Предшествующий/текущий ОСО, возобновление/усиление боли в ухе и заушной области, боль при пальпации/перкуссии отростка, слух, гной, лихорадка.',
+          otoscopy: 'Осмотр/пальпация заушной области (пастозность, субпериостальный абсцесс); отоскопия (обильный гной, нависание верхнезадней стенки костного отдела прохода).',
+          hearing: 'Исследование слуха (в рамках оценки состояния уха и осложнений).',
+          lab: 'Вспомогательно — ОАК, ОАМ, бактериологическое исследование отделяемого.',
+          imaging: 'Рентгенография височных костей (Шюллер, Майер; Стенверс при петрозите); КТ или МРТ височных костей (снижение пневматизации, завуалированность ячеек, деструкция); при внутричерепных признаках — МРТ/КТ мозга с контрастом.'
+        },
+        diff: {
+          pain: 'Возобновление/усиление боли в ухе и заушной области (до половины головы, ночью), болезненность при пальпации/перкуссии отростка.',
+          hearing: 'Снижение слуха, шум; обильное гноетечение или изменение характера гноя (при атипичных формах симптомы стёртые).',
+          otoscopy: 'Пастозность/абсцесс заушной области; нависание верхнезадней стенки костного отдела слухового прохода.',
+          keyDiff: 'Отличают от фурункула задней стенки прохода (при мастоидите — костный отдел, болезненность отростка, снижен слух); рентген и КТ/МРТ показывают снижение пневматизации и деструкцию.'
+        },
+        treatment: {
+          regime: 'Срочное направление в ЛОР-отделение; старт часто консервативный под строгим контролем, при осложнениях или неэффективности — операция.',
+          local: 'Обеспечение хорошего оттока гноя из среднего уха.',
+          systemic: 'Антибиотики (и сульфаниламиды по источникам); инфузионная/дезинтоксикационная терапия при осложнениях.',
+          physio: 'В начале заболевания — холод на область сосцевидного отростка.',
+          surgery: 'Операция на сосцевидном отростке / височной кости (при отсутствии эффекта от консервативной терапии или при осложнениях).'
+        }
+      },
+      {
+        id: 'mesotympanitis',
+        shortName: 'Мезотимпанит',
+        badge: 'Хронический • Туботимпанальный',
+        duration: 'Хронический без кариеса кости',
+        localization: 'Преимущественно слизистая оболочка среднего уха без кариозного поражения кости',
+        summary: 'Хронический туботимпанальный гнойный средний отит: воспалена слизистая оболочка без кариеса кости; стойкая центральная (некраевая) перфорация в натянутой части (pars tensa), при зондировании аттика стенки гладкие.',
+        classificationDetail: 'Хронический туботимпанальный средний отит: без кариеса кости; центральная (некраевая) перфорация в pars tensa; гладкие стенки аттика при зондировании.',
+        complaints: 'Постоянная или перемежающаяся оторея обычно без запаха; кондуктивная или смешанная тугоухость, шум. Боль вне обострения обычно нехарактерна.',
+        exam: {
+          anamnesis: 'Длительность, постоянная/перемежающаяся оторея без запаха, тугоухость, шум, состояние носа и носоглотки.',
+          otoscopy: 'Отоскопия/отомикроскопия после туалета: стойкая центральная перфорация в pars tensa; при зондировании аттика стенки гладкие.',
+          hearing: 'Речь, камертоны, тональная пороговая аудиометрия, проходимость и функция слуховых труб.',
+          lab: 'Бактериологический мазок на флору и чувствительность.',
+          imaging: 'Рентгенография височных костей (Шюллер, Майер) и КТ височных костей при необходимости уточнения костных изменений.'
+        },
+        diff: {
+          pain: 'Боль обычно нехарактерна вне обострения.',
+          hearing: 'Постоянная или перемежающаяся оторея без запаха; кондуктивная/смешанная тугоухость, шум.',
+          otoscopy: 'Стойкая центральная перфорация в натянутой части (pars tensa); при зондировании аттика стенки гладкие.',
+          keyDiff: 'Кариеса кости нет; появление запаха отделяемого настораживает о вовлечении кости; для оценки костных изменений используется КТ височных костей.'
+        },
+        treatment: {
+          regime: 'При неосложнённом течении — преимущественно консервативное лечение; санация носа, пазух и носоглотки.',
+          local: 'Туалет уха, местные средства без ототоксичности с учётом перфорации; оценка проходимости слуховых труб.',
+          systemic: 'Системные антибиотики по показаниям (с учётом посева и чувствительности).',
+          physio: 'Консервативное ведение при неосложнённом процессе.',
+          surgery: 'Санирующие и/или слухоулучшающие операции (при кариесе/деструкции, полипах/грануляциях, неэффективности терапии или в ремиссии для слуха).'
+        }
+      },
+      {
+        id: 'epitympanitis',
+        shortName: 'Эпитимпанит',
+        badge: 'Хронический • Эпитимпаноантральный',
+        duration: 'Хронический с кариесом / холестеатомой',
+        localization: 'Аттик, антрум и клетки сосцевидного отростка с вовлечением кости',
+        summary: 'Хронический эпитимпаноантральный средний отит: деструкция/кариес кости, часто формирование холестеатомы; стойкая краевая перфорация в верхних отделах / шрапнелловой мембране, возможны грануляции и полипы.',
+        classificationDetail: 'Хронический эпитимпаноантральный средний отит: кариес/деструкция кости, часто холестеатома; краевая перфорация в верхних отделах/шрапнелловой мембране; возможны грануляции и полипы.',
+        complaints: 'Постоянная или перемежающаяся оторея (выше риск запаха, кариеса и холестеатомы), тугоухость, шум; возможна боль при задержке отделяемого, кариесе/холестеатоме или обострении.',
+        exam: {
+          anamnesis: 'Длительность, характер отореи (запах), тугоухость, шум, признаки вовлечения кости или осложнений.',
+          otoscopy: 'Отоскопия/отомикроскопия после туалета: стойкая краевая перфорация в верхних отделах/шрапнелловой мембране; холестеатома, грануляции, полипы; при зондировании — кариес/шероховатость.',
+          hearing: 'Речь, камертоны, тональная пороговая аудиометрия, проходимость слуховых труб.',
+          lab: 'Бактериологический мазок на флору и чувствительность.',
+          imaging: 'Рентгенография височных костей (Шюллер, Майер) и КТ височных костей (оценка костной деструкции и холестеатомы); при осложнениях — МРТ/КТ мозга с контрастом.'
+        },
+        diff: {
+          pain: 'Может появляться/усиливаться при задержке отделяемого, кариесе/холестеатоме или обострении.',
+          hearing: 'Постоянная/перемежающаяся оторея, тугоухость, шум; выше риск задержки секрета, кариеса и холестеатомы.',
+          otoscopy: 'Краевая перфорация в верхних отделах / шрапнелловой мембране; холестеатома, грануляции, полипы; при зондировании — кариес/шероховатость.',
+          keyDiff: 'Недоброкачественное течение с костной деструкцией и частой холестеатомой; решающее значение имеют отомикроскопия и КТ височных костей.'
+        },
+        treatment: {
+          regime: 'Преимущественно хирургическая тактика с предоперационной оценкой и санацией верхних дыхательных путей.',
+          local: 'Туалет уха, местные средства без ототоксичности с учётом перфорации.',
+          systemic: 'Системные антибиотики по показаниям (с учётом посева и чувствительности).',
+          physio: '',
+          surgery: 'Санирующие и/или слухоулучшающие операции (удаление кариозной кости, холестеатомы, грануляций и полипов, санация и реконструкция по показаниям).'
+        }
+      }
+    ];
+
+    const CLINICAL_CASES = [
+      {
+        id: 'case-1',
+        title: 'Задача 1. Острый средний отит (доперфоративная стадия)',
+        formId: 'aso',
+        tag: 'ОСО • Доперфоративная стадия',
+        vignette: 'Пациент 26 лет на 3-й день ОРВИ обратился с выраженной пульсирующей болью в глубине правого уха, отдающей в висок и верхние зубы, усиливающейся при глотании и сморкании. Температура 37,9 °C, заложенность и шум, гноетечения нет. При отоскопии барабанная перепонка гиперемирована, выбухает.',
+        step1: 'Вероятная форма: Острый средний отит (доперфоративная стадия). Воспаление преимущественно в барабанной полости на фоне тубарной дисфункции при ОРВИ; выбухание и гиперемия перепонки отражают повышение давления в полости.',
+        step2: 'Дифдиагноз и обследование: от наружного отита отличают по боли при нажатии на козелок/потягивании раковины и состоянию слуха; от евстахиита — по выраженной боли и выбуханию перепонки. Ведущий метод — отоскопия; лучевая диагностика без признаков осложнений не нужна.',
+        step3: 'Тактика лечения: домашний/постельный режим; сосудосуживающие капли в нос; обезболивающие/жаропонижающие (парацетамол, ибупрофен); местная терапия/турунды/компрессы в доперфоративной стадии; системные антибиотики по показаниям. При выраженном выбухании, сильной боли/интоксикации — парацентез.'
+      },
+      {
+        id: 'case-2',
+        title: 'Задача 2. Острый средний отит (перфоративная стадия)',
+        formId: 'aso',
+        tag: 'ОСО • Перфоративная стадия',
+        vignette: 'Ребёнок 5 лет на 4-й день острого отита: боль в ухе уменьшилась, температура снизилась до 37,1 °C, но появилось гнойное отделяемое из наружного слухового прохода. При отоскопии после туалета видна перфорация барабанной перепонки и гной.',
+        step1: 'Вероятная форма: Острый средний отит (перфоративная стадия) — произошёл прорыв гнойного экссудата через барабанную перепонку с уменьшением боли.',
+        step2: 'Дифдиагноз и обследование: от хронического отита отличают по острому началу и давности; отоскопия после туалета и бактериологический посев отделяемого при гноетечении. КТ/МРТ — только при подозрении на осложнения.',
+        step3: 'Тактика лечения: домашний/постельный режим; сосудосуживающие в нос; системные антибиотики по показаниям; туалет уха и местные средства без ототоксичности с учётом перфорации. Продувания — не ранее 10–15 дней после нормализации перепонки.'
+      },
+      {
+        id: 'case-3',
+        title: 'Задача 3. Евстахиит и экссудативный средний отит (ЭСО)',
+        formId: 'ome',
+        tag: 'Тубарная дисфункция / ЭСО',
+        vignette: 'Пациент 33 лет отмечает заложенность левого уха, снижение слуха, ощущение переливания жидкости и аутофонию в течение 3 недель после перенесённого риносинусита. Боли в ухе нет, температура нормальная. За барабанной перепонкой видны пузырьки/жидкость; на тимпанометрии — уплощённая кривая.',
+        step1: 'Вероятная форма: Нарушение функции слуховой трубы с развитием экссудативного среднего отита (секреторный этап тубарной дисфункции/ЭСО) на фоне патологии носа/носоглотки.',
+        step2: 'Дифдиагноз и обследование: от острого гнойного отита отличают отсутствием выраженной боли, отореи и острой интоксикации. Наиболее информативна тимпанометрия (уплощённая кривая), также выполняют пробы функции слуховой трубы, аудиометрию и осмотр/эндоскопию носоглотки.',
+        step3: 'Тактика лечения: санация и лечение носа, пазух и носоглотки; сосудосуживающие в нос; средства для улучшения функции слуховой трубы, при показаниях — транстубарное введение, продувание/пневмомассаж и физиотерапия.'
+      },
+      {
+        id: 'case-4',
+        title: 'Задача 4. Мастоидит',
+        formId: 'mastoiditis',
+        tag: 'Сосцевидный отросток',
+        vignette: 'Пациент 21 года на 11-й день ОСО отметил возобновление и усиление боли в ухе и заушной области (с иррадиацией в половину головы и усилением ночью), повышение температуры до 38,5 °C и усиление гноетечения. Пальпация сосцевидного отростка болезненна, отмечается нависание верхнезадней стенки костного отдела слухового прохода.',
+        step1: 'Вероятная форма: Мастоидит — гнойный процесс распространился на сосцевидный отросток с деструкцией перегородок ячеек.',
+        step2: 'Дифдиагноз и обследование: отличают от фурункула задней стенки прохода (при фурункуле болезненны козелок, жевание и потягивание ушной раковины, сужение в перепончато-хрящевом отделе, слух сохранён). Показаны направление в ЛОР-стационар, рентгенография и особенно КТ/МРТ височных костей.',
+        step3: 'Тактика лечения: срочное направление в ЛОР-отделение; обеспечение оттока гноя, антибиотики (и сульфаниламиды по источникам), в начале — холод на область сосцевидного отростка; при осложнениях или неэффективности — операция на сосцевидном отростке/височной кости.'
+      },
+      {
+        id: 'case-5',
+        title: 'Задача 5. Хронический мезотимпанит',
+        formId: 'mesotympanitis',
+        tag: 'Хронический • Центральная перфорация',
+        vignette: 'Пациентка 40 лет с длительным анамнезом периодического слизисто-гнойного отделяемого из левого уха без запаха и снижения слуха. Боли нет. При отомикроскопии после туалета — стойкая центральная перфорация в натянутой части (pars tensa), при зондировании аттика стенки гладкие.',
+        step1: 'Вероятная форма: Хронический мезотимпанит (хронический туботимпанальный средний отит) — поражение слизистой оболочки без кариеса кости.',
+        step2: 'Дифдиагноз и обследование: от эпитимпанита отличают по центральной перфорации в натянутой части, гладким стенкам аттика при зондировании и отсутствию кариеса кости/холестеатомы. Проводят исследование слуха, бакпосев, при показаниях — рентген/КТ височных костей.',
+        step3: 'Тактика лечения: при неосложнённом течении — преимущественно консервативное комплексное лечение (туалет уха, местные средства без ототоксичности с учётом перфорации, санация верхних дыхательных путей, системные антибиотики по показаниям); при показаниях — санирующие и/или слухоулучшающие операции.'
+      },
+      {
+        id: 'case-6',
+        title: 'Задача 6. Хронический эпитимпанит',
+        formId: 'epitympanitis',
+        tag: 'Хронический • Краевая перфорация / кариес',
+        vignette: 'Пациент 36 лет жалуется на длительное гноетечение с неприятным запахом и снижение слуха. При отомикроскопии выявлена стойкая краевая перфорация в верхних отделах барабанной перепонки (в шрапнелловой мембране), холестеатома и грануляции; при зондировании — кариес/шероховатость.',
+        step1: 'Вероятная форма: Хронический эпитимпанит (хронический эпитимпаноантральный средний отит) — недоброкачественное течение с кариесом/деструкцией кости и холестеатомой.',
+        step2: 'Дифдиагноз и обследование: от мезотимпанита отличают по краевой перфорации в верхних отделах, кариесу кости и холестеатоме/грануляциям/полипам. Обязательны отомикроскопия, исследование слуха, бакпосев и КТ височных костей (при осложнениях — МРТ/КТ мозга с контрастом).',
+        step3: 'Тактика лечения: преимущественно хирургическая тактика (санирующая и/или слухоулучшающая операция) с удалением кариозной кости, холестеатомы и грануляций, санация очагов и медикаментозное сопровождение по показаниям.'
+      }
+    ];
+
+    const RED_FLAGS = [
+      'Пастозность/припухлость или субпериостальный абсцесс в заушной области, оттопыривание ушной раковины',
+      'Нависание верхнезадней стенки костного отдела слухового прохода или боль при пальпации/перкуссии сосцевидного отростка',
+      'Выраженная головная боль, нарастающая интоксикация, стойкая высокая лихорадка или возобновление/усиление боли после улучшения',
+      'Менингеальные симптомы (ригидность затылочных мышц и др.; у младенцев — напряжение/выпячивание родничка)',
+      'Очаговая неврологическая симптоматика, тошнота/рвота, брадикардия, головокружение, нистагм или атаксия',
+      'Парез/паралич черепных нервов (например, отводящего n. abducens или др.)',
+      'Костная деструкция/кариес и холестеатома при хроническом среднем отите',
+      'Любое подозрение на отогенные внутричерепные осложнения (менингит, экстра-/субдуральный абсцесс, тромбофлебит синусов, абсцесс мозга/мозжечка)'
+    ];
+
+    const state = {
+      selectedFormId: null,
+      activeTab: 'all',
+      searchQuery: '',
+      symptomFilter: 'all',
+      examColFilter: 'all',
+      openAccordions: new Set(['aso']),
+      openCaseSteps: new Set(),
+      checkedRedFlags: new Set()
+    };
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function highlightText(text, query) {
+      const safe = escapeHtml(text);
+      const q = (query || '').trim();
+      if (!q) return safe;
+      const escapedQ = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return safe.replace(new RegExp(`(${escapedQ})`, 'gi'), '<mark class="search-hit">$1</mark>');
+    }
+
+    function showBanner(msg) {
+      const banner = document.getElementById('statusBanner');
+      const text = document.getElementById('statusBannerText');
+      text.textContent = msg;
+      banner.classList.remove('hidden');
+    }
+
+    function renderFormSelector() {
+      const btnWrap = document.getElementById('formSelectorButtons');
+      const card = document.getElementById('activeFormCard');
+
+      btnWrap.innerHTML = OTITIS_FORMS.map((form) => {
+        const active = state.selectedFormId === form.id;
+        return `
+          <button
+            type="button"
+            data-select-form="${form.id}"
+            class="text-left p-3 rounded-xl border transition flex flex-col justify-between ${
+              active
+                ? 'border-blue-700 bg-blue-700 text-white'
+                : 'border-slate-200 bg-slate-50/70 hover:bg-white hover:border-blue-300 text-slate-900'
+            }"
+          >
+            <span class="text-[11px] font-semibold uppercase tracking-wide ${
+              active ? 'text-blue-100' : 'text-teal-700'
+            }">${escapeHtml(form.badge)}</span>
+            <span class="font-bold text-xs sm:text-sm mt-1 leading-snug">${highlightText(form.shortName, state.searchQuery)}</span>
+          </button>
+        `;
+      }).join('');
+
+      if (!state.selectedFormId) {
+        card.className = 'rounded-2xl border border-slate-200 bg-slate-50/80 p-4 sm:p-5 transition';
+        card.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="text-sm font-semibold text-slate-900">Выбраны все формы — подсветка конкретной нозологии отключена</p>
+              <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                Нажмите на любую форму выше, чтобы открыть её сводку и подсветить строки в таблицах.
+              </p>
+            </div>
+            <button
+              type="button"
+              data-select-form="aso"
+              class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-blue-700 hover:bg-blue-800 text-white shrink-0 transition"
+            >
+              Выбрать ОСО
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const form = OTITIS_FORMS.find((f) => f.id === state.selectedFormId);
+      if (!form) return;
+
+      card.className = 'rounded-2xl border border-blue-200 bg-blue-50/40 p-4 sm:p-5 transition space-y-4';
+      card.innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-blue-200/70 pb-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-700 text-white">
+                ${escapeHtml(form.badge)}
+              </span>
+              <span class="text-xs font-medium text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
+                ${escapeHtml(form.duration)}
+              </span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-1.5">${highlightText(form.shortName, state.searchQuery)}</h3>
+            <p class="text-xs sm:text-sm text-slate-700 mt-0.5">${highlightText(form.summary, state.searchQuery)}</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
+          <div class="bg-white rounded-xl border border-slate-200 p-3">
+            <p class="font-bold text-blue-900 mb-1">Локализация</p>
+            <p class="text-slate-700">${highlightText(form.localization, state.searchQuery)}</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-3">
+            <p class="font-bold text-blue-900 mb-1">Жалобы</p>
+            <p class="text-slate-700">${highlightText(form.complaints, state.searchQuery)}</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-3">
+            <p class="font-bold text-blue-900 mb-1">Отоскопия / зонд</p>
+            <p class="text-slate-700">${highlightText(form.exam.otoscopy, state.searchQuery)}</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-3">
+            <p class="font-bold text-blue-900 mb-1">Тактика лечения</p>
+            <p class="text-slate-700">${highlightText(form.treatment.local + (form.treatment.surgery ? ' • ' + form.treatment.surgery : ''), state.searchQuery)}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFormsAccordion() {
+      const container = document.getElementById('formsAccordionContainer');
+      const hasSearch = Boolean(state.searchQuery.trim());
+
+      container.innerHTML = OTITIS_FORMS.map((form) => {
+        const isOpen = hasSearch || state.openAccordions.has(form.id);
+        const isSelected = state.selectedFormId === form.id;
+
+        return `
+          <div class="rounded-2xl border ${
+            isSelected ? 'border-blue-600 bg-blue-50/30' : 'border-slate-200 bg-slate-50/40'
+          } overflow-hidden transition">
+            <button
+              type="button"
+              data-accordion-id="${form.id}"
+              aria-expanded="${isOpen}"
+              class="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 hover:bg-white/80 transition"
+            >
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <span class="font-bold text-slate-900 text-sm sm:text-base">${highlightText(form.shortName, state.searchQuery)}</span>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
+                  ${escapeHtml(form.badge)}
+                </span>
+                <span class="text-xs text-slate-500">${escapeHtml(form.duration)}</span>
+              </div>
+              <svg class="w-5 h-5 text-slate-500 shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m19 9-7 7-7-7" />
+              </svg>
+            </button>
+
+            <div class="${isOpen ? 'block' : 'hidden'} px-4 pb-4 pt-1 border-t border-slate-200/70 bg-white">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 text-xs sm:text-sm">
+                <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5">
+                  <h3 class="font-bold text-blue-950 mb-1">Классификация и локализация</h3>
+                  <p class="text-slate-700">${highlightText(form.classificationDetail, state.searchQuery)}</p>
+                </div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5">
+                  <h3 class="font-bold text-blue-950 mb-1">Жалобы и анамнез</h3>
+                  <p class="text-slate-700">${highlightText(form.complaints + ' ' + form.exam.anamnesis, state.searchQuery)}</p>
+                </div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5">
+                  <h3 class="font-bold text-teal-950 mb-1">Отоскопия / отомикроскопия / зондирование</h3>
+                  <p class="text-slate-700">${highlightText(form.exam.otoscopy, state.searchQuery)}</p>
+                </div>
+                <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 space-y-1.5">
+                  <h3 class="font-bold text-teal-950">Функциональные и дополнительные методы</h3>
+                  <p class="text-slate-700"><strong>Слух и труба:</strong> ${highlightText(form.exam.hearing || '—', state.searchQuery)}</p>
+                  <p class="text-slate-700"><strong>Лаборатория:</strong> ${highlightText(form.exam.lab || 'Не требуется рутинно', state.searchQuery)}</p>
+                  <p class="text-slate-700"><strong>Лучевая:</strong> ${highlightText(form.exam.imaging || 'Не требуется рутинно', state.searchQuery)}</p>
+                </div>
+              </div>
+
+              <div class="mt-3.5 rounded-xl bg-blue-50/50 border border-blue-200/80 p-3.5 text-xs sm:text-sm">
+                <h3 class="font-bold text-blue-950 mb-1.5">Тактика лечения</h3>
+                <ul class="space-y-1 text-slate-800 list-disc pl-4">
+                  <li><strong>Режим:</strong> ${highlightText(form.treatment.regime, state.searchQuery)}</li>
+                  <li><strong>Местная терапия:</strong> ${highlightText(form.treatment.local, state.searchQuery)}</li>
+                  ${form.treatment.systemic ? `<li><strong>Системная терапия:</strong> ${highlightText(form.treatment.systemic, state.searchQuery)}</li>` : ''}
+                  ${form.treatment.physio ? `<li><strong>Физиотерапия и вспомогательные меры:</strong> ${highlightText(form.treatment.physio, state.searchQuery)}</li>` : ''}
+                  ${form.treatment.surgery ? `<li><strong>Хирургия / вмешательства:</strong> ${highlightText(form.treatment.surgery, state.searchQuery)}</li>` : ''}
+                </ul>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderExaminationMatrix() {
+      const tbody = document.getElementById('examMatrixBody');
+      const colFilter = state.examColFilter;
+
+      document.querySelectorAll('#examMatrixTable th[data-col]').forEach((th) => {
+        const col = th.getAttribute('data-col');
+        th.classList.toggle('hidden', colFilter !== 'all' && colFilter !== col);
+      });
+
+      tbody.innerHTML = OTITIS_FORMS.map((form) => {
+        const isSelected = state.selectedFormId === form.id;
+        const cells = [
+          { col: 'anamnesis', val: form.exam.anamnesis },
+          { col: 'otoscopy', val: form.exam.otoscopy },
+          { col: 'hearing', val: form.exam.hearing },
+          { col: 'lab', val: form.exam.lab },
+          { col: 'imaging', val: form.exam.imaging }
+        ];
+
+        const cellsHtml = cells
+          .map((c) => {
+            const hidden = colFilter !== 'all' && colFilter !== c.col ? 'hidden' : '';
+            return `<td data-col="${c.col}" class="p-3 align-top text-slate-700 ${hidden}">${c.val ? highlightText(c.val, state.searchQuery) : ''}</td>`;
+          })
+          .join('');
+
+        return `
+          <tr class="${isSelected ? 'row-selected' : 'hover:bg-slate-50/70'}">
+            <td class="p-3 align-top font-semibold text-slate-900 sticky left-0 ${isSelected ? 'bg-blue-50' : 'bg-white'} z-10 border-r border-slate-100">
+              ${highlightText(form.shortName, state.searchQuery)}
+              <span class="block text-[11px] font-normal text-slate-500 mt-0.5">${escapeHtml(form.badge)}</span>
+            </td>
+            ${cellsHtml}
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderDifferentialTable() {
+      const tbody = document.getElementById('diffTableBody');
+      const filter = state.symptomFilter;
+
+      document.querySelectorAll('#diffTable th[data-diff-col]').forEach((th) => {
+        const col = th.getAttribute('data-diff-col');
+        th.classList.toggle('hidden', filter !== 'all' && filter !== col);
+      });
+
+      tbody.innerHTML = OTITIS_FORMS.map((form) => {
+        const isSelected = state.selectedFormId === form.id;
+        const cols = [
+          { col: 'pain', val: form.diff.pain },
+          { col: 'hearing', val: form.diff.hearing },
+          { col: 'otoscopy', val: form.diff.otoscopy },
+          { col: 'keyDiff', val: form.diff.keyDiff }
+        ];
+
+        const colsHtml = cols
+          .map((c) => {
+            const hidden = filter !== 'all' && filter !== c.col ? 'hidden' : '';
+            return `<td class="p-3 align-top text-slate-700 ${hidden}">${highlightText(c.val, state.searchQuery)}</td>`;
+          })
+          .join('');
+
+        return `
+          <tr class="${isSelected ? 'row-selected' : 'hover:bg-slate-50/70'}">
+            <td class="p-3 align-top font-semibold text-slate-900 sticky left-0 ${isSelected ? 'bg-blue-50' : 'bg-white'} z-10 border-r border-slate-100">
+              ${highlightText(form.shortName, state.searchQuery)}
+              <span class="block text-[11px] font-normal text-teal-700 mt-0.5">${escapeHtml(form.duration)}</span>
+            </td>
+            ${colsHtml}
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderTreatmentTable() {
+      const tbody = document.getElementById('treatmentTableBody');
+      tbody.innerHTML = OTITIS_FORMS.map((form) => {
+        const isSelected = state.selectedFormId === form.id;
+        const t = form.treatment;
+        return `
+          <tr class="${isSelected ? 'row-selected' : 'hover:bg-slate-50/70'}">
+            <td class="p-3 align-top font-semibold text-slate-900 sticky left-0 ${isSelected ? 'bg-blue-50' : 'bg-white'} z-10 border-r border-slate-100">
+              ${highlightText(form.shortName, state.searchQuery)}
+            </td>
+            <td class="p-3 align-top text-slate-700">${t.regime ? highlightText(t.regime, state.searchQuery) : ''}</td>
+            <td class="p-3 align-top text-slate-700">${t.local ? highlightText(t.local, state.searchQuery) : ''}</td>
+            <td class="p-3 align-top text-slate-700">${t.systemic ? highlightText(t.systemic, state.searchQuery) : ''}</td>
+            <td class="p-3 align-top text-slate-700">${t.physio ? highlightText(t.physio, state.searchQuery) : ''}</td>
+            <td class="p-3 align-top text-slate-700">${t.surgery ? highlightText(t.surgery, state.searchQuery) : ''}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderClinicalCases() {
+      const container = document.getElementById('casesContainer');
+      container.innerHTML = CLINICAL_CASES.map((c, idx) => {
+        const isSelected = state.selectedFormId === c.formId;
+        const s1Open = state.openCaseSteps.has(`${c.id}-1`);
+        const s2Open = state.openCaseSteps.has(`${c.id}-2`);
+        const s3Open = state.openCaseSteps.has(`${c.id}-3`);
+
+        return `
+          <article class="rounded-2xl border p-4 sm:p-5 transition ${
+            isSelected ? 'border-blue-600 bg-blue-50/30' : 'border-slate-200 bg-slate-50/40'
+          }">
+            <div class="flex items-center gap-2 flex-wrap mb-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-teal-700 text-white">Задача ${idx + 1}</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200">
+                ${escapeHtml(c.tag)}
+              </span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-base sm:text-lg mb-2">${highlightText(c.title, state.searchQuery)}</h3>
+            <p class="text-xs sm:text-sm text-slate-800 bg-white border border-slate-200 rounded-xl p-3.5 leading-relaxed">
+              ${highlightText(c.vignette, state.searchQuery)}
+            </p>
+
+            <div class="flex flex-wrap gap-2 mt-3">
+              <button
+                type="button"
+                data-case-step="${c.id}-1"
+                class="px-3 py-1.5 text-xs font-semibold rounded-xl border transition ${
+                  s1Open ? 'bg-blue-700 text-white border-blue-700' : 'bg-white text-slate-800 border-slate-200 hover:bg-blue-50'
+                }"
+              >
+                Шаг 1: Форма и патогенез
+              </button>
+              <button
+                type="button"
+                data-case-step="${c.id}-2"
+                class="px-3 py-1.5 text-xs font-semibold rounded-xl border transition ${
+                  s2Open ? 'bg-teal-700 text-white border-teal-700' : 'bg-white text-slate-800 border-slate-200 hover:bg-teal-50'
+                }"
+              >
+                Шаг 2: Дифдиагноз и обследование
+              </button>
+              <button
+                type="button"
+                data-case-step="${c.id}-3"
+                class="px-3 py-1.5 text-xs font-semibold rounded-xl border transition ${
+                  s3Open ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-800 border-slate-200 hover:bg-slate-100'
+                }"
+              >
+                Шаг 3: Тактика лечения
+              </button>
+            </div>
+
+            <div class="space-y-2.5 mt-3">
+              <div class="${s1Open ? 'block' : 'hidden'} rounded-xl border border-blue-200 bg-blue-50/70 p-3.5 text-xs sm:text-sm text-slate-800">
+                <span class="font-bold text-blue-950 block mb-1">Этап 1 — Форма и патогенез:</span>
+                ${highlightText(c.step1, state.searchQuery)}
+              </div>
+              <div class="${s2Open ? 'block' : 'hidden'} rounded-xl border border-teal-200 bg-teal-50/70 p-3.5 text-xs sm:text-sm text-slate-800">
+                <span class="font-bold text-teal-950 block mb-1">Этап 2 — Дифференциальный диагноз и обследование:</span>
+                ${highlightText(c.step2, state.searchQuery)}
+              </div>
+              <div class="${s3Open ? 'block' : 'hidden'} rounded-xl border border-slate-300 bg-white p-3.5 text-xs sm:text-sm text-slate-800">
+                <span class="font-bold text-slate-900 block mb-1">Этап 3 — Тактика лечения:</span>
+                ${highlightText(c.step3, state.searchQuery)}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderRedFlagsChecklist() {
+      const container = document.getElementById('redFlagsChecklist');
+      const countEl = document.getElementById('redFlagsCountText');
+      const adviceEl = document.getElementById('redFlagsAdviceText');
+
+      container.innerHTML = RED_FLAGS.map((flag, i) => {
+        const checked = state.checkedRedFlags.has(i);
+        return `
+          <label class="flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition text-xs sm:text-sm ${
+            checked
+              ? 'border-red-400 bg-red-100/75 text-red-950 font-medium'
+              : 'border-red-200/80 bg-white text-slate-800 hover:border-red-300'
+          }">
+            <input
+              type="checkbox"
+              data-redflag-index="${i}"
+              ${checked ? 'checked' : ''}
+              class="mt-0.5 w-4 h-4 rounded border-red-300 text-red-600 focus:ring-red-500 shrink-0"
+            />
+            <span>${highlightText(flag, state.searchQuery)}</span>
+          </label>
+        `;
+      }).join('');
+
+      const count = state.checkedRedFlags.size;
+      countEl.textContent = `Отмечено признаков: ${count} из ${RED_FLAGS.length}`;
+      if (count > 0) {
+        adviceEl.className = 'font-bold text-red-700';
+        adviceEl.textContent = 'Внимание: выявлен красный флаг — показаны экстренная госпитализация, КТ/МРТ (по показаниям с контрастом) и профильное хирургическое решение.';
+      } else {
+        adviceEl.className = 'text-slate-600';
+        adviceEl.textContent = 'Тревожные признаки осложнений не отмечены.';
+      }
+    }
+
+    function applyNavigationAndSearch() {
+      const sections = document.querySelectorAll('section[data-section]');
+      const q = state.searchQuery.trim().toLowerCase();
+
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !q);
+
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        const tab = btn.getAttribute('data-nav-tab');
+        const active = state.activeTab === tab;
+        btn.className = active
+          ? 'nav-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-blue-700 text-white transition'
+          : 'nav-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition';
+      });
+
+      let matchedSections = 0;
+      sections.forEach((sec) => {
+        const secName = sec.getAttribute('data-section');
+        const tabMatch = state.activeTab === 'all' || state.activeTab === secName;
+        const text = (sec.textContent || '').toLowerCase();
+        const searchMatch = !q || text.includes(q);
+        const show = q ? searchMatch : tabMatch;
+        sec.classList.toggle('section-hidden', !show);
+        if (show && q && searchMatch) matchedSections++;
+      });
+
+      if (q) {
+        showBanner(
+          matchedSections > 0
+            ? `Поиск по запросу «${state.searchQuery.trim()}»: найдено совпадений в разделах: ${matchedSections}.`
+            : `По запросу «${state.searchQuery.trim()}» совпадений не найдено.`
+        );
+      }
+    }
+
+    function renderAll() {
+      renderFormSelector();
+      renderFormsAccordion();
+      renderExaminationMatrix();
+      renderDifferentialTable();
+      renderTreatmentTable();
+      renderClinicalCases();
+      renderRedFlagsChecklist();
+      applyNavigationAndSearch();
+    }
+
+    function getFullSourceHtml() {
+      return '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+
+      document.addEventListener('click', (e) => {
+        const formBtn = e.target.closest('[data-select-form]');
+        if (formBtn) {
+          const id = formBtn.getAttribute('data-select-form');
+          state.selectedFormId = state.selectedFormId === id ? null : id;
+          renderAll();
+          return;
+        }
+
+        if (e.target.closest('#clearFormFocusBtn')) {
+          state.selectedFormId = null;
+          renderAll();
+          return;
+        }
+
+        const navBtn = e.target.closest('.nav-tab');
+        if (navBtn) {
+          state.activeTab = navBtn.getAttribute('data-nav-tab') || 'all';
+          applyNavigationAndSearch();
+          if (state.activeTab !== 'all') {
+            const el = document.querySelector(`section[data-section="${state.activeTab}"]`);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          return;
+        }
+
+        const accBtn = e.target.closest('[data-accordion-id]');
+        if (accBtn) {
+          const id = accBtn.getAttribute('data-accordion-id');
+          if (state.openAccordions.has(id)) state.openAccordions.delete(id);
+          else state.openAccordions.add(id);
+          renderFormsAccordion();
+          return;
+        }
+
+        if (e.target.closest('#openAllAccordionsBtn')) {
+          OTITIS_FORMS.forEach((f) => state.openAccordions.add(f.id));
+          renderFormsAccordion();
+          return;
+        }
+
+        if (e.target.closest('#closeAllAccordionsBtn')) {
+          state.openAccordions.clear();
+          renderFormsAccordion();
+          return;
+        }
+
+        const colBtn = e.target.closest('.exam-col-btn');
+        if (colBtn) {
+          state.examColFilter = colBtn.getAttribute('data-exam-col') || 'all';
+          document.querySelectorAll('.exam-col-btn').forEach((b) => {
+            const active = b.getAttribute('data-exam-col') === state.examColFilter;
+            b.className = active
+              ? 'exam-col-btn px-3 py-1.5 text-xs font-semibold rounded-xl bg-blue-700 text-white transition'
+              : 'exam-col-btn px-3 py-1.5 text-xs font-medium rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+          });
+          renderExaminationMatrix();
+          return;
+        }
+
+        const symBtn = e.target.closest('.symptom-filter-btn');
+        if (symBtn) {
+          state.symptomFilter = symBtn.getAttribute('data-symptom-filter') || 'all';
+          document.querySelectorAll('.symptom-filter-btn').forEach((b) => {
+            const active = b.getAttribute('data-symptom-filter') === state.symptomFilter;
+            b.className = active
+              ? 'symptom-filter-btn px-3 py-1.5 text-xs font-semibold rounded-xl bg-teal-700 text-white transition'
+              : 'symptom-filter-btn px-3 py-1.5 text-xs font-medium rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+          });
+          renderDifferentialTable();
+          return;
+        }
+
+        const stepBtn = e.target.closest('[data-case-step]');
+        if (stepBtn) {
+          const key = stepBtn.getAttribute('data-case-step');
+          if (state.openCaseSteps.has(key)) state.openCaseSteps.delete(key);
+          else state.openCaseSteps.add(key);
+          renderClinicalCases();
+          return;
+        }
+
+        if (e.target.closest('#expandAllCasesBtn')) {
+          CLINICAL_CASES.forEach((c) => {
+            state.openCaseSteps.add(`${c.id}-1`);
+            state.openCaseSteps.add(`${c.id}-2`);
+            state.openCaseSteps.add(`${c.id}-3`);
+          });
+          renderClinicalCases();
+          return;
+        }
+
+        if (e.target.closest('#collapseAllCasesBtn')) {
+          state.openCaseSteps.clear();
+          renderClinicalCases();
+          return;
+        }
+
+        if (e.target.closest('#clearSearchBtn')) {
+          document.getElementById('globalSearchInput').value = '';
+          state.searchQuery = '';
+          document.getElementById('statusBanner').classList.add('hidden');
+          renderAll();
+          return;
+        }
+
+        if (e.target.closest('#closeBannerBtn')) {
+          document.getElementById('statusBanner').classList.add('hidden');
+          return;
+        }
+
+        // Копирование полного HTML-кода
+        if (e.target.closest('#copyCodeBtn')) {
+          const htmlCode = getFullSourceHtml();
+          const ta = document.createElement('textarea');
+          ta.value = htmlCode;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showBanner('Полный код страницы скопирован в буфер обмена — можно вставить в index.html на GitHub.');
+          } catch (err) {
+            showBanner('Не удалось скопировать автоматически; используйте кнопку «Скачать index.html».');
+          }
+          document.body.removeChild(ta);
+          return;
+        }
+
+        // Скачивание файла index.html для GitHub
+        if (e.target.closest('#downloadHtmlBtn')) {
+          const blob = new Blob([getFullSourceHtml()], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'index.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showBanner('Файл index.html сформирован и скачан для репозитория otitis-media-handbook.');
+        }
+      });
+
+      document.getElementById('globalSearchInput').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value || '';
+        renderAll();
+      });
+
+      document.addEventListener('change', (e) => {
+        const cb = e.target.closest('input[data-redflag-index]');
+        if (cb) {
+          const idx = Number(cb.getAttribute('data-redflag-index'));
+          if (cb.checked) state.checkedRedFlags.add(idx);
+          else state.checkedRedFlags.delete(idx);
+          renderRedFlagsChecklist();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
