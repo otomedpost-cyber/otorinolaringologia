@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Справочник оториноларинголога: Наружные отиты и отомикозы</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    // Конфигурация светлой медицинской палитры с бирюзовым и индиго акцентами
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            clinical: {
+              teal: '#0f766e',
+              tealDark: '#115e59',
+              tealLight: '#f0fdfa',
+              indigo: '#3730a3',
+              indigoLight: '#eef2ff',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Плавная типографика и печать справочника */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tab-btn.active {
+      background-color: #0f766e;
+      color: #ffffff;
+      border-color: #0f766e;
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.22);
+    }
+    .search-highlight {
+      background-color: #fef08a;
+      color: #0f172a;
+      border-radius: 3px;
+      padding: 0 2px;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      .print-break {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800 antialiased">
+  <!-- Верхняя панель навигации и мгновенного поиска -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Заголовок и бейдж специальности -->
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-teal-700 text-white flex items-center justify-center shrink-0 shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m9-9H3" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-teal-700 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-md">
+                Оториноларингология • Амбулаторный справочник
+              </span>
+              <span class="text-xs text-slate-500">МКБ-10: H60–H62</span>
+            </div>
+            <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight mt-0.5">
+              Наружные отиты и отомикозы
+            </h1>
+          </div>
+        </div>
+
+        <!-- Строка мгновенного поиска по всему справочнику -->
+        <div class="relative w-full lg:w-96">
+          <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+          </div>
+          <input
+            id="globalSearchInput"
+            type="search"
+            placeholder="Поиск по МКБ, препаратам, симптомам, кейсам..."
+            aria-label="Мгновенный поиск по всему справочнику"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white pl-10 pr-16 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20 transition"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            title="Очистить поиск"
+            class="hidden absolute inset-y-0 right-2 my-1.5 px-2.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-200/70 transition"
+          >
+            Сброс
+          </button>
+        </div>
+      </div>
+
+      <!-- Вкладки разделов -->
+      <nav aria-label="Разделы справочника" class="mt-3.5 flex gap-2 overflow-x-auto pb-1">
+        <button
+          type="button"
+          data-tab="acute-externa"
+          class="tab-btn active shrink-0 px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:border-teal-600 hover:text-teal-800 transition cursor-pointer"
+        >
+          1. Острые наружные отиты (воспалительные)
+        </button>
+        <button
+          type="button"
+          data-tab="otomycosis"
+          class="tab-btn shrink-0 px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:border-teal-600 hover:text-teal-800 transition cursor-pointer"
+        >
+          2. Отомикоз и замена Кандибиотика
+        </button>
+        <button
+          type="button"
+          data-tab="clinic-tactics"
+          class="tab-btn shrink-0 px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:border-teal-600 hover:text-teal-800 transition cursor-pointer"
+        >
+          3. Клиника и тактика по видам отита
+        </button>
+        <button
+          type="button"
+          data-tab="cases"
+          class="tab-btn shrink-0 px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 hover:border-teal-600 hover:text-teal-800 transition cursor-pointer"
+        >
+          4. Ситуационные задачи
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Панель результатов поиска (появляется при вводе запроса) -->
+  <div id="searchResultsBanner" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5 no-print">
+    <div class="rounded-2xl border border-teal-200 bg-teal-50/80 p-4 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="text-sm font-semibold text-teal-950">
+          Результаты поиска по запросу «<span id="searchQueryLabel"></span>» — найдено совпадений: <span id="searchCountLabel">0</span>
+        </div>
+        <button
+          id="closeSearchBannerBtn"
+          type="button"
+          class="text-xs font-semibold text-teal-800 hover:text-teal-950 underline cursor-pointer"
+        >
+          Скрыть сводку поиска
+        </button>
+      </div>
+      <div id="searchResultsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Основной контейнер контента -->
+  <main id="handbookMain" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+    <!-- ===================================================================== -->
+    <!-- РАЗДЕЛ 1: ОСТРЫЕ НАРУЖНЫЕ ОТИТЫ (ВОСПАЛИТЕЛЬНЫЕ)                    -->
+    <!-- ===================================================================== -->
+    <section id="section-acute-externa" data-section-title="1. Острые наружные отиты" class="tab-panel space-y-7">
+      <!-- Блок 1.1: Классификация и МКБ-10 -->
+      <article class="searchable-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Раздел 1.1 • Систематизация</span>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">Классификация и коды по МКБ-10</h2>
+          </div>
+          <span class="text-xs font-medium text-slate-600 bg-slate-100 px-3 py-1 rounded-full">
+            Ушная раковина и наружный слуховой проход
+          </span>
+        </div>
+
+        <p class="text-sm text-slate-700 leading-relaxed">
+          Единой общепринятой классификации воспалительных заболеваний наружного уха нет — в практике систематизируют по локализации, распространённости (ограниченные / диффузные), этиологии (бактериальная, грибковая, аллергическая/дерматологическая) и рубрикам <strong>МКБ-10</strong>.
+        </p>
+
+        <!-- Фильтр кодов МКБ-10 -->
+        <div class="flex flex-wrap items-center gap-2 pt-1 no-print">
+          <span class="text-xs font-semibold text-slate-500 mr-1">Фильтр рубрик МКБ-10:</span>
+          <button type="button" data-icd-filter="all" class="icd-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-teal-700 text-white cursor-pointer">Все коды</button>
+          <button type="button" data-icd-filter="H60" class="icd-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">H60 — Наружный отит</button>
+          <button type="button" data-icd-filter="H61" class="icd-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">H61 — Другие болезни наружного уха</button>
+          <button type="button" data-icd-filter="H62" class="icd-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">H62 — При других болезнях</button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-y border-slate-200 text-slate-700">
+                <th class="py-2.5 px-3 font-semibold w-28">Код МКБ-10</th>
+                <th class="py-2.5 px-3 font-semibold w-56">Клиническая рубрика / форма</th>
+                <th class="py-2.5 px-3 font-semibold">Практическая характеристика на приёме</th>
+              </tr>
+            </thead>
+            <tbody id="icdTableBody" class="divide-y divide-slate-100">
+              <tr data-icd-group="H60" class="hover:bg-teal-50/30 transition">
+                <td class="py-2.5 px-3 font-bold text-teal-800 whitespace-nowrap">H60.0</td>
+                <td class="py-2.5 px-3 font-semibold text-slate-900">Абсцесс наружного уха</td>
+                <td class="py-2.5 px-3 text-slate-700">Ограниченный гнойный очаг (в т.ч. фурункул перепончато-хрящевого отдела слухового прохода), резкая боль при пальпации и жевании.</td>
+              </tr>
+              <tr data-icd-group="H60" class="hover:bg-teal-50/30 transition">
+                <td class="py-2.5 px-3 font-bold text-teal-800 whitespace-nowrap">H60.1</td>
+                <td class="py-2.5 px-3 font-semibold text-slate-900">Целлюлит наружного уха</td>
+                <td class="py-2.5 px-3 text-slate-700">Острый или хронический инфекционный <strong>наружный диффузный отит</strong> — разлитое воспаление кожи слухового прохода с отёком, гиперемией и экссудатом.</td>
+              </tr>
+              <tr data-icd-group="H60" class="hover:bg-teal-50/30 transition">
+                <td class="py-2.5 px-3 font-bold text-teal-800 whitespace-nowrap">H60.2</td>
+                <td class="py-2.5 px-3 font-semibold text-slate-900">Злокачественный наружный отит</td>
+                <td class="py-2.5 px-3 text-slate-700">Некротизирующий инвазивный процесс (чаще <em>P. aeruginosa</em>) у пожилых, больных сахарным диабетом или иммунодефицитом; риск остеомиелита и пареза VII нерва.</td>
+              </tr>
+              <tr data-icd-group="H60" class="hover:bg-teal-50/30 transition">
+                <td class="py-2.5 px-3 font-bold text-teal-800 whitespace-nowrap">H60.3</td>
+                <td class="py-2.5 px-3 font-semibold text-slate-900">Другие инфекционные наружные отиты</td>
+                <td class="py-2.5 px-3 text-slate-700">Диффузный наружный отит (острый/хронический), «ухо пловца», инфекционные поражения кожи слухового прохода.</td>
+              </tr>
+              <tr data-icd-group="H60" class="hover:bg-teal-50/30 transition">
+                <td class="py-2.5 px-3 font-bold text-teal-800 whitespace-nowrap">H60.5</td>
+                <td class="py-2.5 px-3 font-semibold text-slate-900">Острый наружный отит неинфекционный</td>
+                <td class="py-2.5 px-3 text-slate-700">Острый контактный дерматит, аллергическая или актиническая реакция кожи наружного слухового прохода без первичной инфекции.</td>
+              </tr>
+              <tr data-icd-group="H60" class="hover:bg-teal-50/30 transition">
+                <td class="py-2.5 px-3 font-bold text-teal-800 whitespace-nowrap">H60.8 / H60.9</td>
+                <td class="py-2.5 px-3 font-semibold text-slate-900">Другие / Неуточнённый наружный отит</td>
+                <td class="py-2.5 px-3 text-slate-700">Хронический неинфекционный/экзематозный отит или неуточнённые формы воспаления наружного уха.</td>
+              </tr>
+              <tr data-icd-group="H61" class="hover:bg-teal-50/30 transition">
+                <td class="py-2.5 px-3 font-bold text-indigo-800 whitespace-nowrap">H61.0</td>
+                <td class="py-2.5 px-3 font-semibold text-slate-900">Перихондрит наружного уха</td>
+                <td class="py-2.5 px-3 text-slate-700">Воспаление надхрящницы ушной раковины и/или слухового прохода (часто после травмы, пирсинга, укусов, операций); мочка уха при изолированном поражении хряща не вовлечена.</td>
+              </tr>
+              <tr data-icd-group="H61" class="hover:bg-teal-50/30 transition">
+                <td class="py-2.5 px-3 font-bold text-indigo-800 whitespace-nowrap">H61.8 / H61.9</td>
+                <td class="py-2.5 px-3 font-semibold text-slate-900">Другие / Неуточнённые болезни наружного уха</td>
+                <td class="py-2.5 px-3 text-slate-700">Включая экзостозы, приобретённый стеноз/атрезию слухового прохода и уточнённые дерматологические состояния.</td>
+              </tr>
+              <tr data-icd-group="H62" class="hover:bg-teal-50/30 transition">
+                <td class="py-2.5 px-3 font-bold text-slate-800 whitespace-nowrap">H62.0–H62.8</td>
+                <td class="py-2.5 px-3 font-semibold text-slate-900">Поражения при болезнях других рубрик</td>
+                <td class="py-2.5 px-3 text-slate-700"><strong>H62.0</strong> — бактериальные болезни; <strong>H62.1</strong> — вирусные (в т.ч. герпес/Рамсея — Ханта); <strong>H62.2</strong> — <strong>микозы (отомикоз)</strong>; <strong>H62.3–H62.8</strong> — прочие инфекционные/системные болезни (в т.ч. рожа, экзема).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Блок 1.2: Клиника, параметры обследования и доп. методы + Чек-лист осмотра -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <article class="searchable-card lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Раздел 1.2 • Диагностика</span>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">Клиническая картина, параметры обследования и доп. методы</h2>
+          </div>
+
+          <div class="space-y-3 text-sm text-slate-700">
+            <div>
+              <h3 class="font-bold text-slate-900">1. Анамнез и жалобы</h3>
+              <p class="mt-1">Предрасполагающие факторы: купание в бассейнах/водоёмах, микротравмы при чистке ушей, сахарный диабет, иммунодефициты, аллергия; при подозрении на грибы — предшествующие курсы антибиотиков и топических ГКС, дисбиоз кишечника. Жалобы: зуд, боль (усиливается при жевании, открывании рта, иррадиирует в висок и позадичелюстную область), отделяемое (гнойное, слизистое, геморрагическое, с запахом или без), заложенность/снижение слуха, возможна гипертермия.</p>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900">2. Наружный осмотр и пальпация</h3>
+              <p class="mt-1">Осмотр ушной раковины, околоушной и заушной областей (инфильтраты, ссадины, экзематозные изменения, рожистые элементы). Пальпация околоушной зоны, козелка (<strong>болезненность при надавливании на козелок</strong> и тракции ушной раковины) и регионарных лимфоузлов.</p>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900">3. Отоскопия (начинают со здорового уха)</h3>
+              <p class="mt-1">Оценка ширины и формы наружного слухового прохода, гиперемии и инфильтрации кожи, степени сужения просвета (вплоть до смыкания стенок или нависания задневерхней стенки), серных масс, экзостозов, гнойно-эпидермальных масс или микотического налёта; объём и характер отделяемого (например, 1–2 и более «ватников»).</p>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900">4. Дополнительные методы обследования</h3>
+              <p class="mt-1"><strong>ОАК</strong> (лейкоцитоз, сдвиг формулы, ускорение СОЭ при выраженном воспалении); <strong>бактериологическое исследование</strong> отделяемого; <strong>микологическое исследование</strong> (нативные и окрашенные по Романовскому — Гимзе препараты + посев на грибы); <strong>аудиометрия / акуметрия</strong> (кондуктивное снижение при сужении/обтурации прохода, нормализующееся после туалета и введения узкой воронки); при тяжёлом течении или диабете — глюкоза крови и КТ височных костей.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Интерактивный чек-лист осмотра на приёме -->
+        <aside class="searchable-card lg:col-span-5 bg-white rounded-2xl border border-teal-200 shadow-sm p-5 sm:p-6 flex flex-col justify-between space-y-4 no-print">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Интерактивный протокол</span>
+                <h3 class="text-base font-bold text-slate-900">Чек-лист осмотра пациента</h3>
+              </div>
+              <span id="examChecklistProgress" class="text-xs font-bold text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-full">0 / 7</span>
+            </div>
+
+            <div id="examChecklistItems" class="space-y-2 text-sm">
+              <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 cursor-pointer border border-transparent hover:border-slate-200 transition">
+                <input type="checkbox" class="checklist-checkbox mt-1 h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600" />
+                <span class="text-slate-700">Собран анамнез: вода, травмы, антибиотики/ГКС, диабет, аллергия.</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 cursor-pointer border border-transparent hover:border-slate-200 transition">
+                <input type="checkbox" class="checklist-checkbox mt-1 h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600" />
+                <span class="text-slate-700">Проверены симптом козелка, тракция раковины и околоушная/заушная зоны.</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 cursor-pointer border border-transparent hover:border-slate-200 transition">
+                <input type="checkbox" class="checklist-checkbox mt-1 h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600" />
+                <span class="text-slate-700">Пальпированы регионарные лимфоузлы (околоушные, передне-/заднешейные).</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 cursor-pointer border border-transparent hover:border-slate-200 transition">
+                <input type="checkbox" class="checklist-checkbox mt-1 h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600" />
+                <span class="text-slate-700">Отоскопия начата со здорового уха; оценён просвет и характер отделяемого.</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 cursor-pointer border border-transparent hover:border-slate-200 transition">
+                <input type="checkbox" class="checklist-checkbox mt-1 h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600" />
+                <span class="text-slate-700">Оценена целостность барабанной перепонки (или зафиксирована невозможность обзора).</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 cursor-pointer border border-transparent hover:border-slate-200 transition">
+                <input type="checkbox" class="checklist-checkbox mt-1 h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600" />
+                <span class="text-slate-700">Выполнен кабинетный туалет слухового прохода перед назначением местной терапии.</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 cursor-pointer border border-transparent hover:border-slate-200 transition">
+                <input type="checkbox" class="checklist-checkbox mt-1 h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600" />
+                <span class="text-slate-700">При подозрении на микоз или рецидив взят мазок на микроскопию/посев и исключён диабет.</span>
+              </label>
+            </div>
+          </div>
+
+          <button
+            id="resetExamChecklistBtn"
+            type="button"
+            class="w-full py-2 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition cursor-pointer"
+          >
+            Сбросить чек-лист осмотра
+          </button>
+        </aside>
+      </div>
+
+      <!-- Блок 1.3: Дифференциальная диагностика -->
+      <article class="searchable-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="border-b border-slate-100 pb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Раздел 1.3 • Дифференциальная диагностика</span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">Наружный отит, острый средний отит и острый мастоидит</h2>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-y border-slate-200 text-slate-700">
+                <th class="py-2.5 px-3 font-semibold w-48">Признак</th>
+                <th class="py-2.5 px-3 font-semibold">Наружный отит</th>
+                <th class="py-2.5 px-3 font-semibold">Острый средний отит</th>
+                <th class="py-2.5 px-3 font-semibold">Острый мастоидит</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-2.5 px-3 font-semibold text-slate-900">Боль при нажатии на козелок</td>
+                <td class="py-2.5 px-3 font-medium text-teal-800">Резко положительна (усиливается при жевании)</td>
+                <td class="py-2.5 px-3">Отрицательна (кроме грудных детей при отсутствии костного отдела)</td>
+                <td class="py-2.5 px-3">Болезненность при пальпации площадки сосцевидного отростка</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-2.5 px-3 font-semibold text-slate-900">Заушная область / раковина</td>
+                <td class="py-2.5 px-3">Складка обычно сохранена; возможен перихондрит или дерматит раковины</td>
+                <td class="py-2.5 px-3">Без изменений (кроме редких ранних реакций у младенцев)</td>
+                <td class="py-2.5 px-3 font-medium text-rose-700">Сглаживание заушной складки, оттопыривание раковины кпереди и книзу</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-2.5 px-3 font-semibold text-slate-900">Отоскопия</td>
+                <td class="py-2.5 px-3">Отёк и сужение прохода; перепонка интактна или умеренно гиперемирована</td>
+                <td class="py-2.5 px-3">Просвет свободен; гиперемия, инфильтрация, выбухание или перфорация перепонки</td>
+                <td class="py-2.5 px-3 font-medium text-rose-700">Нависание задневерхней стенки костного отдела слухового прохода</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-2.5 px-3 font-semibold text-slate-900">Слух</td>
+                <td class="py-2.5 px-3">Не снижен или кондуктивно снижен при сужении/обтурации прохода</td>
+                <td class="py-2.5 px-3">Кондуктивная тугоухость, заложенность, аутофония</td>
+                <td class="py-2.5 px-3">Выраженное снижение слуха, обильное пульсирующее гноетечение</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Блок 1.4: Базовая и современная тактика лечения + Чек-лист назначений -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <article class="searchable-card lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Раздел 1.4 • Тактика в частной и амбулаторной практике</span>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">Базовая и современная тактика лечения</h2>
+          </div>
+
+          <ul class="space-y-2.5 text-sm text-slate-700 list-disc pl-5">
+            <li><strong>Кабинетный туалет перед каплями:</strong> бережное удаление экссудата, эпидермальных масс и корочек (промывание тёплым 2% раствором борной кислоты или фурацилином 1:5000, аспирация, высушивание) — без этого капли не достигают кожи. При резком отёке ставят расширяющую турунду на 24–48 ч и пропитывают её каплями.</li>
+            <li><strong>Обезболивание:</strong> основа купирования острой боли в первые 48–72 часа — <strong>системные НПВС или парацетамол</strong>; капли с местными анестетиками не должны заменять системную аналгезию и повышают риск контактного дерматита.</li>
+            <li><strong>Контроль безопасности при перфорации и шунтах:</strong> при неясной перепонке, перфорации или тимпаностомическом шунте исключают ототоксичные аминогликозиды (неомицин, фрамицетин, гентамицин) и раздражающие спиртовые растворы; выбирают безопасные формы (офлоксацин, рифамицин).</li>
+            <li><strong>Системные антибиотики — строго по показаниям:</strong> при неосложнённом диффузном отите не требуются. Назначают при выходе процесса за пределы слухового прохода (перихондрит, целлюлит), лихорадке/интоксикации, сахарном диабете, иммунодефицитах или отсутствии эффекта местной терапии через 48–72 ч (амоксициллин/клавуланат; взрослым по строгим показаниям — ципрофлоксацин).</li>
+            <li><strong>Физиотерапия и профилактика:</strong> по показаниям и с учётом формы — УВЧ, УФО, лазеротерапия, сухое тепло/компрессы (при отсутствии гнойного расплавления); запрет чистки ватными палочками и защита ушей при купании.</li>
+          </ul>
+        </article>
+
+        <!-- Чек-лист безопасных назначений -->
+        <aside class="searchable-card lg:col-span-5 bg-white rounded-2xl border border-amber-200 shadow-sm p-5 sm:p-6 flex flex-col justify-between space-y-4 no-print">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Контроль качества</span>
+                <h3 class="text-base font-bold text-slate-900">Чек-лист перед выпиской рецепта</h3>
+              </div>
+              <span id="rxChecklistProgress" class="text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">0 / 5</span>
+            </div>
+
+            <div class="space-y-2 text-sm">
+              <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 cursor-pointer transition">
+                <input type="checkbox" class="rx-checkbox mt-1 h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600" />
+                <span class="text-slate-700">Проверена целостность барабанной перепонки и наличие шунтов/перфорации.</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 cursor-pointer transition">
+                <input type="checkbox" class="rx-checkbox mt-1 h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600" />
+                <span class="text-slate-700">Исключены ототоксичные капли при риске перфорации и отменён антибиотик при микозе.</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 cursor-pointer transition">
+                <input type="checkbox" class="rx-checkbox mt-1 h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600" />
+                <span class="text-slate-700">Назначено адекватное системное обезболивание (НПВС/парацетамол) при выраженной боли.</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 cursor-pointer transition">
+                <input type="checkbox" class="rx-checkbox mt-1 h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600" />
+                <span class="text-slate-700">Пациенту объяснены согревание капель, 60 сек лёжа на боку и нажатие на козелок.</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 cursor-pointer transition">
+                <input type="checkbox" class="rx-checkbox mt-1 h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600" />
+                <span class="text-slate-700">Назначен контрольный осмотр через 48–72 часа (при отсутствии улучшения — коррекция).</span>
+              </label>
+            </div>
+          </div>
+
+          <button
+            id="resetRxChecklistBtn"
+            type="button"
+            class="w-full py-2 px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition cursor-pointer"
+          >
+            Сбросить чек-лист назначений
+          </button>
+        </aside>
+      </div>
+
+      <!-- Блок 1.5: Разбор Комбинил Дуо / Комбинил и сравнение с аналогами -->
+      <article class="searchable-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Раздел 1.5 • Фармакотерапия</span>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">Комбинил Дуо / Комбинил и сравнение с аналогами</h2>
+          </div>
+          <span class="text-xs font-semibold text-teal-800 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full">
+            Ципрофлоксацин 3 мг/мл + Дексаметазон 1 мг/мл
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="p-4 rounded-xl bg-teal-50/60 border border-teal-100 space-y-1.5">
+            <h3 class="font-bold text-teal-950">Состав и схема</h3>
+            <p class="text-slate-700"><strong>Ципрофлоксацин 3,0 мг</strong> + <strong>Дексаметазон 1,0 мг</strong> в 1 мл. Стандартная схема при остром бактериальном наружном отите: по <strong>4 капли 2 раза в день</strong> курсом <strong>7 дней</strong>. В отиатрии применяется <strong>с 1 года</strong> (сверяйте возрастной порог по актуальной инструкции). После вскрытия годен <strong>45 суток</strong>.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <h3 class="font-bold text-slate-900">Преимущества на приёме</h3>
+            <p class="text-slate-700">Удобная кратность <strong>2 раза в сутки</strong> повышает комплаенс. Ципрофлоксацин перекрывает <em>Pseudomonas aeruginosa</em> и <em>Staphylococcus aureus</em> без ототоксичности; дексаметазон быстро снимает отёк и боль уже в первые 24–48 часов. Разрешён при оторее у пациентов с тимпаностомическим шунтом.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-200 space-y-1.5">
+            <h3 class="font-bold text-rose-900">Ограничения и противопоказания</h3>
+            <p class="text-rose-950"><strong>Противопоказан при перфорации барабанной перепонки</strong> (без шунта), вирусных и грибковых поражениях уха, при беременности и лактации. Если целостность перепонки не подтверждена из-за отёка/экссудата, безопаснее стартовать с монопрепарата (офлоксацин или рифамицин).</p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto pt-1">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-y border-slate-200 text-slate-700">
+                <th class="py-2.5 px-3 font-semibold">Препарат</th>
+                <th class="py-2.5 px-3 font-semibold">Состав</th>
+                <th class="py-2.5 px-3 font-semibold">Кратность / курс</th>
+                <th class="py-2.5 px-3 font-semibold">Практические нюансы</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-2.5 px-3 font-bold text-slate-900">Комбинил Дуо / Комбинил</td>
+                <td class="py-2.5 px-3">Ципрофлоксацин + Дексаметазон</td>
+                <td class="py-2.5 px-3">4 капли 2 р/сут, 7 дней</td>
+                <td class="py-2.5 px-3">Быстро снимает отёк и боль; с 1 года в ухо; противопоказан при перфорации без шунта; годен 45 дней после вскрытия.</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-2.5 px-3 font-bold text-slate-900">Ципромед</td>
+                <td class="py-2.5 px-3">Ципрофлоксацин (моно)</td>
+                <td class="py-2.5 px-3">Обычно 3 р/сут, 7 дней</td>
+                <td class="py-2.5 px-3">Без ГКС — полезен, когда гормональный компонент не нужен или есть настороженность по грибковому росту.</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-2.5 px-3 font-bold text-slate-900">Данцил / Унифлокс</td>
+                <td class="py-2.5 px-3">Офлоксацин (моно)</td>
+                <td class="py-2.5 px-3">2 р/сут (по 2–4 капли), 7 дней</td>
+                <td class="py-2.5 px-3">Разрешён с 1 года; безопасен при перфорации барабанной перепонки и отсутствии ототоксичности.</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-2.5 px-3 font-bold text-slate-900">Кандибиотик</td>
+                <td class="py-2.5 px-3">Хлорамфеникол + Беклометазон + Клотримазол + Лидокаин</td>
+                <td class="py-2.5 px-3">3–4 р/сут (по 4–5 капель)</td>
+                <td class="py-2.5 px-3">Многокомпонентный (антибиотик + антимикотик + ГКС + анестетик); противопоказан при перфорации; может быть недоступен в ряде стран.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- РАЗДЕЛ 2: ОТОМИКОЗ И ЗАМЕНА КАНДИБИОТИКА                              -->
+    <!-- ===================================================================== -->
+    <section id="section-otomycosis" data-section-title="2. Отомикоз и замена Кандибиотика" class="tab-panel hidden space-y-7">
+      <!-- Блок 2.1: Этиология, факторы риска и интерактивный фильтр возбудителей -->
+      <article class="searchable-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-700">Раздел 2.1 • МКБ-10: H62.2 (B36.9 / B37.8)</span>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">Этиология, факторы риска и отоскопические признаки по возбудителям</h2>
+          </div>
+          <span class="text-xs font-semibold text-indigo-800 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full">
+            Наружный проход, перепонка, среднее ухо, трепанационные полости
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="font-bold text-slate-900 mb-1">Основные возбудители</h3>
+            <p class="text-slate-700">Плесневые грибы рода <strong>Aspergillus</strong> (<em>Aspergillus niger</em>, <em>Aspergillus flavus</em>, <em>A. fumigatus</em>, <em>A. glaucus</em>), дрожжеподобные грибы рода <strong>Candida</strong> (<em>Candida albicans</em>, <em>Candida stellatoidea</em>) и грибы рода <strong>Penicillium</strong>; нередки микст-инфекции с бактериями.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-100">
+            <h3 class="font-bold text-indigo-950 mb-1">Ключевые факторы риска</h3>
+            <p class="text-slate-700">Предшествующее системное или местное применение <strong>антибиотиков</strong> и <strong>глюкокортикоидов</strong>, попадание воды в ухо, микротравмы при чистке, нарушение биоценоза кишечника, сахарный диабет, экзема и дерматиты наружного слухового прохода.</p>
+          </div>
+        </div>
+
+        <!-- Интерактивный фильтр возбудителей -->
+        <div class="flex flex-wrap items-center gap-2 pt-1 no-print">
+          <span class="text-xs font-semibold text-slate-500 mr-1">Фильтр возбудителя:</span>
+          <button type="button" data-fungi-filter="all" class="fungi-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-700 text-white cursor-pointer">Все возбудители</button>
+          <button type="button" data-fungi-filter="aspergillus-niger" class="fungi-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Aspergillus niger</button>
+          <button type="button" data-fungi-filter="aspergillus-flavus" class="fungi-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Aspergillus flavus / glaucus</button>
+          <button type="button" data-fungi-filter="candida" class="fungi-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Candida spp.</button>
+          <button type="button" data-fungi-filter="penicillium" class="fungi-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Penicillium spp.</button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-y border-slate-200 text-slate-700">
+                <th class="py-2.5 px-3 font-semibold w-52">Возбудитель</th>
+                <th class="py-2.5 px-3 font-semibold">Отоскопический вид отделяемого / субстрата</th>
+                <th class="py-2.5 px-3 font-semibold">Клинические особенности и акцент терапии</th>
+              </tr>
+            </thead>
+            <tbody id="fungiTableBody" class="divide-y divide-slate-100 text-slate-700">
+              <tr data-fungi-group="aspergillus-niger" class="hover:bg-indigo-50/30 transition">
+                <td class="py-2.5 px-3 font-bold text-slate-900">Aspergillus niger</td>
+                <td class="py-2.5 px-3">Серо-чёрные или тёмно-коричневые массы с мелкими <strong>чёрными точками</strong> (напоминают влажную промокательную бумагу).</td>
+                <td class="py-2.5 px-3">Плёнчатые налёты на костном отделе и перепонке, выраженный отёк; чувствителен к нафтифину, тербинафину, хлорнитрофенолу / нитрофунгину, клотримазолу.</td>
+              </tr>
+              <tr data-fungi-group="aspergillus-flavus" class="hover:bg-indigo-50/30 transition">
+                <td class="py-2.5 px-3 font-bold text-slate-900">Aspergillus flavus / glaucus</td>
+                <td class="py-2.5 px-3">Субстрат <strong>жёлтого</strong> или желтовато-зелёного оттенка, нередко плотно обтурирующий просвет в виде пробки.</td>
+                <td class="py-2.5 px-3">Выраженный зуд и кондуктивная заложенность до туалета прохода; требует тщательного механического удаления масс и курса антимикотиков.</td>
+              </tr>
+              <tr data-fungi-group="candida" class="hover:bg-indigo-50/30 transition">
+                <td class="py-2.5 px-3 font-bold text-slate-900">Candida spp. (C. albicans, C. stellatoidea)</td>
+                <td class="py-2.5 px-3">Отделяемое <strong>белого или желтовато-белого цвета</strong>, жидкое либо рыхлой <strong>творожистой консистенции</strong>.</td>
+                <td class="py-2.5 px-3">Часто сочетается с мацерацией и мокнутием перепончато-хрящевого отдела/раковины; базовый выбор — клотримазол (1% раствор/крем), при показаниях — системные антимикотики.</td>
+              </tr>
+              <tr data-fungi-group="penicillium" class="hover:bg-indigo-50/30 transition">
+                <td class="py-2.5 px-3 font-bold text-slate-900">Penicillium spp.</td>
+                <td class="py-2.5 px-3">Серовато-жёлтые или зеленоватые массы умеренной плотности.</td>
+                <td class="py-2.5 px-3">Клинически близок к аспергиллёзу; требует микроскопии/посева и местного применения противогрибковых средств на турундах.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Блок 2.2: Диагностика, длительность, критерий излеченности и местная/системная терапия -->
+      <article class="searchable-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="border-b border-slate-100 pb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-700">Раздел 2.2 • Протокол ведения отомикоза</span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">Диагностика, сроки лечения, критерий излеченности и терапия</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-700">
+          <div class="space-y-2">
+            <h3 class="font-bold text-slate-900">Диагностика и контроль излечения</h3>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li>Отоскопия / микроскопия (оценка стенок, барабанной перепонки и послеоперационных полостей).</li>
+              <li><strong>Микроскопия</strong> (нативные и окрашенные по Романовскому — Гимзе мазки) и <strong>культуральный посев</strong> на грибы.</li>
+              <li><strong>Длительность местного лечения:</strong> обычно <strong>2–4 недели</strong> (в схемах — 2–3 недели с продолжением до 3–4 недель по клинике).</li>
+              <li><strong>Критерий излеченности:</strong> <strong>троекратные отрицательные результаты микологического исследования</strong>.</li>
+            </ul>
+          </div>
+          <div class="space-y-2">
+            <h3 class="font-bold text-slate-900">Местная и системная терапия</h3>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong>Отмена любых антибиотиков</strong> (местных и системных), стимулирующих грибковый рост.</li>
+              <li><strong>Туалет с перекисью водорода</strong> и механическое очищение прохода перед каждой закладкой турунды.</li>
+              <li><strong>Турунды на 15–20 минут 1–2 раза в день</strong> с антимикотиками (клотримазол, нафтифин, тербинафин, нистатин, леворин, нитрофунгин и др.).</li>
+              <li><strong>Системная терапия</strong> (при кандидамикозе, затяжном или рецидивирующем течении): <strong>нистатин</strong> внутрь по 3–4 млн ЕД/сут (14 дней; при *C. stellatoidea* — до 3 недель), <strong>флуконазол</strong> (150 мг 1 раз/нед или 50 мг 1 раз/сут 2–4 нед; детям 3 мг/кг/сут 2–3 нед) или <strong>итраконазол</strong> по показаниям; восстановление биоценоза кишечника, исключение сладостей и воды в ухе.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Блок 2.3: Замена Кандибиотика и работа с растворами/спреями для стоп на турунде -->
+      <article class="searchable-card bg-white rounded-2xl border border-indigo-200 shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-700">Раздел 2.3 • Практика при недоступности Кандибиотика</span>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">Замена компонентов Кандибиотика и спреи/растворы на турунде</h2>
+          </div>
+          <span class="text-xs font-semibold text-indigo-900 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full">
+            Актуально для регионов без регистрации Кандибиотика
+          </span>
+        </div>
+
+        <p class="text-sm text-slate-700 leading-relaxed">
+          Если <strong>Кандибиотик</strong> недоступен в аптечной сети региона, при отомикозе логичнее перейти к прицельной антимикотической терапии: <strong>клотримазол</strong> (1% раствор/крем — база при кандидозе и смешанном фоне), <strong>нафтифин</strong> (1% раствор/спрей) или <strong>тербинафин</strong> (1% спрей/раствор — активен при плесневых и дрожжевых грибах), а при выраженном отёке/воспалении сочетать с туалетом прохода, коротким топическим ГКС (по показаниям) и системным обезболиванием (НПВС/парацетамол) вместо расчёта на лидокаин в каплях.
+        </p>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-indigo-50/70 border-y border-indigo-100 text-indigo-950">
+                <th class="py-2.5 px-3 font-semibold w-52">Средство (форма)</th>
+                <th class="py-2.5 px-3 font-semibold">Основа и спектр действия</th>
+                <th class="py-2.5 px-3 font-semibold">Правила применения на турунде и ограничения</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-2.5 px-3 font-bold text-slate-900">Клотримазол 1% (раствор / спрей / крем)</td>
+                <td class="py-2.5 px-3">Сильный выбор при <em>Candida</em> и микстах. Классический раствор 1% часто на безспиртовой основе (пропиленгликоль/макрогол).</td>
+                <td class="py-2.5 px-3">Наносить на турунду (15–20 мин 1–2 р/сут, курс 2–4 нед). Безспиртовой раствор мягче переносится при мацерации и не обжигает, но при перфорации учитывают инструкцию к форме.</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-2.5 px-3 font-bold text-slate-900">Нафтифин 1% (раствор / спрей)</td>
+                <td class="py-2.5 px-3">Аллиламин; активен против плесневых (<em>Aspergillus</em>) и дрожжевых грибов, уменьшает зуд и воспаление.</td>
+                <td class="py-2.5 px-3">Обычно имеет <strong>спиртовую (этанол) основу</strong> — <strong>только при целой барабанной перепонке</strong>! Наносить на турунду, не распылять струёй в ухо.</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-2.5 px-3 font-bold text-slate-900">Тербинафин 1% (спрей / раствор)</td>
+                <td class="py-2.5 px-3">Аллиламин широкого антимикотического спектра (<em>Aspergillus</em> и <em>Candida</em>); удобен для дозирования на турунду.</td>
+                <td class="py-2.5 px-3">Спреи чаще содержат <strong>этанол</strong> — <strong>распылять строго на ватную турунду вне уха</strong> (2–3 нажатия до увлажнения), применять при сохранной перепонке; предупреждать о возможном жжении на эрозиях.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-950">
+          <strong>Золотое правило работы со спреями от грибка стоп:</strong> никогда не брызгать спрей прямо в слуховой проход (баротравма/резкое раздражение/головокружение) и не применять спиртовые растворы при перфорации барабанной перепонки или в открытых полостях среднего уха.
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- РАЗДЕЛ 3: КЛИНИКА И ТАКТИКА ПО ВИДАМ ОТИТА                            -->
+    <!-- ===================================================================== -->
+    <section id="section-clinic-tactics" data-section-title="3. Клиника и тактика по видам отита" class="tab-panel hidden space-y-6">
+      <article class="searchable-card bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+        <div class="border-b border-slate-100 pb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Раздел 3 • Быстрый выбор по клинической форме</span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">Клиника и тактика при разных видах наружного отита</h2>
+        </div>
+
+        <!-- Переключатель клинической формы -->
+        <div id="formSelectorButtons" class="flex flex-wrap gap-2 no-print">
+          <button type="button" data-form-key="diffuse" class="form-select-btn px-3.5 py-2 rounded-xl text-sm font-semibold bg-teal-700 text-white cursor-pointer">
+            Диффузный наружный отит
+          </button>
+          <button type="button" data-form-key="furuncle" class="form-select-btn px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            Ограниченный (фурункул) / перихондрит
+          </button>
+          <button type="button" data-form-key="malignant" class="form-select-btn px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            Злокачественный наружный отит
+          </button>
+          <button type="button" data-form-key="otomycosis" class="form-select-btn px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            Отомикоз
+          </button>
+          <button type="button" data-form-key="perforation-risk" class="form-select-btn px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+            Риск перфорации / оторея / шунт
+          </button>
+        </div>
+
+        <!-- Динамическая карточка выбранной формы -->
+        <div id="clinicalFormDetailCard" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-4"></div>
+
+        <!-- Сводная таблица всех форм для быстрого сравнения -->
+        <div class="overflow-x-auto pt-2">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-2">Сводная шпаргалка по всем формам</h3>
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-50 border-y border-slate-200 text-slate-700">
+                <th class="py-2.5 px-3 font-semibold">Форма</th>
+                <th class="py-2.5 px-3 font-semibold">Ведущие симптомы</th>
+                <th class="py-2.5 px-3 font-semibold">Отоскопия / осмотр</th>
+                <th class="py-2.5 px-3 font-semibold">Тактика первого выбора</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-2.5 px-3 font-semibold text-slate-900">Диффузный (H60.1 / H60.3)</td>
+                <td class="py-2.5 px-3">Боль при нажатии на козелок и жевании, зуд, отделяемое, заложенность.</td>
+                <td class="py-2.5 px-3">Разлитая гиперемия и отёк кожи прохода, сужение просвета, экссудат.</td>
+                <td class="py-2.5 px-3">Туалет + капли с фторхинолоном (± ГКС, напр. Комбинил Дуо) + НПВС/парацетамол.</td>
+              </tr>
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-2.5 px-3 font-semibold text-slate-900">Фурункул (H60.0) / Перихондрит (H61.0)</td>
+                <td class="py-2.5 px-3">Резкая локальная или ушная боль, отёк хрящевой части или ушной раковины.</td>
+                <td class="py-2.5 px-3">Локальный инфильтрат/абсцесс в проходе или утолщение/гиперемия раковины (мочка интактна).</td>
+                <td class="py-2.5 px-3">Турунды с мазями, вскрытие абсцесса при флюктуации; при перихондрите — системные антибиотики.</td>
+              </tr>
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-2.5 px-3 font-semibold text-slate-900">Злокачественный (H60.2)</td>
+                <td class="py-2.5 px-3">Упорная ночная оталгия, гноетечение, диабет/иммунодефицит, возможен парез VII нерва.</td>
+                <td class="py-2.5 px-3">Отёк прохода, грануляции (часто на границе костного и хрящевого отделов).</td>
+                <td class="py-2.5 px-3">Срочная верификация (КТ височных костей, глюкоза), системная антисинегнойная терапия, стационар.</td>
+              </tr>
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-2.5 px-3 font-semibold text-slate-900">Отомикоз (H62.2)</td>
+                <td class="py-2.5 px-3">Выраженный зуд, заложенность, отделяемое после антибиотиков/ГКС/воды.</td>
+                <td class="py-2.5 px-3">Чёрные точки (*A. niger*), жёлтые/зелёные или белые творожистые (*Candida*) массы.</td>
+                <td class="py-2.5 px-3">Отмена антибиотиков, туалет (в т.ч. H₂O₂), антимикотики на турундах 2–4 нед; системные по показаниям.</td>
+              </tr>
+              <tr class="hover:bg-slate-50/80">
+                <td class="py-2.5 px-3 font-semibold text-slate-900">Перфорация / шунт / неясный обзор</td>
+                <td class="py-2.5 px-3">Оторея, снижение слуха, невозможность осмотреть перепонку из-за отёка/выделений.</td>
+                <td class="py-2.5 px-3">Дефект барабанной перепонки, шунт или просвет закрыт экссудатом/отёком.</td>
+                <td class="py-2.5 px-3">Только не-ототоксичные капли (офлоксацин, рифамицин); без аминогликозидов и спирта.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- РАЗДЕЛ 4: СИТУАЦИОННЫЕ ЗАДАЧИ                                        -->
+    <!-- ===================================================================== -->
+    <section id="section-cases" data-section-title="4. Ситуационные задачи" class="tab-panel hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Раздел 4 • Разбор клинических сценариев</span>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">Ситуационные задачи для амбулаторного приёма</h2>
+          </div>
+          <div class="flex gap-2 no-print">
+            <button id="expandAllCasesBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100 transition cursor-pointer">
+              Раскрыть все решения
+            </button>
+            <button id="collapseAllCasesBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+              Скрыть все решения
+            </button>
+          </div>
+        </div>
+
+        <div id="casesContainer" class="space-y-5"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал приложения -->
+  <footer class="bg-white border-t border-slate-200 mt-10 py-5 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Справочник оториноларинголога • Наружные отиты и отомикозы (информационно-справочный материал; сверяйте инструкции к ЛС и локальные протоколы).</span>
+      <button
+        type="button"
+        onclick="window.print()"
+        class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold transition cursor-pointer"
+      >
+        Печать / Сохранить в PDF
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Данные по клиническим формам наружного отита для Раздела 3
+     */
+    const CLINICAL_FORMS = {
+      diffuse: {
+        title: 'Острый диффузный наружный отит (МКБ-10: H60.1 / H60.3)',
+        badge: 'Бактериальный / «ухо пловца»',
+        badgeClass: 'bg-teal-100 text-teal-900',
+        complaints: 'Боль в ухе, усиливающаяся при надавливании на козелок и жевании, зуд, слизисто-гнойное или гнойное отделяемое, чувство заложенности.',
+        otoscopy: 'Диффузная гиперемия и отёк кожи слухового прохода, сужение просвета, влажный экссудат/слущенный эпидермис; при доступном обзоре барабанная перепонка не выбухает.',
+        tactics: [
+          'Аккуратный кабинетный туалет слухового прохода (аспирация/очищение), при резком отёке — расширяющая турунда на 24–48 ч.',
+          'Топические капли с фторхинолоном ± ГКС (например, Комбинил Дуо: по 4 капли 2 раза в день 7 дней при целой перепонке).',
+          'Системное обезболивание (НПВС или парацетамол) в первые 48–72 часа; системные антибиотики — только при распространённом процессе или факторах риска.'
+        ],
+        redFlags: 'Выход отёка и гиперемии на ушную раковину/заушную область, лихорадка, сахарный диабет, отсутствие динамики через 48–72 часа.'
+      },
+      furuncle: {
+        title: 'Ограниченный наружный отит / фурункул (H60.0) и перихондрит (H61.0)',
+        badge: 'Локальный гнойный / хрящевой риск',
+        badgeClass: 'bg-amber-100 text-amber-900',
+        complaints: 'При фурункуле — резкая локальная боль в ухе, иррадиирующая в висок и челюсть, усиливающаяся при жевании. При перихондрите — распирающая боль в ушной раковине.',
+        otoscopy: 'При фурункуле — ограниченный болезненный инфильтрат/выбухание в перепончато-хрящевом отделе. При перихондрите — утолщение, гиперемия кожи раковины/прохода (мочка уха при изолированном перихондрите не поражена).',
+        tactics: [
+          'Турунды с мазями (например, мупироцин или комбинированные мази по показаниям), бережный туалет.',
+          'При формировании абсцесса фурункула — вскрытие и дренирование.',
+          'При перихондрите и выраженном воспалении — системная антибактериальная терапия и контроль динамики.'
+        ],
+        redFlags: 'Флюктуация/абсцедирование, распространение на околоушную клетчатку, деформация хряща ушной раковины, лихорадка.'
+      },
+      malignant: {
+        title: 'Злокачественный (некротизирующий) наружный отит (МКБ-10: H60.2)',
+        badge: 'Высокая настороженность',
+        badgeClass: 'bg-rose-100 text-rose-900',
+        complaints: 'Мучительная, часто ночная оталгия, не соответствующая банальному наружному отиту, длительное гноетечение, возможны осиплость/дисфагия или асимметрия лица.',
+        otoscopy: 'Отёк и сужение слухового прохода, грануляции (типично на границе костного и хрящевого отделов), гнойное отделяемое.',
+        tactics: [
+          'Немедленно оценить группу риска (возраст, сахарный диабет, иммунодефицит), провести микробиологию, глюкозу крови и КТ височных костей.',
+          'Начать системную антисинегнойную антибактериальную терапию и направить пациента в профильный стационар / на междисциплинарный консилиум.'
+        ],
+        redFlags: 'Сахарный диабет или иммуносупрессия + упорная ночная боль и грануляции, парез лицевого нерва (VII пара) или других ЧМН, признаки остеомиелита основания черепа.'
+      },
+      otomycosis: {
+        title: 'Отомикоз — грибковое поражение уха (МКБ-10: H62.2)',
+        badge: 'Плесневые и дрожжевые грибы',
+        badgeClass: 'bg-indigo-100 text-indigo-900',
+        complaints: 'Мучительный зуд, заложенность слухового прохода, отделяемое различного цвета и консистенции, часто после курсов антибиотиков или гормональных капель.',
+        otoscopy: 'Чёрные точки (*Aspergillus niger*), жёлтые/зелёные массы (*Aspergillus flavus/glaucus*) или белые творожистые налёты (*Candida*); почти всегда вовлекается барабанная перепонка.',
+        tactics: [
+          'Полная отмена местных и системных антибиотиков; тщательный туалет прохода (в т.ч. с перекисью водорода) и удаление грибковых масс.',
+          'Местные антимикотики на турундах на 15–20 мин 1–2 раза в день курсом 2–4 недели (клотримазол, нафтифин, тербинафин — с учётом целостности перепонки и основы).',
+          'При необходимости — системные антимикотики (флуконазол, нистатин, итраконазол); контроль излечения — 3 отрицательных микологических анализа.'
+        ],
+        redFlags: 'Вовлечение среднего уха/перфорация, некупируемый болевой синдром, иммунодефицит или рецидив после курса терапии.'
+      },
+      'perforation-risk': {
+        title: 'Риск перфорации барабанной перепонки / оторея / шунт',
+        badge: 'Безопасность среднего уха',
+        badgeClass: 'bg-sky-100 text-sky-900',
+        complaints: 'Выделения из уха (слизисто-гнойные, гнойные или слизистые), снижение слуха, иногда предшествовавшая острая боль в ухе на фоне ОРВИ.',
+        otoscopy: 'Перфорация барабанной перепонки, тимпаностомический шунт либо невозможность осмотреть перепонку из-за отёка и экссудата.',
+        tactics: [
+          'Очищать проход бережно (аспирация/сухой туалет), избегая агрессивного давления.',
+          'Назначать только не-ототоксичные местные препараты (офлоксацин, рифамицин) и системное обезболивание (НПВС/парацетамол).',
+          'Не применять капли с аминогликозидами и спиртосодержащие растворы.'
+        ],
+        redFlags: 'Головокружение, нистагм, шум в ухе/сенсоневральное ухудшение слуха (риск лабиринтита), головная боль или менингеальные симптомы.'
+      }
+    };
+
+    /**
+     * Клинические ситуационные задачи для Раздела 4
+     */
+    const CLINICAL_CASES = [
+      {
+        id: 'case-1',
+        number: 'Кейс 1',
+        title: 'Острый диффузный наружный отит после купания',
+        vignette: 'Мужчина 28 лет обратился в частную клинику через 2 дня после купания в открытом водоёме. Жалуется на нарастающую боль в правом ухе, усиливающуюся при жевании, зуд и скудные выделения. При осмотре: резкая болезненность при надавливании на козелок справа, кожа наружного слухового прохода диффузно отёчна и гиперемирована, просвет сужен наполовину, барабанная перепонка цела, серая, опознавательные знаки просматриваются.',
+        diagnosis: 'Острый диффузный наружный отит справа (МКБ-10: H60.1 / H60.3).',
+        tactics: 'Провести бережный кабинетный туалет слухового прохода; назначить топический фторхинолон с ГКС (например, Комбинил Дуо по 4 капли 2 раза в день 7 дней) с инструктажем по согреванию флакона и 60-секундному удержанию на боку; при выраженной боли — ибупрофен или парацетамол внутрь; запретить чистку палочками и попадание воды; контроль через 48–72 часа.',
+        pitfalls: 'Назначать системный антибиотик «на всякий случай» при неосложнённом диффузном отите или ограничиваться каплями без предварительного туалета слухового прохода и адекватного обезболивания.'
+      },
+      {
+        id: 'case-2',
+        number: 'Кейс 2',
+        title: 'Отомикоз после курса антибиотиков при недоступности Кандибиотика',
+        vignette: 'Женщина 36 лет жалуется на выраженный зуд, заложенность и белые творожистые выделения из левого уха в течение 10 дней. Неделю назад закончила системный курс антибиотиков по поводу синусита и капала комбинированные ушные капли. При отоскопии: в проходе белые крошковатые массы, гиперемия кожи и барабанной перепонки, перфорации нет. В местных аптеках Кандибиотика нет.',
+        diagnosis: 'Отомикоз (вероятно кандидозный, МКБ-10: H62.2).',
+        tactics: 'Отменить все антибактериальные препараты; выполнить туалет прохода (в т.ч. с перекисью водорода) и взять мазок на микроскопию и посев на грибы; назначить местный антимикотик на ватной турунде (например, 1% раствор клотримазола или спрей тербинафина/нафтифина 1% — строго на турунду на 15–20 мин 1–2 раза в день) курсом 2–4 недели; при необходимости — системный антимикотик (флуконазол или нистатин по показаниям) и коррекция биоценоза кишечника. Критерий излечения — троекратные отрицательные микологические анализы.',
+        pitfalls: 'Продолжать антибактериальные/гормональные ушные капли, распылять спрей струёй прямо в ухо или прекращать лечение на 5-й день после исчезновения зуда.'
+      },
+      {
+        id: 'case-3',
+        number: 'Кейс 3',
+        title: 'Сомнение в целостности барабанной перепонки и оторея',
+        vignette: 'Ребёнок 6 лет доставлен с жалобами на выделения из левого уха, появившиеся после 2 дней боли на фоне ОРВИ. Слуховой проход заполнен слизисто-гнойным отделяемым, после осторожного туалета виден отёк глубоких отделов и дефект/нечёткость контуров барабанной перепонки.',
+        diagnosis: 'Острый гнойный средний отит (перфоративная стадия) / ситуация с нарушенной целостностью барабанной перепонки.',
+        tactics: 'Выбирать только не-ототоксичные местные препараты (офлоксацин или рифамицин) и системное обезболивание/симптоматическую терапию по показаниям; строго оберегать ухо от попадания воды и промываний под давлением; оценить носовое дыхание и вести под наблюдением оториноларинголога.',
+        pitfalls: 'Назначать капли с ототоксичными аминогликозидами (неомицин, фрамицетин, гентамицин), спиртовые растворы или препараты, противопоказанные при перфорации барабанной перепонки.'
+      },
+      {
+        id: 'case-4',
+        number: 'Кейс 4',
+        title: 'Выраженная ночная оталгия и грануляции у пациента с диабетом',
+        vignette: 'Мужчина 67 лет с сахарным диабетом 2-го типа обратился с мучительной ночной болью в левом ухе, сохраняющейся более 3 недель несмотря на амбулаторные ушные капли, и гнойным отделяемым. При отоскопии: сужение прохода, грануляции на нижней/задней стенке и у границ костного и хрящевого отделов.',
+        diagnosis: 'Настороженность в отношении злокачественного (некротизирующего) наружного отита (МКБ-10: H60.2).',
+        tactics: 'Провести срочное дообследование (глюкоза крови/гликированный гемоглобин, микробиологический посев, КТ височных костей), неврологический осмотр (оценка функции лицевого нерва и других ЧМН) и начать системную антисинегнойную терапию с направлением в профильный стационар.',
+        pitfalls: 'Расценить состояние как банальный диффузный наружный отит и ограничиться только ушными каплями без оценки диабета, КТ и системной терапии.'
+      }
+    ];
+
+    /**
+     * Экранирование спецсимволов RegExp для безопасной подсветки поиска
+     */
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    /**
+     * Активация выбранной вкладки раздела
+     */
+    function activateTab(tabKey) {
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const isTarget = btn.getAttribute('data-tab') === tabKey;
+        btn.classList.toggle('active', isTarget);
+      });
+
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
+        const panelId = panel.id.replace('section-', '');
+        panel.classList.toggle('hidden', panelId !== tabKey);
+      });
+    }
+
+    /**
+     * Рендеринг карточки выбранной клинической формы в Разделе 3
+     */
+    function renderClinicalForm(formKey) {
+      const form = CLINICAL_FORMS[formKey] || CLINICAL_FORMS.diffuse;
+      const card = document.getElementById('clinicalFormDetailCard');
+      if (!card) return;
+
+      const tacticsHtml = form.tactics.map((item) => `<li>${item}</li>`).join('');
+      card.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">${form.title}</h3>
+          <span class="text-xs font-bold px-3 py-1 rounded-full ${form.badgeClass}">${form.badge}</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="bg-white rounded-xl p-3.5 border border-slate-200/80 space-y-1">
+            <div class="font-bold text-slate-900">Жалобы и клиника</div>
+            <p class="text-slate-700 leading-relaxed">${form.complaints}</p>
+          </div>
+          <div class="bg-white rounded-xl p-3.5 border border-slate-200/80 space-y-1">
+            <div class="font-bold text-slate-900">Отоскопия и наружный осмотр</div>
+            <p class="text-slate-700 leading-relaxed">${form.otoscopy}</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl p-4 border border-slate-200/80 space-y-1.5 text-sm">
+          <div class="font-bold text-teal-900">Алгоритм тактики лечения</div>
+          <ul class="list-disc pl-5 space-y-1 text-slate-700">${tacticsHtml}</ul>
+        </div>
+        <div class="rounded-xl bg-rose-50 border border-rose-200 p-3.5 text-sm text-rose-950">
+          <strong class="text-rose-900">«Красные флаги» и контроль:</strong> ${form.redFlags}
+        </div>
+      `;
+
+      document.querySelectorAll('.form-select-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-form-key') === formKey;
+        btn.className = active
+          ? 'form-select-btn px-3.5 py-2 rounded-xl text-sm font-semibold bg-teal-700 text-white cursor-pointer shadow-sm'
+          : 'form-select-btn px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition';
+      });
+    }
+
+    /**
+     * Рендеринг ситуационных задач в Разделе 4
+     */
+    function renderCases() {
+      const container = document.getElementById('casesContainer');
+      if (!container) return;
+
+      container.innerHTML = CLINICAL_CASES.map((c, idx) => `
+        <article id="${c.id}" class="searchable-card print-break rounded-2xl border border-slate-200 bg-slate-50/50 p-4 sm:p-5 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-teal-700 text-white">${c.number}</span>
+              <h3 class="text-base font-bold text-slate-900">${c.title}</h3>
+            </div>
+            <button
+              type="button"
+              data-case-toggle="${idx}"
+              class="case-toggle-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-teal-600 text-teal-800 hover:bg-teal-50 transition cursor-pointer no-print"
+            >
+              Показать диагноз и тактику
+            </button>
+          </div>
+
+          <p class="text-sm text-slate-700 leading-relaxed bg-white p-3.5 rounded-xl border border-slate-200/80">
+            ${c.vignette}
+          </p>
+
+          <div id="case-solution-${idx}" class="hidden space-y-3 pt-1 text-sm">
+            <div class="rounded-xl bg-teal-50 border border-teal-200 p-3.5">
+              <div class="font-bold text-teal-950">Предполагаемый диагноз</div>
+              <p class="text-teal-900 mt-0.5">${c.diagnosis}</p>
+            </div>
+            <div class="rounded-xl bg-white border border-slate-200 p-3.5">
+              <div class="font-bold text-slate-900">Рекомендуемая тактика ведения</div>
+              <p class="text-slate-700 mt-0.5 leading-relaxed">${c.tactics}</p>
+            </div>
+            <div class="rounded-xl bg-amber-50 border border-amber-200 p-3.5">
+              <div class="font-bold text-amber-950">Разбор типичных ошибок</div>
+              <p class="text-amber-900 mt-0.5 leading-relaxed">${c.pitfalls}</p>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      container.querySelectorAll('.case-toggle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = btn.getAttribute('data-case-toggle');
+          const sol = document.getElementById(`case-solution-${idx}`);
+          if (!sol) return;
+          const isHidden = sol.classList.contains('hidden');
+          sol.classList.toggle('hidden', !isHidden);
+          btn.textContent = isHidden ? 'Скрыть решение' : 'Показать диагноз и тактику';
+        });
+      });
+    }
+
+    /**
+     * Обновление счётчиков чек-листов
+     */
+    function bindChecklists() {
+      const examBoxes = Array.from(document.querySelectorAll('.checklist-checkbox'));
+      const examProg = document.getElementById('examChecklistProgress');
+      const updateExam = () => {
+        const checked = examBoxes.filter((b) => b.checked).length;
+        if (examProg) examProg.textContent = `${checked} / ${examBoxes.length}`;
+      };
+      examBoxes.forEach((b) => b.addEventListener('change', updateExam));
+      document.getElementById('resetExamChecklistBtn')?.addEventListener('click', () => {
+        examBoxes.forEach((b) => (b.checked = false));
+        updateExam();
+      });
+
+      const rxBoxes = Array.from(document.querySelectorAll('.rx-checkbox'));
+      const rxProg = document.getElementById('rxChecklistProgress');
+      const updateRx = () => {
+        const checked = rxBoxes.filter((b) => b.checked).length;
+        if (rxProg) rxProg.textContent = `${checked} / ${rxBoxes.length}`;
+      };
+      rxBoxes.forEach((b) => b.addEventListener('change', updateRx));
+      document.getElementById('resetRxChecklistBtn')?.addEventListener('click', () => {
+        rxBoxes.forEach((b) => (b.checked = false));
+        updateRx();
+      });
+    }
+
+    /**
+     * Фильтры таблиц МКБ-10 и возбудителей отомикоза
+     */
+    function bindTableFilters() {
+      document.querySelectorAll('.icd-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const group = btn.getAttribute('data-icd-filter');
+          document.querySelectorAll('.icd-filter-btn').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'icd-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-teal-700 text-white cursor-pointer'
+              : 'icd-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition';
+          });
+          document.querySelectorAll('#icdTableBody tr').forEach((row) => {
+            row.classList.toggle('hidden', group !== 'all' && row.getAttribute('data-icd-group') !== group);
+          });
+        });
+      });
+
+      document.querySelectorAll('.fungi-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const group = btn.getAttribute('data-fungi-filter');
+          document.querySelectorAll('.fungi-filter-btn').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'fungi-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-indigo-700 text-white cursor-pointer'
+              : 'fungi-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition';
+          });
+          document.querySelectorAll('#fungiTableBody tr').forEach((row) => {
+            row.classList.toggle('hidden', group !== 'all' && row.getAttribute('data-fungi-group') !== group);
+          });
+        });
+      });
+    }
+
+    /**
+     * Мгновенный поиск по карточкам всех разделов с переходом к найденному фрагменту
+     */
+    function bindGlobalSearch() {
+      const input = document.getElementById('globalSearchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      const banner = document.getElementById('searchResultsBanner');
+      const queryLabel = document.getElementById('searchQueryLabel');
+      const countLabel = document.getElementById('searchCountLabel');
+      const list = document.getElementById('searchResultsList');
+      const closeBtn = document.getElementById('closeSearchBannerBtn');
+
+      if (!input || !banner || !list) return;
+
+      const performSearch = () => {
+        const raw = input.value.trim();
+        clearBtn?.classList.toggle('hidden', raw.length === 0);
+
+        if (raw.length < 2) {
+          banner.classList.add('hidden');
+          list.innerHTML = '';
+          return;
+        }
+
+        const qLower = raw.toLowerCase();
+        const matches = [];
+
+        document.querySelectorAll('.tab-panel').forEach((panel) => {
+          const tabKey = panel.id.replace('section-', '');
+          const sectionTitle = panel.getAttribute('data-section-title') || tabKey;
+          panel.querySelectorAll('.searchable-card').forEach((card) => {
+            const text = (card.innerText || '').replace(/\s+/g, ' ').trim();
+            if (text.toLowerCase().includes(qLower)) {
+              const heading = card.querySelector('h2, h3')?.innerText?.trim() || sectionTitle;
+              const idx = text.toLowerCase().indexOf(qLower);
+              const start = Math.max(0, idx - 45);
+              const end = Math.min(text.length, idx + raw.length + 55);
+              const snippet = text.slice(start, end);
+              matches.push({ tabKey, sectionTitle, heading, snippet, card });
+            }
+          });
+        });
+
+        queryLabel.textContent = raw;
+        countLabel.textContent = String(matches.length);
+        banner.classList.remove('hidden');
+
+        if (matches.length === 0) {
+          list.innerHTML = `<div class="col-span-full text-sm text-slate-600 bg-white rounded-xl p-3 border border-slate-200">Совпадений не найдено. Попробуйте другой запрос (например: <em>H60.1</em>, <em>Комбинил</em>, <em>Aspergillus</em>, <em>перфорация</em>, <em>диабет</em>).</div>`;
+          return;
+        }
+
+        const rx = new RegExp(`(${escapeRegExp(raw)})`, 'gi');
+        list.innerHTML = matches.slice(0, 9).map((m, i) => `
+          <button
+            type="button"
+            data-match-index="${i}"
+            class="text-left bg-white hover:bg-teal-50/70 border border-slate-200 hover:border-teal-400 rounded-xl p-3 transition cursor-pointer flex flex-col justify-between gap-1"
+          >
+            <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">${m.sectionTitle}</span>
+            <span class="text-xs font-bold text-slate-900 line-clamp-1">${m.heading}</span>
+            <span class="text-xs text-slate-600 line-clamp-2">…${m.snippet.replace(rx, '<mark class="search-highlight">$1</mark>')}…</span>
+          </button>
+        `).join('');
+
+        list.querySelectorAll('button[data-match-index]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const m = matches[Number(btn.getAttribute('data-match-index'))];
+            if (!m) return;
+            activateTab(m.tabKey);
+            // Если совпадение внутри скрытого решения ситуационной задачи — раскрываем его
+            const hiddenSol = m.card.querySelector('[id^="case-solution-"]');
+            if (hiddenSol && hiddenSol.classList.contains('hidden')) {
+              hiddenSol.classList.remove('hidden');
+              const tBtn = m.card.querySelector('.case-toggle-btn');
+              if (tBtn) tBtn.textContent = 'Скрыть решение';
+            }
+            m.card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+        });
+      };
+
+      input.addEventListener('input', performSearch);
+      clearBtn?.addEventListener('click', () => {
+        input.value = '';
+        performSearch();
+        input.focus();
+      });
+      closeBtn?.addEventListener('click', () => banner.classList.add('hidden'));
+    }
+
+    // Инициализация приложения при загрузке DOM
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activateTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      document.querySelectorAll('.form-select-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          renderClinicalForm(btn.getAttribute('data-form-key'));
+        });
+      });
+
+      document.getElementById('expandAllCasesBtn')?.addEventListener('click', () => {
+        document.querySelectorAll('[id^="case-solution-"]').forEach((el) => el.classList.remove('hidden'));
+        document.querySelectorAll('.case-toggle-btn').forEach((btn) => (btn.textContent = 'Скрыть решение'));
+      });
+
+      document.getElementById('collapseAllCasesBtn')?.addEventListener('click', () => {
+        document.querySelectorAll('[id^="case-solution-"]').forEach((el) => el.classList.add('hidden'));
+        document.querySelectorAll('.case-toggle-btn').forEach((btn) => (btn.textContent = 'Показать диагноз и тактику'));
+      });
+
+      renderClinicalForm('diffuse');
+      renderCases();
+      bindChecklists();
+      bindTableFilters();
+      bindGlobalSearch();
+    });
+  </script>
+</body>
+</html>
