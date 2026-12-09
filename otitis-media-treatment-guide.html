@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Справочник по лечению средних отитов: стадии, локализация и схемы терапии</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Светлая клиническая палитра и типографика Inter */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --border-subtle: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      overflow-x: clip;
+    }
+
+    /* Прокрутка таблиц на узких экранах */
+    .table-wrap::-webkit-scrollbar {
+      height: 7px;
+    }
+    .table-wrap::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .table-wrap::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .table-wrap::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Выделение выбранной схемы/формы в матрицах */
+    .row-highlighted {
+      background-color: #eff6ff !important;
+      box-shadow: inset 4px 0 0 #1d4ed8;
+    }
+    .row-highlighted td:first-child {
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    /* Подсветка совпадений при мгновенном поиске */
+    mark.hit {
+      background-color: #fef08a;
+      color: #0f172a;
+      padding: 0 2px;
+      border-radius: 4px;
+    }
+
+    section[data-tab-section].hidden-by-tab {
+      display: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ВЕРХНЯЯ ПАНЕЛЬ НАВИГАЦИИ, ПОИСК И ЭКСПОРТ -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="py-3 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+        <!-- Заголовок и имя репозитория GitHub -->
+        <div class="flex items-start gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-2xl bg-blue-700 text-white flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3a7 7 0 0 0-7 7c0 2.5 1.2 4.2 2.4 5.6.9 1 1.6 2.1 1.6 3.4a3 3 0 0 0 6 0c0-1.5.8-2.7 2-3.8A7.5 7.5 0 0 0 18 10a6 6 0 0 0-6-7Z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 10a2 2 0 1 1 3 1.7c-.6.4-1 1-1 1.8" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
+                Оториноларингология • Клинический справочник
+              </span>
+              <span class="text-[11px] font-mono text-slate-700 bg-slate-100 border border-slate-200 px-2.5 py-0.5 rounded-full">
+                GitHub: otitis-media-treatment-guide
+              </span>
+            </div>
+            <h1 class="text-base sm:text-xl font-bold text-slate-900 mt-1 leading-snug">
+              Справочник по лечению средних отитов: стадии, локализация и схемы терапии
+            </h1>
+          </div>
+        </div>
+
+        <!-- Мгновенный поиск + копирование кода / скачивание index.html -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+          <div class="relative flex-1 sm:w-72 lg:w-80">
+            <label for="searchInput" class="sr-only">Мгновенный поиск по препаратам, стадиям и локализации</label>
+            <div class="relative flex items-center">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35" />
+              </svg>
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Поиск: амоксициллин, осмотол, лидаза, аттик..."
+                class="w-full pl-9 pr-14 py-2 text-sm bg-slate-50 border border-slate-200 rounded-2xl text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+              />
+              <button
+                id="clearSearchBtn"
+                type="button"
+                class="hidden absolute right-2 px-2 py-1 text-xs font-medium text-slate-600 hover:text-slate-900 bg-slate-200/80 hover:bg-slate-200 rounded-xl transition"
+              >
+                Сброс
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              id="copySourceBtn"
+              type="button"
+              class="px-3 py-2 text-xs font-semibold rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 flex items-center gap-1.5 transition"
+            >
+              <svg class="w-4 h-4 text-blue-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span id="copySourceLabel">Копировать код</span>
+            </button>
+            <button
+              id="downloadIndexBtn"
+              type="button"
+              class="px-3 py-2 text-xs font-semibold rounded-2xl bg-blue-700 hover:bg-blue-800 text-white flex items-center gap-1.5 transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+              </svg>
+              <span>Скачать index.html</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Уведомление / статус поиска -->
+      <div id="statusMessage" class="hidden mb-2 px-3.5 py-2 rounded-2xl bg-blue-50 border border-blue-200 text-xs text-blue-950 flex items-center justify-between gap-2">
+        <span id="statusMessageText"></span>
+        <button id="dismissStatusBtn" type="button" class="text-blue-700 hover:text-blue-950 font-semibold">Скрыть</button>
+      </div>
+
+      <!-- Вкладки / разделы навигации -->
+      <nav aria-label="Разделы справочника" class="flex items-center gap-1.5 overflow-x-auto pb-2.5 pt-0.5">
+        <button data-tab="all" class="tab-btn px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-blue-700 text-white transition">
+          Все разделы
+        </button>
+        <button data-tab="selector" class="tab-btn px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-medium whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+          1. Подбор по форме и стадии
+        </button>
+        <button data-tab="medications" class="tab-btn px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-medium whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+          2. Классы препаратов и схемы
+        </button>
+        <button data-tab="tactics-matrix" class="tab-btn px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-medium whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+          3. Матрица по стадии и локализации
+        </button>
+        <button data-tab="diag-diff" class="tab-btn px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-medium whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+          4. Диагностика и дифдиагноз
+        </button>
+        <button data-tab="cases" class="tab-btn px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-medium whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+          5. Ситуационные задачи
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ОСНОВНОЙ КОНТЕНТ -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-6 space-y-8">
+
+    <!-- РАЗДЕЛ 1: ИНТЕРАКТИВНЫЙ СЕЛЕКТОР ФОРМЫ, СТАДИИ И ЛОКАЛИЗАЦИИ -->
+    <section id="sec-selector" data-tab-section="selector" class="searchable-section bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-5">
+      <div class="border-b border-slate-100 pb-4 flex flex-col lg:flex-row lg:items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Раздел 1 • Интерактивный подбор</span>
+          <h2 class="text-lg sm:text-2xl font-bold text-slate-900 mt-0.5">
+            Выбор формы, стадии и анатомической локализации среднего отита
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Выберите клинический сценарий (вид отита, стадию, возрастной акцент и анатомическую локализацию), чтобы получить схему терапии, процедур и ограничений по источникам.
+          </p>
+        </div>
+        <button
+          id="resetScenarioBtn"
+          type="button"
+          class="px-3 py-1.5 text-xs font-semibold rounded-2xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 self-start lg:self-auto transition"
+        >
+          Сбросить выделение в таблицах
+        </button>
+      </div>
+
+      <div id="scenarioChips" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5"></div>
+      <div id="scenarioDetailPanel" class="rounded-2xl border border-blue-200 bg-blue-50/40 p-4 sm:p-5 space-y-4"></div>
+    </section>
+
+    <!-- РАЗДЕЛ 2: ПРОВОДНИК ПО КЛАССАМ ПРЕПАРАТОВ И СХЕМАМ ЛЕЧЕНИЯ -->
+    <section id="sec-medications" data-tab-section="medications" class="searchable-section bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-5">
+      <div class="border-b border-slate-100 pb-4 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Раздел 2 • Фармакотерапия по классам</span>
+          <h2 class="text-lg sm:text-2xl font-bold text-slate-900 mt-0.5">
+            Классы лекарственных средств и схемы лечения (дети и взрослые)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Систематизация по группам препаратов и возрастным ориентирам согласно руководствам и материалам блокнота.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 self-start lg:self-auto">
+          <span class="text-xs font-semibold text-slate-600">Возрастной фильтр:</span>
+          <div id="ageFilterGroup" class="inline-flex rounded-2xl bg-slate-100 p-1 border border-slate-200" role="group" aria-label="Возрастной фильтр схем">
+            <button data-age="all" class="age-btn px-3 py-1 rounded-xl text-xs font-semibold bg-blue-700 text-white transition">Все возрасты</button>
+            <button data-age="pediatric" class="age-btn px-3 py-1 rounded-xl text-xs font-medium text-slate-700 hover:text-slate-900 transition">Дети</button>
+            <button data-age="adult" class="age-btn px-3 py-1 rounded-xl text-xs font-medium text-slate-700 hover:text-slate-900 transition">Взрослые</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Вкладки классов препаратов -->
+      <div id="medClassTabs" class="flex items-center gap-1.5 overflow-x-auto pb-1" role="tablist" aria-label="Классы препаратов"></div>
+
+      <!-- Содержимое выбранного класса препаратов -->
+      <div id="medClassContent" class="space-y-4"></div>
+    </section>
+
+    <!-- РАЗДЕЛ 3: МАТРИЦА ТАКТИКИ ЛЕЧЕНИЯ ПО ВИДУ, СТАДИИ И ЛОКАЛИЗАЦИИ -->
+    <section id="sec-tactics-matrix" data-tab-section="tactics-matrix" class="searchable-section bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-5">
+      <div class="border-b border-slate-100 pb-4 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Раздел 3 • Сводная матрица тактики</span>
+          <h2 class="text-lg sm:text-2xl font-bold text-slate-900 mt-0.5">
+            Тактика лечения по виду среднего отита, стадии и анатомической локализации
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Барабанная полость и стадии ОСО / ЭСО (I–III), слуховая труба и туботимпанальный путь, клетки сосцевидного отростка (стадии и показания к операции), мезотимпанит и эпитимпанит / холестеатома.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5" id="locFilterGroup" role="group" aria-label="Фильтр по анатомической локализации">
+          <button data-loc="all" class="loc-btn px-3 py-1.5 rounded-2xl text-xs font-semibold bg-blue-700 text-white transition">Все локализации</button>
+          <button data-loc="tympanic" class="loc-btn px-3 py-1.5 rounded-2xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Барабанная полость (ОСО / ЭСО)</button>
+          <button data-loc="tube" class="loc-btn px-3 py-1.5 rounded-2xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Слуховая труба / туботимпанальный</button>
+          <button data-loc="mastoid" class="loc-btn px-3 py-1.5 rounded-2xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Сосцевидный отросток (мастоидит)</button>
+          <button data-loc="chronic" class="loc-btn px-3 py-1.5 rounded-2xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Хронический (мезо- / эпитимпанит)</button>
+        </div>
+      </div>
+
+      <div class="table-wrap overflow-x-auto rounded-2xl border border-slate-200">
+        <table id="tacticsMatrixTable" class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-slate-900 text-white">
+              <th class="p-3 font-semibold min-w-[180px] sticky left-0 bg-slate-900 z-10">Вид и стадия</th>
+              <th class="p-3 font-semibold min-w-[155px]">Локализация</th>
+              <th class="p-3 font-semibold min-w-[225px]">Медикаментозная терапия</th>
+              <th class="p-3 font-semibold min-w-[205px]">Местные и физиопроцедуры</th>
+              <th class="p-3 font-semibold min-w-[215px]">Хирургия, сроки и ограничения</th>
+            </tr>
+          </thead>
+          <tbody id="tacticsMatrixBody" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 4: БЫСТРЫЙ СПРАВОЧНИК ПО ДИАГНОСТИКЕ И ДИФДИАГНОСТИКЕ -->
+    <section id="sec-diag-diff" data-tab-section="diag-diff" class="searchable-section bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-5">
+      <div class="border-b border-slate-100 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Раздел 4 • Диагностика и дифференциация</span>
+        <h2 class="text-lg sm:text-2xl font-bold text-slate-900 mt-0.5">
+          Обследование и дифференциальная диагностика ключевых форм
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          Отоскопия / отомикроскопия / зондирование, тимпанометрия и аудиометрия, лучевые методы и ключевые дифференциальные признаки.
+        </p>
+      </div>
+
+      <div class="table-wrap overflow-x-auto rounded-2xl border border-slate-200">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-slate-900 text-white">
+              <th class="p-3 font-semibold min-w-[175px] sticky left-0 bg-slate-900 z-10">Нозология / форма</th>
+              <th class="p-3 font-semibold min-w-[220px]">Отоскопия / микроскопия / зондирование</th>
+              <th class="p-3 font-semibold min-w-[205px]">Функциональные и лучевые методы</th>
+              <th class="p-3 font-semibold min-w-[240px]">Дифференциальная диагностика и жалобы</th>
+            </tr>
+          </thead>
+          <tbody id="diagDiffTableBody" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+          <h3 class="font-bold text-slate-900 mb-1.5">Критические меры предосторожности по источникам</h3>
+          <ul class="space-y-1.5 text-slate-700 list-disc pl-4">
+            <li><strong>Ототоксичность:</strong> при перфорации барабанной перепонки и хроническом среднем отите избегают ототоксических средств (аминогликозидов, стрептомицинов и др.), используя безопасные местные препараты после туалета уха.</li>
+            <li><strong>Суспензии при катетеризации:</strong> при транстубарном введении в слуховую трубу/барабанную полость отдают предпочтение водным растворам, избегая суспензий/эмульсий, способных нарушать функцию мерцательного эпителия и способствовать рубцеванию.</li>
+            <li><strong>Сроки продувания и длительность антибиотиков:</strong> продувания ушей после ОСО начинают не ранее чем через 10–15 дней после восстановления нормального вида барабанной перепонки; при отсутствии эффекта системного антибиотика через 48–72 часа (или до 3 суток) оценивают необходимость смены препарата/тактики.</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-red-200 bg-red-50/50 p-4">
+          <h3 class="font-bold text-red-950 mb-1.5">Настораживающие признаки при мастоидите и хронических отитах</h3>
+          <ul class="space-y-1.5 text-red-950/90 list-disc pl-4">
+            <li>Возобновление или усиление боли в ухе/заушной области, стойкая лихорадка, нарастающая интоксикация, пастозность или субпериостальный абсцесс за ухом, нависание верхнезадней стенки костного отдела слухового прохода.</li>
+            <li>Кариес (некроз) кости, холестеатома, грануляции/полипы при хроническом среднем отите (особенно при эпитимпаните и краевой перфорации).</li>
+            <li>Любые менингеальные, вестибулярные или очаговые неврологические симптомы — показание к экстренной госпитализации, КТ/МРТ (по показаниям с контрастом) и хирургическому решению.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 5: СИТУАЦИОННЫЕ КЛИНИЧЕСКИЕ ЗАДАЧИ -->
+    <section id="sec-cases" data-tab-section="cases" class="searchable-section bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-5">
+      <div class="border-b border-slate-100 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-800">Раздел 5 • Клинический разбор</span>
+          <h2 class="text-lg sm:text-2xl font-bold text-slate-900 mt-0.5">
+            Ситуационные задачи с пошаговой проверкой ответа
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Проверьте своё решение по трём шагам: 1) форма, стадия и локализация; 2) обследование и дифдиагноз; 3) схема медикаментозной и хирургической тактики.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="revealAllCaseStepsBtn" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-2xl bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition">
+            Показать все шаги
+          </button>
+          <button id="hideAllCaseStepsBtn" type="button" class="px-3 py-1.5 text-xs font-medium rounded-2xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Скрыть все шаги
+          </button>
+        </div>
+      </div>
+
+      <div id="casesList" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 mt-10">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Справочник по лечению средних отитов: стадии, локализация и схемы терапии</span>
+      <span>Репозиторий: <strong class="font-mono text-slate-700">otitis-media-treatment-guide</strong> • Файл: <strong class="font-mono text-slate-700">index.html</strong></span>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Клинические сценарии по формам, стадиям и анатомической локализации средних отитов.
+     * Все данные опираются исключительно на материалы блокнота и оториноларингологические источники.
+     */
+    const TREATMENT_SCENARIOS = [
+      {
+        id: 'aso-preperf',
+        title: 'ОСО • Доперфоративная стадия',
+        locKey: 'tympanic',
+        badge: 'Барабанная полость • I стадия (доперфоративная)',
+        localization: 'Барабанная полость (острый катаральный / простой неперфоративный или гнойный доперфоративный ОСО)',
+        medications: 'Сосудосуживающие в нос (для снятия отёка устья слуховой трубы, курсом до 2 недель); обезболивающие/НПВС — парацетамол или ибупрофен (в т.ч. нурофен, колдрекс, солпадеин по показаниям); системные антибиотики по показаниям (детям до 2 лет при остром гнойном ОСО, особенно при T ≥ 38 °C, при выраженной интоксикации/тяжёлом течении — стартово амоксициллин или амоксициллин/клавуланат, цефуроксим, при аллергии на β-лактамы — макролиды: азитромицин, кларитромицин); местно — 5–10% карболглицериновые капли или турунды (в т.ч. с осмотолом / по Цытовичу при целой перепонке).',
+        proceduresAndSurgery: 'При выраженном выбухании барабанной перепонки, сильной боли/интоксикации, затруднённом оттоке или отсутствии эффекта — парацентез (в задних квадрантах после меатотимпанальной анестезии) или тимпанопункция; согревающий заушный компресс (снимают при усилении боли), сухое тепло / физиотерапия по показаниям.',
+        cautions: 'При усилении боли после компресса компресс немедленно снимают; при появлении гноетечения (переход в перфоративную стадию) тактику пересматривают с учётом перфорации.'
+      },
+      {
+        id: 'aso-perf',
+        title: 'ОСО • Перфоративная и репаративная стадии',
+        locKey: 'tympanic',
+        badge: 'Барабанная полость • II–III стадии',
+        localization: 'Барабанная полость и наружный слуховой проход (перфоративный гнойный ОСО и стадия репарации / рубцевания)',
+        medications: 'Продолжение сосудосуживающих капель в нос; системные антибиотики по показаниям полным курсом (обычно 5–7 дней, у детей до 2 лет / при показаниях 7–10 дней — амоксициллин, амоксициллин/клавуланат, цефалоспорины или макролиды); при густом секрете — муколитики (ацетилцистеин / флуимуцил / АЦЦ, синупрет и др.) и противовоспалительные средства по источникам; после туалета и высушивания — местные препараты без ототоксичности (с учётом перфорации) и витамины/иммунокорректоры по показаниям.',
+        proceduresAndSurgery: 'Регулярный бережный туалет наружного слухового прохода от гнойного отделяемого (удаление гноя, при необходимости бакпосев); контроль закрытия перфорации в фазе репарации. Продувания ушей для ускорения восстановления слуха — не ранее чем через 10–15 дней после восстановления нормального вида барабанной перепонки.',
+        cautions: 'Запрещены ототоксические препараты (аминогликозиды, стрептомицины и др.) при перфорации/риске попадания в среднее ухо; антибиотик не отменяют преждевременно при первом облегчении.'
+      },
+      {
+        id: 'eustachitis-tube',
+        title: 'Евстахиит (тубоотит)',
+        locKey: 'tube',
+        badge: 'Слуховая труба • Тубарная дисфункция',
+        localization: 'Слуховая труба (глоточное и барабанное устья, просвет трубы) и барабанная полость (разрежение/транссудация)',
+        medications: 'Сосудосуживающие (нафазолин, ксилометазолин и др.) или вяжущие (при обильном секрете) капли в нос для уменьшения отёка устья слуховой трубы (не длительно, чтобы не угнетать мукоцилиарный транспорт); санация полости носа, околоносовых пазух и носоглотки; при аллергическом компоненте — антигистаминные средства; при транстубарном введении через катетер — водные растворы препаратов/кортикостероидов или антисептиков по показаниям.',
+        proceduresAndSurgery: 'Катетеризация слуховой трубы с введением препаратов, продувание слуховых труб (по показаниям/методике врача), пневмомассаж или вибромассаж барабанной перепонки (в т.ч. воронкой Зигле), физиотерапия (УВЧ, СВЧ, тубус-кварц и др. по показаниям).',
+        cautions: 'При транстубарном введении предпочтительны водные растворы вместо суспензий/эмульсий, способных нарушать функцию мерцательного эпителия и вызывать рубцевание.'
+      },
+      {
+        id: 'ome-stages',
+        title: 'Экссудативный отит (ЭСО • I–III стадии)',
+        locKey: 'tympanic',
+        badge: 'Барабанная полость • Стадии I–III (по О.В. Стратиевой)',
+        localization: 'Барабанная полость и полости среднего уха на фоне стойкой/рецидивирующей тубарной дисфункции',
+        medications: 'В I–II стадиях (начальная экссудативная / секреторная — серозный или мукоидный секрет): сосудосуживающие в нос коротким курсом; при аллергическом фоне — антигистаминные препараты; транстубарно через катетер или при эндауральном электрофорезе/фонофорезе — ферменты (лидаза, трипсин, химотрипсин), гидрокортизон, антисептики/антибиотики по показаниям; витамины (в т.ч. группы В), биостимуляторы, иммунокорректоры (полиоксидоний) и мукоактивные средства. Системные антибиотики — только при бактериальном обострении/присоединении инфекции.',
+        proceduresAndSurgery: 'Санация носа, пазух и носоглотки (в т.ч. оценка/лечение аденоидной патологии); продувание слуховой трубы (по Политцеру или через катетер) и пневмомассаж барабанной перепонки воронкой Зигле; при III (дегенеративной/адгезивной) стадии и стойкой тубарной дисфункции — повторные курсы, тимпанотомия / шунтирование барабанной полости по показаниям.',
+        cautions: 'Не назначать системные антибиотики «по умолчанию» при неосложнённом стерильном экссудате без признаков бактериального воспаления.'
+      },
+      {
+        id: 'mastoiditis-stages',
+        title: 'Мастоидит (стадии и показания к операции)',
+        locKey: 'mastoid',
+        badge: 'Сосцевидный отросток • Стационар',
+        localization: 'Пещера (антрум) и воздухоносные клетки сосцевидного отростка височной кости (типичные и атипичные формы)',
+        medications: 'Системная антибактериальная терапия с учётом посева и чувствительности (в начале нередко парентерально с равными интервалами — амоксициллин/клавуланат или цефалоспорины II–III поколений; при аллергии/неэффективности — макролиды или альтернативные схемы по источникам); дезинтоксикационная и инфузионная терапия при интоксикации и осложнениях; гипосенсибилизирующие и общеукрепляющие средства.',
+        proceduresAndSurgery: 'Обеспечение свободного оттока гноя из среднего уха; в начальной экссудативной стадии — холод на область сосцевидного отростка и консервативное наблюдение (1–2 суток при неосложнённом течении). Операция (антротомия / антромастоидотомия / мастоидэктомия) — при отсутствии эффекта от консервативной терапии, деструкции на рентгене/КТ, субпериостальном абсцессе, выраженной интоксикации или угрозе/наличии внутричерепных осложнений и отогенного сепсиса (в таких случаях — безотлагательно).',
+        cautions: 'При угрозе внутричерепных осложнений или отогенного сепсиса выжидать не следует — показана срочная операция и расширенное обследование (КТ/МРТ височных костей и мозга, при показаниях с контрастом).'
+      },
+      {
+        id: 'mesotympanitis-chronic',
+        title: 'Хронический отит • Мезотимпанит',
+        locKey: 'chronic',
+        badge: 'Хронический • Туботимпанальный (без кариеса кости)',
+        localization: 'Преимущественно слизистая оболочка среднего уха и слуховая труба; стойкая центральная перфорация в натянутой части (pars tensa)',
+        medications: 'При неосложнённом течении — преимущественно консервативное лечение: туалет уха и промывание тёплыми растворами антисептиков (фурацилин, 0,5% диоксидин, при густом отделяемом 3% спиртовой раствор борной кислоты с высушиванием), капли без ототоксичности с учётом перфорации и чувствительности микрофлоры (после бактериологического/микологического исследования); системные антибиотики — при обострении (после воды, переохлаждения, ОРВИ) с учётом чувствительности; витамины (в т.ч. групп С и А).',
+        proceduresAndSurgery: 'Санация полости носа, пазух и носоглотки, восстановление проходимости слуховой трубы; при стойкой ремиссии и сухости уха — слухоулучшающая операция (тимпанопластика / мирингопластика); при кариесе/грануляциях/полипах или неэффективности консервативной терапии — санирующие вмешательства.',
+        cautions: 'В стадии стойкой ремиссии без гноетечения рутинные курсы системных антибиотиков не показаны; строго исключают ототоксичные препараты.'
+      },
+      {
+        id: 'epitympanitis-chronic',
+        title: 'Хронический отит • Эпитимпанит / холестеатома',
+        locKey: 'chronic',
+        badge: 'Хронический • Эпитимпаноантральный (с кариесом кости)',
+        localization: 'Аттик, антрум и клетки сосцевидного отростка с деструкцией/кариесом кости; стойкая краевая перфорация в верхних отделах / шрапнелловой мембране',
+        medications: 'Туалет и местная антисептическая/противовоспалительная подготовка (безопасными средствами без ототоксичности, по показаниям после микробиологического исследования); системные антибиотики по показаниям (при обострении, в периоперационном ведении и при осложнениях с учётом посева и чувствительности), дезинтоксикационная терапия при осложнениях.',
+        proceduresAndSurgery: 'Ведущий метод лечения — хирургический: удаление полипов и грануляций, санирующая и/или слухоулучшающая операция на среднем ухе (ревизия аттика, антрума, сосцевидного отростка, удаление кариозной кости и холестеатомы; при осложнениях — расширенные санирующие вмешательства с ревизией соответствующих структур).',
+        cautions: 'Эпитимпанит имеет недоброкачественное течение из-за кариеса кости и холестеатомы; обязательны отомикроскопия, исследование слуха и КТ височных костей (при осложнениях — МРТ/КТ мозга с контрастом).'
+      }
+    ];
+
+    /**
+     * Классы препаратов и схемы лечения (сосудосуживающие, антигистаминные, антибиотики, анальгетики/НПВС,
+     * местные ушные/осмотические/ГКС, транстубарные ферменты/ГКС, муколитики/иммуномодуляторы/витамины).
+     */
+    const MEDICATION_CLASSES = [
+      {
+        id: 'decongestants',
+        name: 'Сосудосуживающие (в нос)',
+        shortTag: 'Устье слуховой трубы',
+        overview: 'Применяются в полость носа для уменьшения отёка слизистой оболочки носа, носоглотки и глоточного устья слуховой трубы, чтобы восстановить вентиляцию и дренаж барабанной полости.',
+        ageNote: 'Дозировка и концентрация подбираются строго по возрасту ребёнка или взрослого; длительное непрерывное применение нежелательно из-за риска угнетения мукоцилиарного транспорта и медикаментозного отёка.',
+        items: [
+          {
+            agent: 'Сосудосуживающие капли / спреи в нос (нафазолин, ксилометазолин, эфедрин и др.)',
+            group: 'Деконгестанты',
+            ageGroup: 'both',
+            ageLabel: 'Дети и взрослые (по возрасту)',
+            regimen: 'Закапывают в полость носа для снятия отёка в области устья слуховой трубы; при некоторых методиках вливают по несколько капель на стороне поражённого уха с поворотом головы в сторону больного уха для подхода к устью трубы.',
+            indications: 'Острый средний отит (все стадии), острый евстахиит / тубоотит, экссудативный средний отит, санация при сопутствующем рините/назофарингите.',
+            notes: 'Ограничивать длительность применения (обычно до нескольких дней / не более 2 недель), не допускать избыточного пересушивания и нарушения функции мерцательного эпителия.'
+          },
+          {
+            agent: 'Вяжущие средства в полость носа при обильной секреции',
+            group: 'Местная носовая терапия',
+            ageGroup: 'both',
+            ageLabel: 'Дети и взрослые',
+            regimen: 'Применяются в полость носа по показаниям при выраженном отделяемом и отёке слизистой оболочки в сочетании с туалетом носа и санацией носоглотки.',
+            indications: 'Евстахиит и тубарная дисфункция на фоне ринита/назофарингита.',
+            notes: 'Сочетают с очищением полости носа и оценкой состояния носоглотки.'
+          }
+        ]
+      },
+      {
+        id: 'antihistamines',
+        name: 'Антигистаминные препараты',
+        shortTag: 'Аллергический компонент',
+        overview: 'Назначаются в комплексной терапии при аллергическом компоненте, аллергических реакциях или развитии серозного экссудативного среднего отита на фоне аллергии.',
+        ageNote: 'Выбор препарата и кратность приёма зависят от возраста и сопутствующей терапии.',
+        items: [
+          {
+            agent: 'Антигистаминные средства (по источникам: супрастин, тавегил, фенкарол, кларитин, телфаст)',
+            group: 'Противоаллергическая терапия',
+            ageGroup: 'both',
+            ageLabel: 'Дети (по возрасту) и взрослые',
+            regimen: 'Назначаются курсом в составе комплексной терапии согласно инструкции и возрасту пациента.',
+            indications: 'Серозный экссудативный средний отит на фоне аллергии, экссудативно-аллергический рецидивирующий компонент, отёк слизистой при аллергии.',
+            notes: 'Применяются как вспомогательный компонент наряду с устранением провоцирующих факторов и восстановлением функции слуховой трубы.'
+          }
+        ]
+      },
+      {
+        id: 'antibiotics',
+        name: 'Системные антибиотики',
+        shortTag: 'Схемы: дети и взрослые',
+        overview: 'Назначаются при показаниях к системной антибактериальной терапии (острый гнойный средний отит у детей до 2 лет, особенно при T ≥ 38 °C, выраженный болевой синдром/интоксикация, отсутствие эффекта через 48–72 часа / до 3 суток, рецидив или факторы устойчивости, мастоидит, обострение хронического среднего отита).',
+        ageNote: 'В большинстве неосложнённых случаев ОСО предпочтителен приём внутрь курсом обычно 5–7 дней (у детей до 2 лет / по показаниям 7–10 дней); парентерально — при тяжёлом течении, мастоидите или угрозе осложнений.',
+        items: [
+          {
+            agent: 'Амоксициллин',
+            group: 'Пенициллины (стартовый выбор)',
+            ageGroup: 'both',
+            ageLabel: 'Дети и взрослые',
+            regimen: 'Внутрь с равными интервалами (взрослым по источникам — например, по 0,5 г / 500 мг 3 раза в сутки; детям — по массе тела/возрасту), курс 5–7 (при показаниях до 7–10) дней.',
+            indications: 'Неосложнённый / лёгкий и среднетяжёлый острый средний отит без предшествующего приёма антибиотиков и без признаков тяжести.',
+            notes: 'Препарат выбора при эмпирической терапии неосложнённого ОСО; при отсутствии эффекта через 48–72 часа / 3 суток пересматривают терапию.'
+          },
+          {
+            agent: 'Амоксициллин / клавуланат (аугментин, амоксиклав)',
+            group: 'Ингибиторзащищённые пенициллины',
+            ageGroup: 'both',
+            ageLabel: 'Дети (в т.ч. 1-й год жизни) и взрослые',
+            regimen: 'Внутрь (взрослым по источникам — например, 0,625 г 2–3 раза в день или 875/125 мг 2 раза в день; детям — по возрасту/массе) либо парентерально при тяжёлом течении / мастоидите, курс 7–10 дней.',
+            indications: 'Тяжёлое течение ОСО, дети 1-го года жизни при показаниях, недавний приём антибиотиков (до 3 мес), рецидив, неэффективность амоксициллина, мастоидит.',
+            notes: 'Клавулановая кислота подавляет β-лактамазы; при мастоидите в начале часто вводят парентерально с равными интервалами.'
+          },
+          {
+            agent: 'Цефалоспорины (цефуроксим / цефуроксим аксетил, цефиксим, цефтазидим, цефтриаксон, цефазолин)',
+            group: 'Цефалоспорины II–III поколений и др.',
+            ageGroup: 'both',
+            ageLabel: 'Дети и взрослые',
+            regimen: 'Внутрь или парентерально (в/м, в/в) с одинаковыми интервалами в зависимости от тяжести (при тяжёлых и осложнённых формах / угрозе внутричерепных осложнений — парентерально, например цефтриаксон).',
+            indications: 'Тяжёлый или рецидивирующий ОСО, неэффективность стартовой терапии, мастоидит, обострение хронического гнойного среднего отита, осложнённые формы.',
+            notes: 'При осложнённых формах и угрозе внутричерепных осложнений применяют парентеральные схемы в стационаре с учётом посева и чувствительности.'
+          },
+          {
+            agent: 'Макролиды (азитромицин, кларитромицин, рокситромицин)',
+            group: 'Макролиды',
+            ageGroup: 'both',
+            ageLabel: 'Дети и взрослые',
+            regimen: 'Внутрь в возрастной или взрослой дозировке курсом согласно препарату (например, азитромицин 3–5 дней или по схеме; кларитромицин / рокситромицин по инструкции).',
+            indications: 'Непереносимость / аллергия на β-лактамные антибиотики, а также при неэффективности/непереносимости защищённых пенициллинов при мастоидите.',
+            notes: 'Используются при аллергии на пенициллины/цефалоспорины.'
+          },
+          {
+            agent: 'Взрослые акценты и дополнительные схемы из источников',
+            group: 'Уточнение по источникам',
+            ageGroup: 'adult',
+            ageLabel: 'Взрослые',
+            regimen: 'В источниках блокнота также приводятся пероральные и парентеральные схемы (включая аугментин 0,625 г 2–3 раза/сут, пенициллин парентерально при тяжёлых/осложнённых состояниях по назначению врача, коррекция при обострении мезотимпанита по посеву).',
+            indications: 'Острый гнойный средний отит, мастоидит, обострение хронического гнойного среднего отита.',
+            notes: 'В стадии стойкой ремиссии хронического мезотимпанита системные антибиотики не назначают.'
+          }
+        ]
+      },
+      {
+        id: 'analgesics',
+        name: 'Обезболивающие и НПВС',
+        shortTag: 'Боль и лихорадка',
+        overview: 'Применяются для купирования ушной боли и снижения температуры тела, особенно в доперфоративной стадии ОСО и при выраженном болевом синдроме.',
+        ageNote: 'Препарат и разовая/суточная доза подбираются по возрасту и массе тела (у детей строго по педиатрическим дозам; жаропонижающие/анальгетики при лихорадке и боли).',
+        items: [
+          {
+            agent: 'Парацетамол',
+            group: 'Анальгетик / антипиретик',
+            ageGroup: 'both',
+            ageLabel: 'Дети и взрослые',
+            regimen: 'Внутрь по возрасту и массе тела (в источниках для взрослых указаны режимы, например по 0,5 г до 4 раз в сутки или комбинированные формы с парацетамолом при выраженной боли).',
+            indications: 'Боль в ухе и лихорадка при остром среднем отите, особенно в доперфоративной стадии.',
+            notes: 'Соблюдать максимальную суточную дозу и интервалы между приёмами.'
+          },
+          {
+            agent: 'Ибупрофен и НПВС (в источниках: ибупрофен / нурофен, диклофенак)',
+            group: 'Нестероидные противовоспалительные средства',
+            ageGroup: 'both',
+            ageLabel: 'Дети (по возрасту) и взрослые',
+            regimen: 'Внутрь по возрасту и клинической ситуации для обезболивания и противовоспалительного/жаропонижающего эффекта.',
+            indications: 'Умеренная и выраженная боль в ухе, воспалительная реакция и лихорадка при остром среднем отите.',
+            notes: 'Учитывать желудочно-кишечную переносимость и возрастные ограничения.'
+          }
+        ]
+      },
+      {
+        id: 'topical-ear',
+        name: 'Местные ушные / компрессы / ГКС',
+        shortTag: 'Доперфорация vs перфорация',
+        overview: 'Выбор местного средства зависит от целостности барабанной перепонки, стадии воспаления и безопасности для среднего уха.',
+        ageNote: 'При перфорации и хроническом отите используют только средства, не обладающие ототоксичностью; компресс снимают при усилении боли.',
+        items: [
+          {
+            agent: 'Карболглицериновые капли (5–10%) и турунды (в т.ч. с осмотолом / по Цытовичу)',
+            group: 'Доперфоративная стадия / наружный проход',
+            ageGroup: 'both',
+            ageLabel: 'Дети и взрослые',
+            regimen: 'Применяют в доперфоративной стадии при целой барабанной перепонке (турунды с осмотолом — смесь 70% спирта и глицерина с добавлением резорцина до 2%, с обтурацией ватой на мазевой/масляной основе по методике источника; согревающий заушный компресс — полуспиртовой/водочный).',
+            indications: 'Боль и отёк в доперфоративной стадии острого среднего отита.',
+            notes: 'Если после согревающего компресса боль в ухе усиливается, компресс немедленно снимают; при появлении гноетечения схему меняют.'
+          },
+          {
+            agent: 'Туалет уха, антисептики (фурацилин 1:5000, 0,5% диоксидин, 3% борный спирт по показаниям) и ушные капли без ототоксичности',
+            group: 'Перфоративная стадия / хронический отит',
+            ageGroup: 'both',
+            ageLabel: 'Дети и взрослые',
+            regimen: 'Сначала бережно удаляют гной/отделяемое (туалет, промывание тёплым раствором антисептика, высушивание), затем закапывают подогретые до температуры тела безопасные капли (например, рифамицин / отофа, фторхинолоны/комбинированные препараты по показаниям и инструкции с учётом перфорации) с лёгким нажатием на козелок при необходимости.',
+            indications: 'Перфоративная стадия острого гнойного среднего отита, хронический мезотимпанит и предоперационная/комплексная обработка при эпитимпаните.',
+            notes: 'Категорически избегать ототоксических препаратов (аминогликозидов и др.) при повреждении перепонки.'
+          },
+          {
+            agent: 'Растворы кортикостероидов (гидрокортизон, дексаметазон и др. по показаниям)',
+            group: 'Противовоспалительные (ГКС)',
+            ageGroup: 'both',
+            ageLabel: 'Дети и взрослые',
+            regimen: 'Применяются локально или транстубарно (предпочтительны водные растворы при введении в трубу/полость среднего уха) либо в составе комбинированных капель при сохранной перепонке/по инструкции.',
+            indications: 'Выраженный отёк слизистой оболочки слуховой трубы и барабанной полости при тубоотите и экссудативном среднем отите.',
+            notes: 'Избегать суспензий/эмульсий в просвете слуховой трубы и барабанной полости.'
+          }
+        ]
+      },
+      {
+        id: 'transtympanic',
+        name: 'Транстубарные ферменты и ГКС',
+        shortTag: 'Слуховая труба и ЭСО',
+        overview: 'Введение протеолитических/гиалуронидазных ферментов и глюкокортикостероидов через ушной катетер в слуховую трубу/барабанную полость или с помощью физиотерапии (электрофорез/фонофорез) при тубарной дисфункции и ЭСО.',
+        ageNote: 'Применяется по показаниям ЛОР-врачом после оценки проходимости слуховой трубы и состояния барабанной перепонки.',
+        items: [
+          {
+            agent: 'Лидаза (гиалуронидаза), трипсин, химотрипсин',
+            group: 'Протеолитические и ферментные средства',
+            ageGroup: 'both',
+            ageLabel: 'Дети (по возрасту) и взрослые',
+            regimen: 'Вводятся через ушной катетер в просвет слуховой трубы или посредством эндаурального электрофореза / фонофореза курсом по назначению врача.',
+            indications: 'Экссудативный средний отит (особенно при вязком секрете и склонности к адгезивным/рубцовым изменениям), стойкая тубарная дисфункция.',
+            notes: 'Направлены на разжижение секрета и уменьшение формирования спаек/рубцов.'
+          },
+          {
+            agent: 'Транстубарные кортикостероиды и антисептики/антибиотики (водные растворы, диоксидин и др.)',
+            group: 'Катетеризация слуховой трубы',
+            ageGroup: 'both',
+            ageLabel: 'Дети и взрослые',
+            regimen: 'Вводятся через катетер после восстановления давления/продувания для снятия отёка слизистой слуховой трубы и полостей среднего уха.',
+            indications: 'Евстахиит (тубоотит), острый катаральный отит (ранние стадии), экссудативный средний отит.',
+            notes: 'Предпочтительны водные растворы без взвесей/эмульсий.'
+          }
+        ]
+      },
+      {
+        id: 'supportive',
+        name: 'Муколитики, иммуномодуляторы и витамины',
+        shortTag: 'Поддерживающая терапия',
+        overview: 'Вспомогательные группы средств для разжижения вязкого секрета, поддержки слизистых оболочек верхних дыхательных путей и восстановления при затяжном/рецидивирующем течении.',
+        ageNote: 'Назначаются в составе комплексной терапии с учётом возраста и переносимости.',
+        items: [
+          {
+            agent: 'Муколитики и секретомоторные средства (ацетилцистеин / флуимуцил / АЦЦ, синупрет и др.)',
+            group: 'Муколитики и фито-/секретомоторные средства',
+            ageGroup: 'both',
+            ageLabel: 'Дети и взрослые',
+            regimen: 'Внутрь по возрастной дозировке в течение курса лечения.',
+            indications: 'Густой вязкий экссудат/секрет при перфоративной стадии ОСО, ЭСО и сопутствующем воспалении полости носа, околоносовых пазух и носоглотки.',
+            notes: 'Облегчают эвакуацию секрета и восстановление дренажной функции.'
+          },
+          {
+            agent: 'Витамины (в т.ч. группы В, С, А), биостимуляторы и иммунокорректоры (полиоксидоний и др.)',
+            group: 'Витамины и иммунокоррекция',
+            ageGroup: 'both',
+            ageLabel: 'Дети и взрослые',
+            regimen: 'Курсами в составе комплексной или восстановительной терапии по показаниям.',
+            indications: 'Экссудативный средний отит, хронический мезотимпанит (витамины С и А), рецидивирующее или затяжное течение, период восстановления.',
+            notes: 'Не заменяют этиотропную и дренирующую терапию при гнойном воспалении и осложнениях.'
+          }
+        ]
+      }
+    ];
+
+    /**
+     * Сводная матрица тактики лечения по виду среднего отита, стадии и анатомической локализации.
+     */
+    const TACTICS_MATRIX_ROWS = [
+      {
+        id: 'aso-preperf',
+        locKey: 'tympanic',
+        formStage: 'Острый средний отит — I стадия (доперфоративная: катаральная / гнойная)',
+        localization: 'Барабанная полость (острый процесс)',
+        meds: 'Сосудосуживающие в нос; парацетамол или ибупрофен (обезболивание/жаропонижение); системные антибиотики по показаниям (дети до 2 лет при остром гнойном ОСО, особенно T ≥ 38 °C, тяжесть, отсутствие эффекта 48–72 ч — амоксициллин, амоксициллин/клавуланат, цефуроксим, макролиды); местно до гноетечения — 5–10% карболглицериновые капли / турунды.',
+        localPhysio: 'Турунды (в т.ч. с осмотолом / по Цытовичу), заушный согревающий компресс (при усилении боли — немедленно снять), физиотерапия по показаниям.',
+        surgeryLimits: 'Парацентез (в задних квадрантах после анестезии) или тимпанопункция — при выраженном выбухании, сильной боли/интоксикации или отсутствии эффекта.'
+      },
+      {
+        id: 'aso-perf',
+        locKey: 'tympanic',
+        formStage: 'Острый средний отит — II–III стадии (перфоративная и репаративная / рубцевание)',
+        localization: 'Барабанная полость и наружный слуховой проход',
+        meds: 'Сосудосуживающие в нос; системные антибиотики по показаниям курсом 5–7 (у детей до 2 лет / по показаниям 7–10) дней; муколитики при густом отделяемом; после туалета и высушивания — местные средства без ототоксичности; витамины/иммунокорректоры по показаниям.',
+        localPhysio: 'Регулярный туалет/удаление гноя, при необходимости бакпосев; продувания ушей — не ранее чем через 10–15 дней после восстановления нормального вида перепонки.',
+        surgeryLimits: 'Запрещены ототоксические препараты; контроль рубцевания/закрытия перфорации в стадии репарации.'
+      },
+      {
+        id: 'ome-stages',
+        locKey: 'tympanic',
+        formStage: 'Экссудативный средний отит — I–III стадии (по О.В. Стратиевой: начальная, секреторная, дегенеративная)',
+        localization: 'Барабанная полость и полости среднего уха',
+        meds: 'Сосудосуживающие в нос (коротким курсом); при аллергическом фоне — антигистаминные; транстубарно через катетер или электрофорез/фонофорез — лидаза, трипсин, химотрипсин, гидрокортизон, водные растворы/антисептики; витамины (в т.ч. группы В), биостимуляторы, иммунокорректоры, муколитики. Системные антибиотики — только при бактериальном обострении.',
+        localPhysio: 'Санация носа, пазух и носоглотки; продувание слуховых труб (по Политцеру или через катетер) и пневмомассаж барабанной перепонки воронкой Зигле; УВЧ/микроволны/электрофорез по показаниям.',
+        surgeryLimits: 'При III (дегенеративной/адгезивной) стадии и стойкой тубарной дисфункции — повторные курсы, тимпанотомия / шунтирование барабанной полости по показаниям.'
+      },
+      {
+        id: 'eustachitis-tube',
+        locKey: 'tube',
+        formStage: 'Евстахиит (тубоотит) и туботимпанальный компонент',
+        localization: 'Слуховая труба и туботимпанальный отдел',
+        meds: 'Сосудосуживающие (нафазолин, ксилометазолин и др.) или вяжущие капли в нос для снятия отёка устья слуховой трубы; санация носа, пазух и носоглотки; антигистаминные при аллергии; через катетер — водные растворы/кортикостероиды/антисептики по показаниям.',
+        localPhysio: 'Катетеризация и продувание слуховых труб, пневмо-/вибромассаж барабанной перепонки, физиотерапия (УВЧ, СВЧ, тубус-кварц по показаниям).',
+        surgeryLimits: 'Предпочтительны водные растворы (не суспензии/эмульсии) для сохранения функции мерцательного эпителия и профилактики рубцевания.'
+      },
+      {
+        id: 'mastoiditis-stages',
+        locKey: 'mastoid',
+        formStage: 'Мастоидит (начальная экссудативная стадия и деструктивные / осложнённые формы)',
+        localization: 'Пещера (антрум) и клетки сосцевидного отростка височной кости',
+        meds: 'Системная антибактериальная терапия с учётом посева и чувствительности (в начале часто парентерально — амоксициллин/клавуланат или цефалоспорины II–III поколений; при аллергии/неэффективности — макролиды или схемы по источникам); дезинтоксикационная и инфузионная терапия при интоксикации/осложнениях.',
+        localPhysio: 'Обеспечение оттока гноя из среднего уха; в начале заболевания — холод на область сосцевидного отростка и наблюдение в стационаре (при неосложнённом начале 1–2 суток).',
+        surgeryLimits: 'Операция (антротомия / антромастоидотомия / мастоидэктомия) — при отсутствии эффекта, деструкции на рентгене/КТ, субпериостальном абсцессе, выраженной интоксикации; при угрозе/наличии внутричерепных осложнений или сепсиса — безотлагательно.'
+      },
+      {
+        id: 'mesotympanitis-chronic',
+        locKey: 'chronic',
+        formStage: 'Хронический гнойный мезотимпанит (туботимпанальный, без кариеса кости)',
+        localization: 'Слизистая оболочка среднего уха / слуховая труба (центральная перфорация в pars tensa)',
+        meds: 'При неосложнённом течении — преимущественно консервативно: туалет уха, промывание растворами антисептиков (фурацилин, 0,5% диоксидин, при густом гное 3% борный спирт с высушиванием), капли без ототоксичности с учётом посева и чувствительности; системные антибиотики — только при обострении; витамины С и А.',
+        localPhysio: 'Санация полости носа, пазух и носоглотки, оценка проходимости слуховых труб; в ремиссии без гноетечения антибиотики не назначают.',
+        surgeryLimits: 'В стойкой ремиссии — слухоулучшающая операция (тимпанопластика / мирингопластика); при кариесе/грануляциях/полипах или неэффективности — санирующие операции.'
+      },
+      {
+        id: 'epitympanitis-chronic',
+        locKey: 'chronic',
+        formStage: 'Хронический эпитимпанит / холестеатома (эпитимпаноантральный, с кариесом кости)',
+        localization: 'Аттик, антрум и клетки сосцевидного отростка (краевая перфорация в верхних отделах / шрапнелловой мембране)',
+        meds: 'Предоперационная/комплексная местная обработка без ототоксичности с учётом посева и чувствительности; системные антибиотики по показаниям (при обострении, в периоперационном периоде и при осложнениях); дезинтоксикационная терапия при осложнениях.',
+        localPhysio: 'Туалет и санация верхних дыхательных путей; обязательны отомикроскопия, исследование слуха и КТ височных костей (при осложнениях — МРТ/КТ мозга с контрастом).',
+        surgeryLimits: 'Ведущая тактика — хирургическая: удаление полипов и грануляций, санирующая и/или слухоулучшающая операция (ревизия аттика, антрума, сосцевидного отростка, удаление кариозной кости и холестеатомы).'
+      }
+    ];
+
+    /**
+     * Быстрый справочник по обследованию и дифференциальной диагностике.
+     */
+    const DIAG_DIFF_ROWS = [
+      {
+        id: 'aso-preperf',
+        form: 'Острый средний отит (ОСО)',
+        otoscopy: 'Гиперемия, выбухание/изменение контуров перепонки в доперфоративной стадии; перфорация и гнойное отделяемое — в перфоративной; при необходимости — воронка Зигле, микроскоп, туалет.',
+        funcImaging: 'Речь, камертоны; по показаниям — аудиометрия, ОАЭ, тимпанометрия; ОАК, ОАМ, посев отделяемого (при гноетечении). Рентген, КТ, МРТ височных костей/мозга с контрастом — при подозрении на осложнения.',
+        diffComplaints: 'Глубокая боль (пульсирующая, ноющая, колющая, сверлящая) с иррадиацией в висок/темя/затылок/зубы, при сморкании/глотании; снижен слух. От наружного отита отличают по боли при нажатии на козелок/потягивании раковины и состоянию слуха.'
+      },
+      {
+        id: 'eustachitis-tube',
+        form: 'Евстахиит (тубоотит)',
+        otoscopy: 'Втяжение барабанной перепонки: резко выступает короткий отросток молоточка, заострена рукоятка, чётче складки, смещён световой конус; возможна жидкость.',
+        funcImaging: 'Пробы проходимости и функции слуховой трубы, речь, камертоны, аудиометрия, тимпанометрия, акустический рефлекс, осмотр/эндоскопия носоглотки.',
+        diffComplaints: 'Заложенность, кондуктивное снижение слуха, шум, аутофония, переливание жидкости; боль обычно слабая или отсутствует. Ведущая роль — дисфункция слуховой трубы и патология носа/носоглотки.'
+      },
+      {
+        id: 'ome-stages',
+        form: 'Экссудативный средний отит (ЭСО)',
+        otoscopy: 'Отоскопия, микро- или отоэндоскопия: пузырьки воздуха или уровень/скопление жидкости за барабанной перепонкой.',
+        funcImaging: 'Наиболее информативна тимпанометрия (уплощённая кривая); пробы функции слуховой трубы, аудиометрия, ОАЭ, эндоскопия носоглотки; при затяжном/рецидивирующем течении или подозрении на мастоидит/деструкцию — рентгенография или КТ височных костей.',
+        diffComplaints: 'Часто малосимптомное течение; постепенное снижение слуха, переливание жидкости/заложенность, шум; выраженная боль нехарактерна.'
+      },
+      {
+        id: 'mastoiditis-stages',
+        form: 'Мастоидит',
+        otoscopy: 'Осмотр/пальпация/перкуссия сосцевидного отростка (боль, пастозность, субпериостальный абсцесс); при отоскопии — обильный гной, нависание верхнезадней стенки костного отдела слухового прохода.',
+        funcImaging: 'Оценка слуха; вспомогательно — ОАК, ОАМ, посев. Рентгенография височных костей (Шюллер, Майер, при показаниях Стенверс), КТ или МРТ височных костей (снижение пневматизации, завуалированность ячеек, деструкция); при внутричерепных признаках — МРТ/КТ мозга с контрастом.',
+        diffComplaints: 'Возобновление/усиление боли в ухе и заушной области (до половины головы, ночью), лихорадка, снижение слуха. От фурункула задней стенки прохода отличают по костному отделу, болезненности отростка и снижению слуха.'
+      },
+      {
+        id: 'mesotympanitis-chronic',
+        form: 'Мезотимпанит (хронический)',
+        otoscopy: 'Отоскопия/отомикроскопия после туалета: стойкая центральная (некраевая) перфорация в натянутой части (pars tensa); при зондировании аттика стенки гладкие.',
+        funcImaging: 'Речь, камертоны, тональная пороговая аудиометрия, проходимость слуховых труб, бактериологический/микологический посев; рентгенография (Шюллер, Майер) и КТ височных костей.',
+        diffComplaints: 'Постоянная или перемежающаяся оторея обычно без запаха, кондуктивная/смешанная тугоухость, шум; боль вне обострения нехарактерна. Кариеса кости нет.'
+      },
+      {
+        id: 'epitympanitis-chronic',
+        form: 'Эпитимпанит (хронический)',
+        otoscopy: 'Отоскопия/отомикроскопия после туалета: стойкая краевая перфорация в верхних отделах / шрапнелловой мембране; холестеатома, грануляции, полипы; при зондировании — кариес/шероховатость.',
+        funcImaging: 'Речь, камертоны, тональная пороговая аудиометрия, проходимость слуховых труб, посев; рентгенография и КТ височных костей (деструкция кости, холестеатома); при осложнениях — МРТ/КТ мозга с контрастом.',
+        diffComplaints: 'Длительная оторея (выше риск запаха, кариеса и холестеатомы), тугоухость, шум, возможна боль при задержке отделяемого или осложнении. Недоброкачественное течение с деструкцией кости.'
+      }
+    ];
+
+    /**
+     * Ситуационные задачи с пошаговой проверкой ответа.
+     */
+    const CLINICAL_CASES = [
+      {
+        id: 'case-1',
+        scenarioId: 'aso-preperf',
+        title: 'Задача 1. Острая боль в ухе на фоне ОРВИ при целой перепонке',
+        tag: 'Барабанная полость • Доперфоративная стадия',
+        vignette: 'Пациент 28 лет на 2-й день ОРВИ жалуется на пульсирующую боль в глубине правого уха, отдающую в висок и зубы, усиливающуюся при глотании и сморкании. Температура 37,8 °C, заложенность, гноетечения нет. При отоскопии — выраженная гиперемия и выбухание барабанной перепонки.',
+        step1: 'Форма, стадия и локализация: острый средний отит, доперфоративная стадия; преимущественная локализация — барабанная полость.',
+        step2: 'Обследование и дифдиагноз: ведущий метод — отоскопия; от наружного отита отличают по боли при нажатии на козелок/потягивании раковины и снижению слуха; КТ/МРТ без признаков осложнений не показаны.',
+        step3: 'Тактика лечения: сосудосуживающие в нос (для восстановления функции слуховой трубы), парацетамол или ибупрофен для обезболивания, местно до появления гноя — препараты/турунды (например, 5–10% карболглицериновые капли или осмотол / по Цытовичу), системные антибиотики — по показаниям; при выраженном выбухании и сильной боли — парацентез.'
+      },
+      {
+        id: 'case-2',
+        scenarioId: 'eustachitis-tube',
+        title: 'Задача 2. Заложенность, аутофония и переливание без выраженной боли',
+        tag: 'Слуховая труба • Тубарная дисфункция',
+        vignette: 'Девушка 22 лет после перенесённого назофарингита отмечает заложенность левого уха, собственный голос «отдаёт в ухе» (аутофония), ощущение переливания жидкости и лёгкий шум. Сильной боли и лихорадки нет. При отоскопии перепонка втянута, резко выступает короткий отросток молоточка.',
+        step1: 'Форма, стадия и локализация: острый евстахиит (тубоотит) / нарушение функции слуховой трубы; ведущая локализация — слуховая труба.',
+        step2: 'Обследование и дифдиагноз: оценивают проходимость и функцию слуховой трубы, выполняют тимпанометрию, исследование слуха и осмотр/эндоскопию носоглотки; от острого гнойного отита отличают отсутствием выраженной боли, отореи и гнойного выбухания.',
+        step3: 'Тактика лечения: сосудосуживающие (или вяжущие при обильном секрете) капли в нос для снятия отёка устья слуховой трубы, санация носа и носоглотки, при аллергическом компоненте — антигистаминные; катетеризация/продувание слуховой трубы, пневмомассаж и физиотерапия по показаниям (при транстубарном введении предпочтительны водные растворы).'
+      },
+      {
+        id: 'case-3',
+        scenarioId: 'ome-stages',
+        title: 'Задача 3. Снижение слуха и уплощённая тимпанограмма без острой боли',
+        tag: 'Барабанная полость • ЭСО',
+        vignette: 'Мальчик 6 лет направлен ЛОР-врачом из-за постепенного снижения слуха и заложенности ушей в течение 5 недель после перенесённого риносинусита и аденоидита. Боли в ухе и лихорадки нет. За барабанной перепонкой видна жидкость/пузырьки, на тимпанометрии — уплощённая кривая.',
+        step1: 'Форма, стадия и локализация: экссудативный средний отит (по О.В. Стратиевой: начальная экссудативная / секреторная стадия с риском перехода в дегенеративную при затяжном течении); локализация — барабанная полость на фоне тубарной дисфункции.',
+        step2: 'Обследование и дифдиагноз: наиболее информативна тимпанометрия (уплощённая кривая), также выполняют пробы функции слуховой трубы, аудиометрию, ОАЭ и осмотр/эндоскопию носоглотки; при стойком течении/подозрении на мастоидит — рентген или КТ височных костей.',
+        step3: 'Тактика лечения: санация носа, пазух и носоглотки; сосудосуживающие в нос (коротким курсом), антигистаминные — при аллергическом фоне; продувание слуховых труб и пневмомассаж воронкой Зигле; при показаниях — транстубарное введение/электрофорез (лидаза, трипсин, химотрипсин, гидрокортизон), витамины/биостимуляторы/иммунокорректоры. Системные антибиотики без бактериального обострения не показаны.'
+      },
+      {
+        id: 'case-4',
+        scenarioId: 'mastoiditis-stages',
+        title: 'Задача 4. Усиление заушной боли и нависание верхнезадней стенки на фоне ОСО',
+        tag: 'Сосцевидный отросток • Мастоидит',
+        vignette: 'Мужчина 31 года на 10-й день острого гнойного среднего отита отметил возобновление сильной боли в левом ухе и заушной области (отдаёт в левую половину головы, усиливается ночью), лихорадку 38,6 °C и обильное гноетечение. Пальпация сосцевидного отростка болезненна, отмечается пастозность за ухом и нависание верхнезадней стенки костного отдела слухового прохода.',
+        step1: 'Форма, стадия и локализация: мастоидит; локализация — пещера (антрум) и клетки сосцевидного отростка височной кости.',
+        step2: 'Обследование и дифдиагноз: отличают от фурункула задней стенки прохода (при фурункуле болезненны козелок, жевание и потягивание раковины, процесс в перепончато-хрящевом отделе, слух обычно сохранён). Показаны госпитализация в ЛОР-отделение, исследование слуха, посев, рентгенография и КТ/МРТ височных костей (при внутричерепных признаках — МРТ/КТ мозга с контрастом).',
+        step3: 'Тактика лечения: срочное направление в ЛОР-стационар; обеспечение оттока гноя, системная антибактериальная терапия с учётом посева и чувствительности (в начале часто парентерально), при осложнениях — дезинтоксикация; в начале — холод на область сосцевидного отростка; при отсутствии эффекта, деструкции или осложнениях — операция на сосцевидном отростке/височной кости.'
+      },
+      {
+        id: 'case-5',
+        scenarioId: 'mesotympanitis-chronic',
+        title: 'Задача 5. Центральная перфорация в pars tensa без кариеса кости',
+        tag: 'Хронический • Мезотимпанит',
+        vignette: 'Пациентка 38 лет на протяжении 4 лет периодически отмечает слизисто-гнойное отделяемое из правого уха без запаха и снижение слуха. Вне обострения боли нет. После туалета при отомикроскопии выявлена стойкая центральная перфорация в натянутой части (pars tensa), при зондировании аттика стенки гладкие.',
+        step1: 'Форма, стадия и локализация: хронический гнойный средний отит — мезотимпанит (хронический туботимпанальный), поражение преимущественно слизистой оболочки без кариеса кости; перфорация в натянутой части.',
+        step2: 'Обследование и дифдиагноз: отомикроскопия, исследование слуха (речь, камертоны, тональная пороговая аудиометрия), проходимость слуховых труб, бакпосев/микологическое исследование; от эпитимпанита отличают по центральной перфорации, гладким стенкам аттика и отсутствию кариеса кости/холестеатомы.',
+        step3: 'Тактика лечения: при неосложнённом течении — преимущественно консервативная терапия (туалет уха, промывание антисептиками, высушивание, безопасные местные средства без ототоксичности с учётом посева, санация верхних дыхательных путей, витамины С и А; системные антибиотики — только при обострении); при стойкой ремиссии — слухоулучшающая операция (тимпанопластика/мирингопластика).'
+      },
+      {
+        id: 'case-6',
+        scenarioId: 'epitympanitis-chronic',
+        title: 'Задача 6. Краевая перфорация в верхних отделах и холестеатома',
+        tag: 'Хронический • Эпитимпанит',
+        vignette: 'Пациент 44 лет обращается с длительным гноетечением с неприятным запахом из левого уха и снижением слуха. При отомикроскопии после туалета обнаружена стойкая краевая перфорация в верхних отделах барабанной перепонки (в шрапнелловой мембране), кариес/шероховатость при зондировании и холестеатома с грануляциями.',
+        step1: 'Форма, стадия и локализация: хронический эпитимпанит (хронический эпитимпаноантральный средний отит) с кариесом кости и холестеатомой; локализация — аттик, антрум и клетки сосцевидного отростка.',
+        step2: 'Обследование и дифдиагноз: отомикроскопия, исследование слуха, посев и обязательно КТ височных костей (при осложнениях — МРТ/КТ мозга с контрастом); отличается от мезотимпанита краевой перфорацией в верхних отделах, вовлечением кости и наличием холестеатомы/грануляций.',
+        step3: 'Тактика лечения: ведущий метод — хирургический (санирующая и/или слухоулучшающая операция с удалением кариозной кости, холестеатомы, грануляций/полипов и санацией очагов) в сочетании с медикаментозной терапией по показаниям (безопасные местные средства, системные антибиотики по показаниям с учётом чувствительности).'
+      }
+    ];
+
+    const appState = {
+      selectedScenarioId: 'aso-preperf',
+      activeTab: 'all',
+      activeMedClassId: 'decongestants',
+      ageFilter: 'all',
+      locFilter: 'all',
+      searchQuery: '',
+      openCaseSteps: new Set(['case-1-1'])
+    };
+
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function hi(text, q) {
+      const safe = esc(text);
+      const query = (q || '').trim();
+      if (!query) return safe;
+      const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return safe.replace(new RegExp(`(${escapedQuery})`, 'gi'), '<mark class="hit">$1</mark>');
+    }
+
+    function showStatus(msg) {
+      const box = document.getElementById('statusMessage');
+      const txt = document.getElementById('statusMessageText');
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+    }
+
+    function renderScenarioSelector() {
+      const chipsWrap = document.getElementById('scenarioChips');
+      const panel = document.getElementById('scenarioDetailPanel');
+
+      chipsWrap.innerHTML = TREATMENT_SCENARIOS.map((sc) => {
+        const active = appState.selectedScenarioId === sc.id;
+        return `
+          <button
+            type="button"
+            data-scenario-id="${sc.id}"
+            class="text-left p-3 rounded-2xl border transition flex flex-col justify-between ${
+              active
+                ? 'border-blue-700 bg-blue-700 text-white'
+                : 'border-slate-200 bg-slate-50/70 hover:bg-white hover:border-blue-300 text-slate-900'
+            }"
+          >
+            <span class="text-[11px] font-semibold uppercase tracking-wide ${
+              active ? 'text-blue-100' : 'text-teal-800'
+            }">${esc(sc.badge)}</span>
+            <span class="font-bold text-xs sm:text-sm mt-1 leading-snug">${hi(sc.title, appState.searchQuery)}</span>
+          </button>
+        `;
+      }).join('');
+
+      if (!appState.selectedScenarioId) {
+        panel.className = 'rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5';
+        panel.innerHTML = `
+          <p class="text-sm font-semibold text-slate-900">Выделение конкретного сценария снято</p>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Выберите любой сценарий выше, чтобы увидеть схему медикаментов, процедур и ограничений для выбранной стадии и локализации.
+          </p>
+        `;
+        return;
+      }
+
+      const sc = TREATMENT_SCENARIOS.find((s) => s.id === appState.selectedScenarioId);
+      if (!sc) return;
+
+      panel.className = 'rounded-2xl border border-blue-200 bg-blue-50/40 p-4 sm:p-5 space-y-4';
+      panel.innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-blue-200/70 pb-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-700 text-white">
+              ${esc(sc.badge)}
+            </span>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-1.5">${hi(sc.title, appState.searchQuery)}</h3>
+            <p class="text-xs sm:text-sm text-slate-700 mt-0.5">
+              <strong>Локализация:</strong> ${hi(sc.localization, appState.searchQuery)}
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-3.5 text-xs sm:text-sm">
+          <div class="bg-white rounded-2xl border border-slate-200 p-3.5">
+            <h4 class="font-bold text-blue-950 mb-1.5">Медикаментозная схема</h4>
+            <p class="text-slate-700 leading-relaxed">${hi(sc.medications, appState.searchQuery)}</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-3.5">
+            <h4 class="font-bold text-teal-950 mb-1.5">Местные методы, физиотерапия и хирургия</h4>
+            <p class="text-slate-700 leading-relaxed">${hi(sc.proceduresAndSurgery, appState.searchQuery)}</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-red-200 p-3.5">
+            <h4 class="font-bold text-red-950 mb-1.5">Ограничения и меры безопасности</h4>
+            <p class="text-slate-800 leading-relaxed">${hi(sc.cautions, appState.searchQuery)}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMedicationExplorer() {
+      const tabsWrap = document.getElementById('medClassTabs');
+      const contentWrap = document.getElementById('medClassContent');
+
+      tabsWrap.innerHTML = MEDICATION_CLASSES.map((cls) => {
+        const active = appState.activeMedClassId === cls.id;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${active}"
+            data-med-class="${cls.id}"
+            class="px-3 py-2 rounded-2xl text-xs sm:text-sm font-semibold whitespace-nowrap border transition ${
+              active
+                ? 'bg-teal-700 text-white border-teal-700'
+                : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-white hover:border-teal-300'
+            }"
+          >
+            ${hi(cls.name, appState.searchQuery)}
+          </button>
+        `;
+      }).join('');
+
+      const currentClass =
+        MEDICATION_CLASSES.find((c) => c.id === appState.activeMedClassId) || MEDICATION_CLASSES[0];
+
+      const filteredItems = currentClass.items.filter((item) => {
+        if (appState.ageFilter === 'all') return true;
+        return item.ageGroup === 'both' || item.ageGroup === appState.ageFilter;
+      });
+
+      contentWrap.innerHTML = `
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <h3 class="font-bold text-slate-900 text-base sm:text-lg">${hi(currentClass.name, appState.searchQuery)}</h3>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
+              ${esc(currentClass.shortTag)}
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700">${hi(currentClass.overview, appState.searchQuery)}</p>
+          <p class="text-xs text-slate-600"><strong>Возрастной ориентир:</strong> ${hi(currentClass.ageNote, appState.searchQuery)}</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${filteredItems
+            .map(
+              (item) => `
+            <article class="rounded-2xl border border-slate-200 bg-white p-4 flex flex-col justify-between space-y-3">
+              <div class="space-y-2">
+                <div class="flex items-start justify-between gap-2 flex-wrap">
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200">
+                    ${esc(item.group)}
+                  </span>
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">
+                    ${esc(item.ageLabel)}
+                  </span>
+                </div>
+                <h4 class="font-bold text-slate-900 text-sm sm:text-base leading-snug">${hi(item.agent, appState.searchQuery)}</h4>
+                <p class="text-xs sm:text-sm text-slate-700">
+                  <strong class="text-slate-900">Схема / путь введения:</strong> ${hi(item.regimen, appState.searchQuery)}
+                </p>
+                <p class="text-xs sm:text-sm text-slate-700">
+                  <strong class="text-slate-900">Показания:</strong> ${hi(item.indications, appState.searchQuery)}
+                </p>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2.5 text-xs text-slate-700">
+                <strong class="text-slate-900">Примечание:</strong> ${hi(item.notes, appState.searchQuery)}
+              </div>
+            </article>
+          `
+            )
+            .join('')}
+        </div>
+      `;
+    }
+
+    function renderTacticsMatrix() {
+      const tbody = document.getElementById('tacticsMatrixBody');
+      const rows = TACTICS_MATRIX_ROWS.filter(
+        (r) => appState.locFilter === 'all' || r.locKey === appState.locFilter
+      );
+
+      tbody.innerHTML = rows
+        .map((r) => {
+          const isHighlighted = appState.selectedScenarioId === r.id;
+          return `
+            <tr class="${isHighlighted ? 'row-highlighted' : 'hover:bg-slate-50/70'}">
+              <td class="p-3 align-top font-semibold text-slate-900 sticky left-0 ${
+                isHighlighted ? 'bg-blue-50' : 'bg-white'
+              } z-10 border-r border-slate-100">
+                ${hi(r.formStage, appState.searchQuery)}
+              </td>
+              <td class="p-3 align-top text-slate-700">${hi(r.localization, appState.searchQuery)}</td>
+              <td class="p-3 align-top text-slate-700">${hi(r.meds, appState.searchQuery)}</td>
+              <td class="p-3 align-top text-slate-700">${hi(r.localPhysio, appState.searchQuery)}</td>
+              <td class="p-3 align-top text-slate-700">${hi(r.surgeryLimits, appState.searchQuery)}</td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    function renderDiagDiffTable() {
+      const tbody = document.getElementById('diagDiffTableBody');
+      tbody.innerHTML = DIAG_DIFF_ROWS.map((row) => {
+        const isHighlighted = appState.selectedScenarioId === row.id;
+        return `
+          <tr class="${isHighlighted ? 'row-highlighted' : 'hover:bg-slate-50/70'}">
+            <td class="p-3 align-top font-semibold text-slate-900 sticky left-0 ${
+              isHighlighted ? 'bg-blue-50' : 'bg-white'
+            } z-10 border-r border-slate-100">
+              ${hi(row.form, appState.searchQuery)}
+            </td>
+            <td class="p-3 align-top text-slate-700">${hi(row.otoscopy, appState.searchQuery)}</td>
+            <td class="p-3 align-top text-slate-700">${hi(row.funcImaging, appState.searchQuery)}</td>
+            <td class="p-3 align-top text-slate-700">${hi(row.diffComplaints, appState.searchQuery)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderClinicalCases() {
+      const container = document.getElementById('casesList');
+      container.innerHTML = CLINICAL_CASES.map((c, index) => {
+        const s1 = appState.openCaseSteps.has(`${c.id}-1`);
+        const s2 = appState.openCaseSteps.has(`${c.id}-2`);
+        const s3 = appState.openCaseSteps.has(`${c.id}-3`);
+        const isHighlighted = appState.selectedScenarioId === c.scenarioId;
+
+        return `
+          <article class="rounded-2xl border p-4 sm:p-5 transition ${
+            isHighlighted ? 'border-blue-600 bg-blue-50/30' : 'border-slate-200 bg-slate-50/40'
+          }">
+            <div class="flex items-center gap-2 flex-wrap mb-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-700 text-white">Задача ${index + 1}</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
+                ${esc(c.tag)}
+              </span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-base sm:text-lg mb-2">${hi(c.title, appState.searchQuery)}</h3>
+            <p class="text-xs sm:text-sm text-slate-800 bg-white border border-slate-200 rounded-2xl p-3.5 leading-relaxed">
+              ${hi(c.vignette, appState.searchQuery)}
+            </p>
+
+            <div class="flex flex-wrap gap-2 mt-3">
+              <button
+                type="button"
+                data-case-toggle="${c.id}-1"
+                class="px-3 py-1.5 text-xs font-semibold rounded-2xl border transition ${
+                  s1 ? 'bg-blue-700 text-white border-blue-700' : 'bg-white text-slate-800 border-slate-200 hover:bg-blue-50'
+                }"
+              >
+                Шаг 1: Форма, стадия и локализация
+              </button>
+              <button
+                type="button"
+                data-case-toggle="${c.id}-2"
+                class="px-3 py-1.5 text-xs font-semibold rounded-2xl border transition ${
+                  s2 ? 'bg-teal-700 text-white border-teal-700' : 'bg-white text-slate-800 border-slate-200 hover:bg-teal-50'
+                }"
+              >
+                Шаг 2: Обследование и дифдиагноз
+              </button>
+              <button
+                type="button"
+                data-case-toggle="${c.id}-3"
+                class="px-3 py-1.5 text-xs font-semibold rounded-2xl border transition ${
+                  s3 ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-800 border-slate-200 hover:bg-slate-100'
+                }"
+              >
+                Шаг 3: Тактика лечения
+              </button>
+            </div>
+
+            <div class="space-y-2.5 mt-3">
+              <div class="${s1 ? 'block' : 'hidden'} rounded-2xl border border-blue-200 bg-blue-50/75 p-3.5 text-xs sm:text-sm text-slate-800">
+                <span class="font-bold text-blue-950 block mb-1">Проверка шага 1 — Форма, стадия и локализация:</span>
+                ${hi(c.step1, appState.searchQuery)}
+              </div>
+              <div class="${s2 ? 'block' : 'hidden'} rounded-2xl border border-teal-200 bg-teal-50/75 p-3.5 text-xs sm:text-sm text-slate-800">
+                <span class="font-bold text-teal-950 block mb-1">Проверка шага 2 — Обследование и дифдиагноз:</span>
+                ${hi(c.step2, appState.searchQuery)}
+              </div>
+              <div class="${s3 ? 'block' : 'hidden'} rounded-2xl border border-slate-300 bg-white p-3.5 text-xs sm:text-sm text-slate-800">
+                <span class="font-bold text-slate-900 block mb-1">Проверка шага 3 — Тактика лечения:</span>
+                ${hi(c.step3, appState.searchQuery)}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function applyTabsAndSearch() {
+      const q = appState.searchQuery.trim().toLowerCase();
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !q);
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const t = btn.getAttribute('data-tab');
+        const active = appState.activeTab === t;
+        btn.className = active
+          ? 'tab-btn px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-blue-700 text-white transition'
+          : 'tab-btn px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-medium whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition';
+      });
+
+      const sections = document.querySelectorAll('section[data-tab-section]');
+      let matchedCount = 0;
+
+      sections.forEach((sec) => {
+        const secTab = sec.getAttribute('data-tab-section');
+        const byTab = appState.activeTab === 'all' || appState.activeTab === secTab;
+        const text = (sec.textContent || '').toLowerCase();
+        const bySearch = !q || text.includes(q);
+        const visible = q ? bySearch : byTab;
+        sec.classList.toggle('hidden-by-tab', !visible);
+        if (visible && q && bySearch) matchedCount++;
+      });
+
+      if (q) {
+        showStatus(
+          matchedCount > 0
+            ? `Поиск по запросу «${appState.searchQuery.trim()}»: совпадения найдены в разделах: ${matchedCount}.`
+            : `По запросу «${appState.searchQuery.trim()}» совпадений не найдено.`
+        );
+      }
+    }
+
+    function renderAll() {
+      renderScenarioSelector();
+      renderMedicationExplorer();
+      renderTacticsMatrix();
+      renderDiagDiffTable();
+      renderClinicalCases();
+      applyTabsAndSearch();
+    }
+
+    function getCleanHtmlSource() {
+      return '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        renderAll();
+
+        document.addEventListener('click', (e) => {
+          const scBtn = e.target.closest('[data-scenario-id]');
+          if (scBtn) {
+            const id = scBtn.getAttribute('data-scenario-id');
+            appState.selectedScenarioId = appState.selectedScenarioId === id ? null : id;
+            renderAll();
+            return;
+          }
+
+          if (e.target.closest('#resetScenarioBtn')) {
+            appState.selectedScenarioId = null;
+            renderAll();
+            return;
+          }
+
+          const tabBtn = e.target.closest('.tab-btn');
+          if (tabBtn) {
+            appState.activeTab = tabBtn.getAttribute('data-tab') || 'all';
+            applyTabsAndSearch();
+            if (appState.activeTab !== 'all') {
+              const target = document.querySelector(`section[data-tab-section="${appState.activeTab}"]`);
+              if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            return;
+          }
+
+          const medTab = e.target.closest('[data-med-class]');
+          if (medTab) {
+            appState.activeMedClassId = medTab.getAttribute('data-med-class') || 'decongestants';
+            renderMedicationExplorer();
+            return;
+          }
+
+          const ageBtn = e.target.closest('.age-btn');
+          if (ageBtn) {
+            appState.ageFilter = ageBtn.getAttribute('data-age') || 'all';
+            document.querySelectorAll('.age-btn').forEach((b) => {
+              const active = b.getAttribute('data-age') === appState.ageFilter;
+              b.className = active
+                ? 'age-btn px-3 py-1 rounded-xl text-xs font-semibold bg-blue-700 text-white transition'
+                : 'age-btn px-3 py-1 rounded-xl text-xs font-medium text-slate-700 hover:text-slate-900 transition';
+            });
+            renderMedicationExplorer();
+            return;
+          }
+
+          const locBtn = e.target.closest('.loc-btn');
+          if (locBtn) {
+            appState.locFilter = locBtn.getAttribute('data-loc') || 'all';
+            document.querySelectorAll('.loc-btn').forEach((b) => {
+              const active = b.getAttribute('data-loc') === appState.locFilter;
+              b.className = active
+                ? 'loc-btn px-3 py-1.5 rounded-2xl text-xs font-semibold bg-blue-700 text-white transition'
+                : 'loc-btn px-3 py-1.5 rounded-2xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+            });
+            renderTacticsMatrix();
+            return;
+          }
+
+          const caseBtn = e.target.closest('[data-case-toggle]');
+          if (caseBtn) {
+            const key = caseBtn.getAttribute('data-case-toggle');
+            if (appState.openCaseSteps.has(key)) appState.openCaseSteps.delete(key);
+            else appState.openCaseSteps.add(key);
+            renderClinicalCases();
+            return;
+          }
+
+          if (e.target.closest('#revealAllCaseStepsBtn')) {
+            CLINICAL_CASES.forEach((c) => {
+              appState.openCaseSteps.add(`${c.id}-1`);
+              appState.openCaseSteps.add(`${c.id}-2`);
+              appState.openCaseSteps.add(`${c.id}-3`);
+            });
+            renderClinicalCases();
+            return;
+          }
+
+          if (e.target.closest('#hideAllCaseStepsBtn')) {
+            appState.openCaseSteps.clear();
+            renderClinicalCases();
+            return;
+          }
+
+          if (e.target.closest('#clearSearchBtn')) {
+            document.getElementById('searchInput').value = '';
+            appState.searchQuery = '';
+            document.getElementById('statusMessage').classList.add('hidden');
+            renderAll();
+            return;
+          }
+
+          if (e.target.closest('#dismissStatusBtn')) {
+            document.getElementById('statusMessage').classList.add('hidden');
+            return;
+          }
+
+          if (e.target.closest('#copySourceBtn')) {
+            const code = getCleanHtmlSource();
+            const helper = document.createElement('textarea');
+            helper.value = code;
+            helper.style.position = 'fixed';
+            helper.style.left = '-9999px';
+            document.body.appendChild(helper);
+            helper.select();
+            try {
+              document.execCommand('copy');
+              showStatus('Код index.html скопирован в буфер обмена для репозитория otitis-media-treatment-guide.');
+            } catch (copyErr) {
+              showStatus('Не удалось скопировать автоматически; воспользуйтесь кнопкой «Скачать index.html».');
+            }
+            document.body.removeChild(helper);
+            return;
+          }
+
+          if (e.target.closest('#downloadIndexBtn')) {
+            const blob = new Blob([getCleanHtmlSource()], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'index.html';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showStatus('Файл index.html скачан для репозитория otitis-media-treatment-guide.');
+          }
+        });
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+          appState.searchQuery = e.target.value || '';
+          renderAll();
+        });
+      } catch (initErr) {
+        showStatus('Ошибка инициализации интерфейса справочника.');
+      }
+    });
+  </script>
+</body>
+</html>
