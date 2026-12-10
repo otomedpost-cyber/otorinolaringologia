@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Евстахииты (тубоотиты / сальпингоотиты) и тимпанометрия — Справочник ЛОР и ВВК</title>
+  <!-- Загрузка Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Шрифт Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    // Настройка Tailwind для поддержки тёмной темы по классу и шрифта Inter
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              900: '#1e3a8a',
+            }
+          },
+          boxShadow: {
+            soft: '0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 1px 3px 0 rgba(15, 23, 42, 0.04)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Базовые стили и аккуратный скроллбар */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Плавный переход темы */
+    .theme-transition,
+    .theme-transition * {
+      transition-property: background-color, border-color, color, fill, stroke;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-duration: 180ms;
+    }
+
+    /* Кастомный стиль для печати / выгрузки заключения */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+    }
+  </style>
+</head>
+<body class="theme-transition bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- Верхняя навигационная панель -->
+  <header class="no-print sticky top-0 z-40 w-full backdrop-blur-md bg-white/90 dark:bg-slate-900/90 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 py-3">
+        <!-- Логотип и название -->
+        <a href="#top" class="flex items-center gap-3 group min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-sm group-hover:bg-blue-700 shrink-0">
+            <!-- Иконка слуховой системы / волны -->
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+              Оториноларингология • Приём и ВВК
+            </div>
+            <div class="text-sm sm:text-base font-bold truncate text-slate-900 dark:text-white">
+              Евстахииты и тимпанометрия
+            </div>
+          </div>
+        </a>
+
+        <!-- Быстрые ссылки на разделы (на десктопе) -->
+        <nav aria-label="Навигация по разделам" class="hidden xl:flex items-center gap-1 text-sm font-medium">
+          <a href="#classification" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300">Виды и МКБ-10</a>
+          <a href="#tympanometry" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300">Тимпанометрия</a>
+          <a href="#diagnostics" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300">Диагностика</a>
+          <a href="#diff-diag" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300">Дифдиагностика</a>
+          <a href="#treatment" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300">Лечение</a>
+          <a href="#generator" class="px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300">Заключение / ВВК</a>
+        </nav>
+
+        <!-- Правая панель: поиск, тема, экспорт HTML -->
+        <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+          <!-- Поиск -->
+          <div class="relative flex-1 sm:w-56">
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Поиск по справочнику..."
+              aria-label="Поиск по справочнику"
+              class="w-full pl-9 pr-3 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+          </div>
+
+          <!-- Переключатель темы -->
+          <button
+            id="themeToggleBtn"
+            type="button"
+            title="Переключить светлую / тёмную тему"
+            aria-label="Переключить светлую / тёмную тему"
+            class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 shrink-0"
+          >
+            <!-- Солнце (показывается в тёмной теме) -->
+            <svg id="sunIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+            </svg>
+            <!-- Луна (показывается в светлой теме) -->
+            <svg id="moonIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+            </svg>
+          </button>
+
+          <!-- Кнопка скачать HTML -->
+          <button
+            id="downloadHtmlBtn"
+            type="button"
+            title="Скачать автономный файл eustachitis.html для GitHub Pages"
+            class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm shrink-0"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+            <span>Скачать HTML</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Компактная полоса результатов поиска -->
+      <div id="searchStatusBar" class="hidden pb-2.5 text-xs flex items-center justify-between gap-2 text-blue-700 dark:text-blue-300">
+        <span id="searchCountText">Найдено совпадений: 0</span>
+        <button id="clearSearchBtn" type="button" class="underline font-medium hover:text-blue-900 dark:hover:text-blue-100">
+          Сбросить поиск
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Баннер уведомлений / статусов (вместо alert/confirm) -->
+  <div id="toastBanner" class="no-print fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl bg-slate-900 dark:bg-blue-600 text-white px-4 py-3 shadow-lg border border-slate-700 dark:border-blue-400 text-sm font-medium flex items-center gap-2.5">
+    <svg class="w-5 h-5 shrink-0 text-emerald-400 dark:text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+    <span id="toastMessage">Готово</span>
+  </div>
+
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+    <!-- HERO-БЛОК -->
+    <section class="searchable-block rounded-3xl bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-900 text-white p-6 sm:p-10 shadow-soft relative overflow-hidden">
+      <div class="relative z-10 max-w-4xl">
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold tracking-wide mb-4">
+          <span>МКБ-10: H68–H69</span>
+          <span>•</span>
+          <span>Тубоотит / Сальпингоотит / Туботимпанит</span>
+          <span>•</span>
+          <span>Импедансометрия и ВВК</span>
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+          Евстахииты (тубоотиты / сальпингоотиты) и тимпанометрия: что происходит за барабанной перепонкой
+        </h1>
+
+        <p class="mt-4 text-sm sm:text-base text-blue-100 leading-relaxed max-w-3xl">
+          Практический интерактивный справочник для оториноларинголога на амбулаторном приёме и при военно-врачебной экспертизе (ВВК). Помогает связать патологию полости носа, носоглотки и околоносовых пазух с давлением и содержимым в барабанной полости, объективно оценить функцию слуховой трубы по тимпанометрии и ETF-тесту, разграничить отиты и сформировать структурированное заключение.
+        </p>
+
+        <!-- Быстрые карточки-переходы -->
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <a href="#tympanometry" class="rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 p-3.5 transition">
+            <div class="text-xs font-semibold text-blue-200">Интерактивный блок</div>
+            <div class="text-sm font-bold mt-0.5">Кривые тимпанограмм (А, As, Ad, B, C, D/E)</div>
+          </a>
+          <a href="#diff-diag" class="rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 p-3.5 transition">
+            <div class="text-xs font-semibold text-blue-200">Клинический разбор</div>
+            <div class="text-sm font-bold mt-0.5">Отличие от среднего отита и мастоидита</div>
+          </a>
+          <a href="#generator" class="rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 p-3.5 transition">
+            <div class="text-xs font-semibold text-blue-200">Приём и экспертиза</div>
+            <div class="text-sm font-bold mt-0.5">Генератор заключения для карты и ВВК</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 1: СИСТЕМАТИКА И ВИДЫ ЕВСТАХИИТОВ -->
+    <section id="classification" class="searchable-block scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Раздел 1</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
+            Виды евстахиитов, терминология и патогенез
+          </h2>
+        </div>
+        <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          Коды МКБ-10: <strong class="text-slate-800 dark:text-slate-200">H68.0, H68.1, H69.8, H69.9</strong>
+        </div>
+      </div>
+
+      <!-- Терминология и коды МКБ-10 -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-soft space-y-4">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Суть процесса и синонимы</h3>
+          <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <strong>Евстахиит (тубоотит, сальпингоотит, туботимпанит)</strong> — нарушение вентиляционной и дренажной функций слуховой (евстахиевой) трубы и связанное с этим катаральное воспаление слизистой оболочки среднего уха. В клинической практике и литературе термин «евстахиит» используется широко как собирательный, а термины <em>«сальпингоотит»</em> и <em>«тубоотит»</em> точнее отражают нарушение функций слуховой трубы и вовлечение барабанной полости (в том числе при переходе в экссудативный/серозный средний отит).
+          </p>
+          <div class="rounded-xl bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200/70 dark:border-blue-800/60 p-4 text-sm text-slate-700 dark:text-slate-200">
+            <strong class="text-blue-800 dark:text-blue-300">Цепочка патогенеза «вакуум → транссудат → выпот»:</strong>
+            При отёке или механическом сдавлении глоточного устья слуховой трубы воздух в барабанной полости постепенно всасывается слизистой оболочкой, а его приток прекращается. Возникает отрицательное давление («вакуум»), барабанная перепонка втягивается, происходит транссудация плазмы крови, затем присоединяются клетки воспаления (лейкоциты, лимфоциты) и усиливается секреция вязкого белкового секрета бокаловидными клетками. При длительном нарушении вентиляции и дренажа возможен переход в экссудативный, острый/хронический средний отит или адгезивные изменения.
+          </div>
+        </div>
+
+        <!-- Коды МКБ-10 -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-soft flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3">Коды по МКБ-10 (H68–H69)</h3>
+            <ul class="space-y-2.5 text-sm">
+              <li class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700/60">
+                <span class="font-bold text-blue-600 dark:text-blue-400">H68.0</span> — Воспаление слуховой (евстахиевой) трубы (сальпингит, тубоотит).
+              </li>
+              <li class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700/60">
+                <span class="font-bold text-blue-600 dark:text-blue-400">H68.1</span> — Закупорка слуховой (евстахиевой) трубы.
+              </li>
+              <li class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700/60">
+                <span class="font-bold text-blue-600 dark:text-blue-400">H69.8</span> — Другие уточнённые болезни слуховой трубы.
+              </li>
+              <li class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700/60">
+                <span class="font-bold text-blue-600 dark:text-blue-400">H69.9</span> — Болезнь слуховой трубы неуточнённая.
+              </li>
+            </ul>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-4">
+            У детей односторонний процесс и экссудативные проявления встречаются чаще из-за частых ОРВИ и аденоидных вегетаций.
+          </p>
+        </div>
+      </div>
+
+      <!-- Виды по течению и морфофункциональным формам -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Острый евстахиит -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-soft space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Острый евстахиит (острый тубоотит)</h3>
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+              Острое течение
+            </span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Развивается преимущественно при переходе воспаления из полости носа и носоглотки на фоне ОРВИ, гриппа, острого ринита, синусита, фарингита/аденоидита, передней/задней тампонады носа или баротравмы / резких перепадов давления. Частые возбудители при бактериальном компоненте — стрептококк, стафилококк, у детей — пневмококк, а также вирусы.
+          </p>
+          <ul class="text-sm text-slate-700 dark:text-slate-300 space-y-1.5 list-disc list-inside">
+            <li>Жалобы: заложенность уха, снижение слуха, аутофония, шум в ухе; боль отсутствует или выражена слабо.</li>
+            <li>Температура чаще нормальная или субфебрильная, общее состояние страдает мало.</li>
+            <li>При своевременном устранении отёка и восстановлении проходимости трубы часто регрессирует за несколько дней.</li>
+          </ul>
+        </div>
+
+        <!-- Хронический евстахиит -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-soft space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Хронический евстахиит (сальпингоотит)</h3>
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+              Длительный / рецидивирующий
+            </span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Формируется при длительно действующих факторах, нарушающих проходимость глоточного устья или поддерживающих воспаление и аллергическую/вазомоторную реактивность слизистой оболочки.
+          </p>
+          <ul class="text-sm text-slate-700 dark:text-slate-300 space-y-1.5 list-disc list-inside">
+            <li>Триггеры: аденоидные вегетации, хронические риниты и синуситы, полипоз носа, гипертрофия задних концов нижних носовых раковин, аллергия, объёмные образования носоглотки.</li>
+            <li>Формы по морфофункциональному характеру: <strong>катаральная, вазомоторная, грануляционная, атрофическая, рубцовая</strong>.</li>
+            <li>Риск последствий: стойкая кондуктивная тугоухость, экссудативный средний отит, адгезивный средний отит, хронический отит.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Связь с соседними структурами и триггерами -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-soft">
+        <h3 class="text-base font-bold text-slate-900 dark:text-white mb-4">Анатомо-функциональные связи и факторы риска (важно для приёма и ВВК)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+            <div class="font-bold text-slate-900 dark:text-white mb-1">Полость носа и раковины</div>
+            <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">
+              Нарушение носового дыхания, риниты, полипоз, гипертрофия задних концов нижних носовых раковин и тампонада носа ухудшают аэродинамику и отёк устья трубы.
+            </p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+            <div class="font-bold text-slate-900 dark:text-white mb-1">Носоглотка</div>
+            <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">
+              Аденоиды у детей, аденоидит, гиперплазия лимфоидной ткани и объёмные процессы в области глоточного устья слуховой трубы.
+            </p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+            <div class="font-bold text-slate-900 dark:text-white mb-1">Околоносовые пазухи</div>
+            <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">
+              Острые и хронические синуситы (в т.ч. этмоидит, гайморит): патологическое отделяемое раздражает слизистую носоглотки и устье трубы.
+            </p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+            <div class="font-bold text-slate-900 dark:text-white mb-1">Аллергия и барофакторы</div>
+            <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">
+              Аллергические и вазомоторные реакции слизистой; перепады атмосферного давления (авиаперелёты, взлёты/посадки, водолазные/барокамерные нагрузки — актуально для ВВК).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 2: ИНТЕРАКТИВНЫЙ БЛОК «ТИМПАНОМЕТРИЯ — ЧТО ПРОИСХОДИТ ЗА БАРАБАННОЙ ПЕРЕПОНКОЙ» -->
+    <section id="tympanometry" class="searchable-block scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Раздел 2 • Интерактивный модуль</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
+            Тимпанометрия: что происходит за барабанной перепонкой
+          </h2>
+        </div>
+        <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          Норма давления: <strong class="text-emerald-600 dark:text-emerald-400">от +50 до -100 даПа</strong> (зондирующий тон 226 Гц; 600 Гц / 1 кГц по показаниям)
+        </div>
+      </div>
+
+      <!-- Переключатель типов кривых -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-soft">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+          Выберите тип кривой тимпанограммы (по J. Jerger и расширенные формы):
+        </div>
+        <div id="tympCurveButtons" class="flex flex-wrap gap-2" role="tablist" aria-label="Типы кривых тимпанограмм">
+          <!-- Кнопки генерируются и управляются из JS -->
+        </div>
+      </div>
+
+      <!-- Основной интерактивныйgrid: график слева + клиническая интерпретация справа -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Левая колонка: интерактивный SVG-график тимпанограммы -->
+        <div class="lg:col-span-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-soft flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 id="tympSelectedTitle" class="text-xl font-extrabold text-slate-900 dark:text-white">Тип A</h3>
+                <p id="tympSelectedSubtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400"></p>
+              </div>
+              <span id="tympPressureBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                Давление в норме
+              </span>
+            </div>
+
+            <!-- Адаптивный SVG график тимпанограммы -->
+            <div class="w-full rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 p-2 sm:p-3">
+              <svg id="tympChartSvg" viewBox="0 0 640 360" class="w-full h-auto select-none" role="img" aria-label="Интерактивный график тимпанограммы">
+                <!-- Сетка, зона нормы и кривая отрисовываются через JS -->
+              </svg>
+            </div>
+
+            <!-- Легенда графика -->
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-400">
+              <div class="flex flex-wrap items-center gap-4">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-3 h-3 rounded-sm bg-emerald-500/20 border border-emerald-500/60 inline-block"></span>
+                  Норма давления (+50…-100 даПа) и податливости
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-3.5 h-1 rounded-full bg-blue-600 dark:bg-blue-400 inline-block"></span>
+                  Текущая тимпанограмма
+                </span>
+              </div>
+              <span class="text-slate-400 dark:text-slate-500">Ось X: даПа • Ось Y: податливость (мл / см³)</span>
+            </div>
+          </div>
+
+          <!-- Пояснение по зондирующим тонам и параметрам -->
+          <div class="mt-5 pt-4 border-t border-slate-200/80 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <div class="font-bold text-slate-900 dark:text-white">226 Гц (базовый тон)</div>
+              <p class="text-slate-600 dark:text-slate-300 mt-1">
+                Стандартный зондирующий тон для оценки давления, податливости и градиента.
+              </p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <div class="font-bold text-slate-900 dark:text-white">600 Гц / 1 кГц</div>
+              <p class="text-slate-600 dark:text-slate-300 mt-1">
+                Применяются при гиперподвижности/разрыве цепи (тип Ad, &gt;1,5 мл), в педиатрии и при уточнении механики среднего уха.
+              </p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <div class="font-bold text-slate-900 dark:text-white">ECV и пиковое давление</div>
+              <p class="text-slate-600 dark:text-slate-300 mt-1">
+                Большой ECV при плоской кривой указывает на перфорацию или шунт; смещение пика влево — на отрицательное давление.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: что происходит за барабанной перепонкой -->
+        <div class="lg:col-span-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-soft space-y-4">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+            Что происходит за барабанной перепонкой?
+          </h3>
+
+          <div id="tympBehindDrumBox" class="p-4 rounded-xl bg-blue-50/90 dark:bg-blue-950/40 border border-blue-200/80 dark:border-blue-800/60 text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+            <!-- Заполняется JS -->
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Слуховая труба и давление</div>
+              <div id="tympTubeInfo" class="mt-1 font-medium text-slate-900 dark:text-white"></div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Жидкость / экссудат и цепь слуховых косточек</div>
+              <div id="tympFluidOssiclesInfo" class="mt-1 font-medium text-slate-900 dark:text-white"></div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Акустический рефлекс (АР) и типичные состояния</div>
+              <div id="tympReflexInfo" class="mt-1 font-medium text-slate-900 dark:text-white"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Интерактивный ETF-тест (проба функции слуховой трубы) -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-soft">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+              ETF-тест и функциональные пробы проходимости слуховой трубы
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+              Объективная оценка открытия слуховой трубы: в норме при пробе с отрицательным давлением (например, <strong>-400 даПа</strong> в наружном слуховом проходе) и глотком воды пик тимпанограммы сдвигается в положительную сторону за счёт поступления воздуха в барабанную полость.
+            </p>
+          </div>
+        </div>
+
+        <!-- Интерактивный симулятор ETF-теста -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center pt-2">
+          <div class="lg:col-span-5 space-y-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Выберите сценарий ETF-теста:
+            </div>
+            <div class="flex flex-col gap-2">
+              <button type="button" data-etf="normal" class="etf-btn text-left px-4 py-3 rounded-xl border text-sm font-semibold transition bg-blue-600 text-white border-blue-600">
+                1. Нормальная проходимость трубы
+                <span class="block text-xs font-normal opacity-90">Пик после глотка воды сдвигается в «+» направление</span>
+              </button>
+              <button type="button" data-etf="partial" class="etf-btn text-left px-4 py-3 rounded-xl border text-sm font-semibold transition bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-blue-400">
+                2. Частичная дисфункция / тубоотит
+                <span class="block text-xs font-normal text-slate-500 dark:text-slate-400">Сдвиг пика ослаблен или неполный при сохранении воздухоносности</span>
+              </button>
+              <button type="button" data-etf="blocked" class="etf-btn text-left px-4 py-3 rounded-xl border text-sm font-semibold transition bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-blue-400">
+                3. Выраженная обструкция / выпот
+                <span class="block text-xs font-normal text-slate-500 dark:text-slate-400">Сдвига пика нет, кривая уплощена / тип B или выраженный «-» пик</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span id="etfResultTitle" class="text-sm font-bold text-slate-900 dark:text-white"></span>
+              <span id="etfResultBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold"></span>
+            </div>
+            <p id="etfResultDesc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+            <div class="pt-2 border-t border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div><strong>I степень:</strong> воздух проходит при обычном глотке слюны.</div>
+              <div><strong>II степень (Тойнби):</strong> при глотке с закрытым носом.</div>
+              <div><strong>III степень (Вальсальвы):</strong> при резком выдохе с закрытым носом/ртом.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 3: МЕТОДЫ ДИАГНОСТИКИ -->
+    <section id="diagnostics" class="searchable-block scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Раздел 3</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
+            Методы диагностики евстахиитов и дисфункции слуховой трубы
+          </h2>
+        </div>
+        <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          Клиника + объективная механика среднего уха + осмотр ВДП
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Анамнез и жалобы -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 shadow-soft space-y-2.5">
+          <div class="w-9 h-9 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold">1</div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Анамнез и субъективные жалобы</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Уточняют заложенность уха, снижение слуха, <strong>аутофонию</strong> (резонирование собственного голоса в больном ухе), шум различного тона, <strong>ощущение переливания жидкости</strong> при изменении положения головы. Выясняют связь с ОРВИ, синуситом, аллергией, аденоидами, тампонадой носа или перепадами давления.
+          </p>
+        </div>
+
+        <!-- Отоскопия и отомикроскопия -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 shadow-soft space-y-2.5">
+          <div class="w-9 h-9 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold">2</div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Отоскопия / отоэндоскопия</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Характерно <strong>втяжение барабанной перепонки</strong>: резкое выстояние в сторону слухового прохода короткого отростка молоточка, кажущаяся заострённость рукоятки, более чёткие передняя и задняя складки, смещение светового конуса. Оценивают цвет перепонки и наличие/уровень жидкости (желтоватой, синюшной, мутной) за ней.
+          </p>
+        </div>
+
+        <!-- Пробы проходимости слуховой трубы -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 shadow-soft space-y-2.5">
+          <div class="w-9 h-9 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold">3</div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Пробы проходимости трубы</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Глоток слюны, <strong>опыт Тойнби</strong>, <strong>опыт Вальсальвы</strong>, продувание слуховых труб и выслушивание дующего шума через <strong>ушной отоскоп</strong> (резиновую трубку с оливами) в сочетании с контрольной отоскопией (выпячивание втянутой перепонки) и проверкой слуха.
+          </p>
+        </div>
+
+        <!-- Аудиометрия и камертоны -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 shadow-soft space-y-2.5">
+          <div class="w-9 h-9 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold">4</div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Речевая, камертональная и тональная аудиометрия</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Выявляют нарушение звукопроведения — снижение слуха по <strong>кондуктивному типу</strong> (повышение порогов воздушной проводимости при сохранной костной проводимости), оценивают динамику слуха до и после восстановления проходимости слуховой трубы.
+          </p>
+        </div>
+
+        <!-- Акустическая импедансометрия -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 shadow-soft space-y-2.5">
+          <div class="w-9 h-9 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold">5</div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Акустическая импедансометрия</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Объективный быстрый метод (до 5 минут): тимпанометрия (тип кривой, интратимпанальное давление, градиент, податливость, ECV), регистрация акустического рефлекса и ETF-тест для оценки функции слуховой трубы.
+          </p>
+        </div>
+
+        <!-- Эндоскопия ВДП и лучевая диагностика -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 shadow-soft space-y-2.5">
+          <div class="w-9 h-9 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold">6</div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Эндоскопия носа/носоглотки и КТ / рентген</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Риноскопия, фарингоскопия и <strong>эндоскопия носоглотки и устьев слуховых труб</strong> выявляют отёк, аденоиды, отделяемое и анатомические препятствия. По показаниям выполняют КТ височных костей и/или околоносовых пазух либо рентгенографию (в т.ч. по Шюллеру) для оценки сужения/слизи в трубе и состояния полостей.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 4: ДИФФЕРЕНЦИАЛЬНАЯ ДИАГНОСТИКА -->
+    <section id="diff-diag" class="searchable-block scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Раздел 4</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
+            Дифференциальная диагностика евстахиита
+          </h2>
+        </div>
+        <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          Отличие от острого, экссудативного, гнойного, адгезивного среднего отита и мастоидита
+        </div>
+      </div>
+
+      <!-- Интерактивный фильтр состояний -->
+      <div class="flex flex-wrap gap-2" id="diffFilterButtons">
+        <button type="button" data-diff="all" class="diff-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 text-white">
+          Все состояния
+        </button>
+        <button type="button" data-diff="acute-otitis" class="diff-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
+          Острый средний отит
+        </button>
+        <button type="button" data-diff="exudative-otitis" class="diff-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
+          Экссудативный отит
+        </button>
+        <button type="button" data-diff="purulent-otitis" class="diff-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
+          Гнойный средний отит
+        </button>
+        <button type="button" data-diff="adhesive-otitis" class="diff-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
+          Адгезивный отит
+        </button>
+        <button type="button" data-diff="mastoiditis" class="diff-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
+          Мастоидит
+        </button>
+      </div>
+
+      <!-- Адаптивная таблица дифференциальной диагностики -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-soft overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100/90 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700">
+                <th class="py-3.5 px-4 font-bold">Нозология</th>
+                <th class="py-3.5 px-4 font-bold">Ведущий механизм и жалобы</th>
+                <th class="py-3.5 px-4 font-bold">Отоскопия и слух</th>
+                <th class="py-3.5 px-4 font-bold">Тимпанометрия / доп. методы</th>
+              </tr>
+            </thead>
+            <tbody id="diffTableBody" class="divide-y divide-slate-200/80 dark:divide-slate-800">
+              <!-- Базовая строка: Евстахиит / Тубоотит -->
+              <tr class="bg-blue-50/40 dark:bg-blue-950/20">
+                <td class="py-4 px-4 font-bold text-blue-700 dark:text-blue-300 align-top">
+                  Евстахиит / острый тубоотит
+                  <span class="block text-xs font-normal text-slate-500 dark:text-slate-400 mt-0.5">Эталон сравнения</span>
+                </td>
+                <td class="py-4 px-4 text-slate-700 dark:text-slate-300 align-top">
+                  Дисфункция слуховой трубы и катаральное воспаление; заложенность, аутофония, шум, снижение слуха. Боль отсутствует или слабая, температура чаще нормальная/субфебрильная.
+                </td>
+                <td class="py-4 px-4 text-slate-700 dark:text-slate-300 align-top">
+                  Втяжение барабанной перепонки, выстояние короткого отростка молоточка, смещение светового конуса; кондуктивное снижение слуха.
+                </td>
+                <td class="py-4 px-4 text-slate-700 dark:text-slate-300 align-top">
+                  Отрицательное давление (тип C, смещение пика влево), при восстановлении проходимости — нормализация; эндоскопия носоглотки выявляет отёк/причину в ВДП.
+                </td>
+              </tr>
+
+              <tr data-diff-row="acute-otitis">
+                <td class="py-4 px-4 font-bold text-slate-900 dark:text-white align-top">Острый средний отит</td>
+                <td class="py-4 px-4 text-slate-600 dark:text-slate-300 align-top">
+                  Воспаление слизистой барабанной полости (от катарального до гнойного/перфоративного). Часто выраженная боль в ухе, возможна температурная реакция и общая интоксикация.
+                </td>
+                <td class="py-4 px-4 text-slate-600 dark:text-slate-300 align-top">
+                  Гиперемия, инфильтрация, выбухание барабанной перепонки, возможна перфорация и гноетечение; снижение слуха.
+                </td>
+                <td class="py-4 px-4 text-slate-600 dark:text-slate-300 align-top">
+                  При наличии секрета/экссудата — уплощение/тип B или C; при целой перепонке с выраженной болью импедансометрия проводится осторожно или по показаниям.
+                </td>
+              </tr>
+
+              <tr data-diff-row="exudative-otitis">
+                <td class="py-4 px-4 font-bold text-slate-900 dark:text-white align-top">Экссудативный (серозный) средний отит</td>
+                <td class="py-4 px-4 text-slate-600 dark:text-slate-300 align-top">
+                  Длительное нарушение вентиляции и дренажа слуховой трубы с накоплением негнойного секрета/экссудата в барабанной полости и метаплазией эпителия. Ведущий симптом — кондуктивное снижение слуха, переливание жидкости.
+                </td>
+                <td class="py-4 px-4 text-slate-600 dark:text-slate-300 align-top">
+                  Втянутая перепонка, изменение цвета/прозрачности, видимый уровень или пузырьки жидкости за перепонкой.
+                </td>
+                <td class="py-4 px-4 text-slate-600 dark:text-slate-300 align-top">
+                  Кривая типа B («плоская») или C с отсутствием акустического рефлекса; при ETF-тесте сдвиг пика отсутствует или резко нарушен.
+                </td>
+              </tr>
+
+              <tr data-diff-row="purulent-otitis">
+                <td class="py-4 px-4 font-bold text-slate-900 dark:text-white align-top">Хронический гнойный средний отит (ХГСО)</td>
+                <td class="py-4 px-4 text-slate-600 dark:text-slate-300 align-top">
+                  Стойкая перфорация барабанной перепонки и периодическое или постоянное гноетечение, стойкое снижение слуха; при эпитимпаните/холестеатоме возможен запах и кариозный процесс.
+                </td>
+                <td class="py-4 px-4 text-slate-600 dark:text-slate-300 align-top">
+                  Стойкий дефект барабанной перепонки (центральный при мезотимпаните, краевой/аттикальный при эпитимпаните), отделяемое, грануляции или холестеатома.
+                </td>
+                <td class="py-4 px-4 text-slate-600 dark:text-slate-300 align-top">
+                  При тимпанометрии — большой объём наружного слухового прохода (ECV) за счёт сообщения со средним ухом; ключевые методы — отомикроскопия/эндоскопия и КТ височных костей.
+                </td>
+              </tr>
+
+              <tr data-diff-row="adhesive-otitis">
+                <td class="py-4 px-4 font-bold text-slate-900 dark:text-white align-top">Адгезивный средний отит</td>
+                <td class="py-4 px-4 text-slate-600 dark:text-slate-300 align-top">
+                  Исход длительной тубарной дисфункции / воспаления с образованием рубцов и спаек в барабанной полости, ограничением подвижности перепонки и цепи слуховых косточек; стойкая тугоухость без острого воспаления.
+                </td>
+                <td class="py-4 px-4 text-slate-600 dark:text-slate-300 align-top">
+                  Рубцово-изменённая, истончённая или спаянная со стенками/косточками барабанная перепонка, снижение подвижности.
+                </td>
+                <td class="py-4 px-4 text-slate-600 dark:text-slate-300 align-top">
+                  Низкая податливость (тип As или плоская/изменённая кривая), отсутствие/снижение акустического рефлекса, отсутствие эффекта от простого продувания.
+                </td>
+              </tr>
+
+              <tr data-diff-row="mastoiditis">
+                <td class="py-4 px-4 font-bold text-slate-900 dark:text-white align-top">Мастоидит</td>
+                <td class="py-4 px-4 text-slate-600 dark:text-slate-300 align-top">
+                  Воспаление клеток сосцевидного отростка с деструкцией костных перегородок. Боль и отёчность в заушной области, сглаженность/отсутствие заушной складки, оттопыривание ушной раковины, выраженная общая реакция.
+                </td>
+                <td class="py-4 px-4 text-slate-600 dark:text-slate-300 align-top">
+                  Изменения барабанной перепонки (часто нависание задневерхней стенки слухового прохода, отделяемое) + выраженные заушные признаки.
+                </td>
+                <td class="py-4 px-4 text-slate-600 dark:text-slate-300 align-top">
+                  Рентгенография (по Шюллеру) и особенно <strong>КТ височных костей</strong> выявляют затемнение, потерю воздухоносности и деструкцию клеток сосцевидного отростка.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 5: ПЛАН, МЕТОДЫ ЛЕЧЕНИЯ И СОВРЕМЕННЫЕ ПОДХОДЫ -->
+    <section id="treatment" class="searchable-block scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Раздел 5</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
+            План лечения, методы терапии и современные подходы
+          </h2>
+        </div>
+        <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          От устранения причины в ВДП к восстановлению вентиляции и слуха
+        </div>
+      </div>
+
+      <!-- Пошаговый план лечения -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-soft">
+        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Пошаговый клинический план лечения</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+            <div class="text-xs font-extrabold uppercase text-blue-600 dark:text-blue-400">Шаг 1 • Причина в ВДП</div>
+            <h4 class="font-bold text-slate-900 dark:text-white mt-1">Санация носа, носоглотки и пазух</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+              Восстановление носового дыхания, санация очагов воспаления в полости носа, околоносовых пазухах и носоглотке, коррекция аллергического/воспалительного отёка у глоточного устья слуховой трубы.
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+            <div class="text-xs font-extrabold uppercase text-blue-600 dark:text-blue-400">Шаг 2 • Проходимость трубы</div>
+            <h4 class="font-bold text-slate-900 dark:text-white mt-1">Деконгестанты, продувание и катетеризация</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+              Сосудосуживающие средства в полость носа для снятия отёка слизистой, по показаниям — продувание слуховых труб (по Политцеру), катетеризация с введением лекарственных растворов и пневмомассаж барабанной перепонки.
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60">
+            <div class="text-xs font-extrabold uppercase text-blue-600 dark:text-blue-400">Шаг 3 • Реабилитация и контроль</div>
+            <h4 class="font-bold text-slate-900 dark:text-white mt-1">Физиотерапия и контроль динамики</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+              Применение физиотерапевтических процедур для купирования остаточного воспаления и улучшения подвижности звукопроводящих структур, повторная оценка слуха и тимпанометрии / ETF-теста.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Методы лечения и современные подходы -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Базовые и классические методы -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-soft space-y-4">
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Основные методы лечения</h3>
+          <ul class="space-y-3 text-sm text-slate-700 dark:text-slate-300">
+            <li class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <strong class="text-slate-900 dark:text-white">Местная сосудосуживающая терапия:</strong> капли/средства в полость носа для уменьшения отёка слизистой оболочки полости носа и области глоточного устья слуховой трубы (курсом, с учётом возраста и состояния слизистой).
+            </li>
+            <li class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <strong class="text-slate-900 dark:text-white">Продувание слуховых труб и пневмомассаж:</strong> продувание (в т.ч. по Политцеру) при стихании острого воспаления в носоглотке для выравнивания давления и восстановления вентиляции; пневматический или вибрационный массаж барабанной перепонки для улучшения её подвижности.
+            </li>
+            <li class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <strong class="text-slate-900 dark:text-white">Катетеризация слуховой трубы:</strong> введение через ушной катетер лекарственных препаратов (антисептиков, глюкокортикоидов — например гидрокортизона, протеолитических/гиалуронидазных средств — лидазы, химотрипсина по показаниям) курсом процедур.
+            </li>
+            <li class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <strong class="text-slate-900 dark:text-white">Физиотерапия:</strong> УФО, УВЧ, электрофорез, фонофорез, тепловые/инфракрасные процедуры на область уха и носоглотки для уменьшения отёка и рассасывания транссудата.
+            </li>
+          </ul>
+        </div>
+
+        <!-- Современные подходы -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-soft space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Использование современных методов</h3>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">
+              Современная практика
+            </span>
+          </div>
+          <ul class="space-y-3 text-sm text-slate-700 dark:text-slate-300">
+            <li class="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/60 dark:border-indigo-800/50">
+              <strong class="text-slate-900 dark:text-white">Эндоскопическая диагностика и щадящая санация:</strong> осмотр полости носа, носоглотки и глоточных устьев слуховых труб под контролем эндоскопа, при сопутствующем синусите — беспункционное дренирование пазух и введение лекарств с помощью синус-катетера «ЯМИК».
+            </li>
+            <li class="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/60 dark:border-indigo-800/50">
+              <strong class="text-slate-900 dark:text-white">Лазеротерапия и объективный мониторинг:</strong> применение терапевтического лазера (в т.ч. на область устья слуховой трубы и в составе физиотерапевтических программ), регулярный контроль тимпанограммы и ETF-теста для оценки восстановления давления и подвижности перепонки.
+            </li>
+            <li class="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/60 dark:border-indigo-800/50">
+              <strong class="text-slate-900 dark:text-white">Эндоскопические и малоинвазивные вмешательства (в специализированных центрах):</strong> при стойкой хронической дисфункции слуховой трубы или затяжном экссудативном процессе, не поддающемся консервативной терапии и санации ВДП, в специализированных ЛОР-центрах применяют малоинвазивные методики (например, шунтирование барабанной полости / миринготомию с эвакуацией экссудата или баллонную дилатацию слуховой трубы с учётом актуальных клинических рекомендаций).
+            </li>
+          </ul>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Примечание: выбор конкретных препаратов, процедур и объёма вмешательств осуществляется врачом индивидуально по показаниям с учётом противопоказаний и оснащения учреждения.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 6: ИНТЕРАКТИВНЫЙ ГЕНЕРАТОР ЗАКЛЮЧЕНИЯ ДЛЯ КАРТЫ И ВВК -->
+    <section id="generator" class="searchable-block scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Раздел 6 • Инструмент врача и ВВК</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
+            Генератор заключения и рекомендаций для карты и ВВК
+          </h2>
+        </div>
+        <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          Быстрое формирование текста протокола/заключения
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Параметры осмотра и тимпанометрии -->
+        <div class="lg:col-span-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-soft space-y-4">
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Параметры случая</h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+            <div>
+              <label for="genSide" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Сторона поражения</label>
+              <select id="genSide" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 text-slate-900 dark:text-white">
+                <option value="справа">Справа</option>
+                <option value="слева">Слева</option>
+                <option value="с двух сторон">С двух сторон</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="genForm" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Клиническая форма</label>
+              <select id="genForm" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 text-slate-900 dark:text-white">
+                <option value="острый тубоотит (евстахиит), H68.0">Острый тубоотит (евстахиит), H68.0</option>
+                <option value="хронический сальпингоотит / тубоотит, H68.0–H68.1">Хронический сальпингоотит / тубоотит</option>
+                <option value="тубарная дисфункция / признаки экссудативного процесса">Тубарная дисфункция / риск экссудата</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="genTymp" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Тимпанограмма (226 Гц)</label>
+              <select id="genTymp" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 text-slate-900 dark:text-white">
+                <option value="тип C (смещение пика в отрицательное давление, признаки дисфункции слуховой трубы)">Тип C (отрицательное давление)</option>
+                <option value="тип B (уплощённая кривая, признаки экссудата/жидкости за барабанной перепонкой)">Тип B (уплощённая / выпот)</option>
+                <option value="тип As (сниженная податливость при нормальном давлении)">Тип As (сниженная податливость)</option>
+                <option value="тип Ad (повышенная податливость)">Тип Ad (повышенная податливость)</option>
+                <option value="тип A (нормальное давление в диапазоне +50…-100 даПа и подвижность)">Тип A (норма)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="genEtf" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">ETF-тест / проходимость трубы</label>
+              <select id="genEtf" class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 text-slate-900 dark:text-white">
+                <option value="проходимость слуховой трубы нарушена / сдвиг пика при ETF-тесте ослаблен">Нарушена / сдвиг ослаблен</option>
+                <option value="проходимость слуховой трубы резко нарушена, сдвиг пика при ETF-тесте отсутствует">Резко нарушена / сдвига нет</option>
+                <option value="проходимость слуховой трубы удовлетворительная, положительный сдвиг пика при ETF-тесте">Удовлетворительная / сдвиг в «+»</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="genTrigger" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Сопутствующие факторы / ВДП / барофактор</label>
+            <input
+              id="genTrigger"
+              type="text"
+              value="отёк слизистой носоглотки / устья слуховой трубы на фоне ОРВИ / риносинусита"
+              class="w-full rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm text-slate-900 dark:text-white"
+            />
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button id="generateNoteBtn" type="button" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm">
+              Сформировать заключение
+            </button>
+            <button id="copyNoteBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-sm font-semibold border border-slate-200 dark:border-slate-700">
+              Копировать текст
+            </button>
+          </div>
+        </div>
+
+        <!-- Вывод сформированного заключения -->
+        <div class="lg:col-span-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-soft flex flex-col justify-between space-y-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2">Текст для медицинской карты / заключения ЛОР и ВВК</h3>
+            <textarea
+              id="generatedNoteOutput"
+              rows="11"
+              aria-label="Сформированное заключение"
+              class="w-full rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3.5 text-sm leading-relaxed text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            ></textarea>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Текст является шаблонной заготовкой для врачебной документации; итоговое экспертное решение по ВВК и назначения оформляются в соответствии с действующими нормативными документами и клинической картиной.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ПОДВАЛ -->
+  <footer class="no-print border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 mt-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+      <div>
+        <strong>Оториноларингология</strong> • Справочный модуль по евстахиитам и тимпанометрии (файл: <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">eustachitis.html</code>).
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="footerDownloadBtn" type="button" class="font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+          Скачать HTML-файл
+        </button>
+        <span>•</span>
+        <a href="#top" class="hover:text-slate-800 dark:hover:text-slate-200">Наверх</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Данные по кривым тимпанограмм (по J. Jerger и расширенные формы).
+     * Каждый объект содержит параметры кривой для отрисовки на SVG и пояснение,
+     * что происходит за барабанной перепонкой.
+     */
+    const TYMP_CURVES = {
+      A: {
+        title: 'Тип A',
+        subtitle: 'Нормальная тимпанограмма (пик около 0 даПа, диапазон нормы от +50 до -100 даПа)',
+        badge: 'Нормальное давление и подвижность',
+        badgeClass: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300',
+        behindDrum: 'В барабанной полости сохранена нормальная воздушность и давление, близкое к атмосферному. Барабанная перепонка и цепь слуховых косточек обладают физиологической подвижностью, выраженного экссудата за перепонкой нет.',
+        tubeInfo: 'Вентиляционная функция слуховой трубы на момент исследования в пределах нормы (пик расположен в диапазоне от +50 до -100 даПа).',
+        fluidOssicles: 'Жидкости/экссудата в барабанной полости нет; подвижность барабанной перепонки и оссикулярной цепи не ограничена.',
+        reflexInfo: 'Акустический рефлекс (АР) при сохранном звукопроведении и отсутствии сенсоневрального блока обычно регистрируется. Встречается в норме, а также может сохраняться при некоторых формах без нарушения механики среднего уха (например, при сенсоневральной патологии или начальных/переходных состояниях).',
+        points: [
+          [-350, 0.08], [-250, 0.14], [-150, 0.28], [-100, 0.45],
+          [-40, 0.72], [0, 0.92], [40, 0.70], [100, 0.40],
+          [180, 0.18], [280, 0.08]
+        ]
+      },
+      As: {
+        title: 'Тип As (shallow)',
+        subtitle: 'Сниженная амплитуда пика (уплощённый/низкий пик вблизи 0 даПа)',
+        badge: 'Ограничение подвижности',
+        badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300',
+        behindDrum: 'Давление в барабанной полости может оставаться близким к нормальному, но подвижность звукопроводящей системы ограничена («тугоподвижность»). За перепонкой могут быть рубцовые/спаечные изменения, утолщение слизистой или фиксация слуховых косточек.',
+        tubeInfo: 'Пик давления близок к норме, однако для полноценной оценки вентиляционной функции при сомнениях учитывают динамику и ETF-тест.',
+        fluidOssicles: 'Характерен при ограничении подвижности барабанной перепонки и цепи слуховых косточек (рубцовые изменения, адгезивные процессы, начальный/умеренный экссудат или фиксация стремени/косточек).',
+        reflexInfo: 'Акустический рефлекс часто снижен или отсутствует из-за повышенного механического сопротивления (импеданса) системы среднего уха.',
+        points: [
+          [-350, 0.06], [-200, 0.11], [-100, 0.18], [-20, 0.26],
+          [20, 0.25], [100, 0.16], [200, 0.09], [280, 0.06]
+        ]
+      },
+      Ad: {
+        title: 'Тип Ad (deep)',
+        subtitle: 'Аномально высокая податливость (глубокий пик, часто > 1,5 мл при 226 Гц; уточняется 600 Гц)',
+        badge: 'Повышенная податливость',
+        badgeClass: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300',
+        behindDrum: 'Барабанная перепонка аномально податлива/расслаблена (например, при атрофических/рубцовых участках или мономерной перепонке) либо нарушена непрерывность цепи слуховых косточек (разрыв/вывих косточек). При высоких значениях податливости (>1,5 мл) используется зондирующий тон 600 Гц.',
+        tubeInfo: 'Давление в среднем ухе может быть близким к нулю, но сама мембрана или цепь косточек утратили нормальную жёсткость/опору.',
+        fluidOssicles: 'Свободного выпота, заполняющего полость, обычно нет; возможны рубцово-атрофические изменения перепонки или нарушение сочленения/целостности слуховых косточек.',
+        reflexInfo: 'Акустический рефлекс часто отсутствует или изменён при разрыве цепи косточек либо выраженной дряблости перепонки.',
+        points: [
+          [-350, 0.12], [-200, 0.25], [-100, 0.58], [-30, 1.32],
+          [0, 1.62], [30, 1.28], [100, 0.52], [200, 0.22], [280, 0.10]
+        ]
+      },
+      B: {
+        title: 'Тип B (flat)',
+        subtitle: 'Уплощённая / «плоская» кривая без выраженного пика податливости',
+        badge: 'Выпот / неподвижность',
+        badgeClass: 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300',
+        behindDrum: 'Резкое ограничение или отсутствие подвижности барабанной перепонки при изменении давления. Чаще всего за барабанной перепонкой находится жидкость (транссудат, серозный или слизистый экссудат при экссудативном среднем отите / выраженном тубоотите) либо выраженные рубцово-адгезивные изменения.',
+        tubeInfo: 'Выраженное нарушение вентиляции и дренажа слуховой трубы; при оценке ECV важно отличать жидкость за целой перепонкой (ECV в пределах нормы) от перфорации/шунта (ECV резко увеличен).',
+        fluidOssicles: 'Типичен для наличия жидкости/экссудата в барабанной полости, ограничивающего колебания перепонки и слуховых косточек, а также для адгезивного отита.',
+        reflexInfo: 'Акустический рефлекс отсутствует из-за экранирования и демпфирования звуковой энергии жидкостью или рубцовой фиксацией.',
+        points: [
+          [-350, 0.12], [-200, 0.13], [-100, 0.14], [0, 0.13],
+          [100, 0.12], [200, 0.10], [280, 0.08]
+        ]
+      },
+      C: {
+        title: 'Тип C',
+        subtitle: 'Пик податливости смещён в область отрицательного давления (левее -100 даПа)',
+        badge: 'Отрицательное давление (тубоотит)',
+        badgeClass: 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300',
+        behindDrum: 'В барабанной полости сформировалось отрицательное давление («вакуум») из-за недостаточного притока воздуха через слуховую трубу и всасывания газов слизистой оболочкой. Барабанная перепонка втянута; при нарастании процесса может начинаться транссудация жидкости.',
+        tubeInfo: 'Характерен для дисфункции слуховой трубы / евстахиита (тубоотита) со сниженным интратимпанальным давлением.',
+        fluidOssicles: 'На раннем этапе — преимущественно отрицательное давление и втяжение перепонки; при сочетании типа C с отсутствием АР и снижением подвижности — признак начинающегося или частичного скопления жидкости за перепонкой.',
+        reflexInfo: 'Акустический рефлекс может сохраняться при умеренной тубарной дисфункции и отсутствует/снижается при выраженном выпоте или нарушении звукопроведения.',
+        points: [
+          [-350, 0.14], [-260, 0.36], [-210, 0.62], [-160, 0.42],
+          [-100, 0.24], [0, 0.15], [120, 0.11], [250, 0.08]
+        ]
+      },
+      DE: {
+        title: 'Тип D / двугорбая кривая (E)',
+        subtitle: 'Кривая с двумя пиками («W»-образная / двугорбая конфигурация)',
+        badge: 'Два пика / особая механика',
+        badgeClass: 'bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300',
+        behindDrum: 'Двугорбая форма кривой отражает неодновременное или раздельное достижение максимальной податливости разными участками колеблющейся системы (например, при рубцово-изменённой/дряблой перепонке или асимметрии натяжения элементов среднего уха).',
+        tubeInfo: 'Требует сопоставления с отоскопией, положением пиков по оси давления и ETF-тестом для оценки функции слуховой трубы.',
+        fluidOssicles: 'Может наблюдаться при рубцовых изменениях барабанной перепонки, её истончении/атрофии или особенностях натяжения цепи слуховых косточек.',
+        reflexInfo: 'Акустический рефлекс оценивается индивидуально в зависимости от сохранности цепи слуховых косточек и отсутствия массивного выпота.',
+        points: [
+          [-350, 0.12], [-220, 0.38], [-140, 0.78], [-60, 0.50],
+          [0, 0.56], [70, 0.80], [150, 0.36], [260, 0.10]
+        ]
+      }
+    };
+
+    /**
+     * Данные сценариев ETF-теста (проба функции слуховой трубы)
+     */
+    const ETF_SCENARIOS = {
+      normal: {
+        title: 'Нормальный сдвиг пика при ETF-тесте',
+        badge: 'Функция трубы сохранена',
+        badgeClass: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300',
+        desc: 'После создания отрицательного давления в слуховом проходе и выполнения глотка воды слуховая труба открывается, воздух поступает в полость среднего уха, и пик подвижности тимпанограммы закономерно сдвигается в положительном направлении.'
+      },
+      partial: {
+        title: 'Ослабленный / неполный сдвиг пика',
+        badge: 'Тубарная дисфункция',
+        badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300',
+        desc: 'Открытие слуховой трубы затруднено из-за отёка слизистой оболочки носоглотки или устья трубы (например, при остром/хроническом тубоотите). Сдвиг пика выражен слабо или требует повторных глотательных движений.'
+      },
+      blocked: {
+        title: 'Отсутствие сдвига пика / плоская кривая',
+        badge: 'Выраженная обструкция / выпот',
+        badgeClass: 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300',
+        desc: 'Воздух не поступает в полость среднего уха в достаточном объёме либо подвижность барабанной перепонки заблокирована выпотом/выраженными рубцовыми изменениями.'
+      }
+    };
+
+    let activeCurveKey = 'C';
+
+    /**
+     * Показывает короткое уведомление в правом нижнем углу (замена alert()).
+     */
+    function showToast(message) {
+      const banner = document.getElementById('toastBanner');
+      const msgEl = document.getElementById('toastMessage');
+      if (!banner || !msgEl) return;
+      msgEl.textContent = message;
+      banner.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2800);
+    }
+
+    /**
+     * Инициализация светлой / тёмной темы с сохранением в localStorage.
+     */
+    function initTheme() {
+      const savedTheme = localStorage.getItem('lor_eustachitis_theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const shouldBeDark = savedTheme ? savedTheme === 'dark' : prefersDark;
+      applyTheme(shouldBeDark);
+
+      const toggleBtn = document.getElementById('themeToggleBtn');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          const isDarkNow = document.documentElement.classList.contains('dark');
+          applyTheme(!isDarkNow);
+          localStorage.setItem('lor_eustachitis_theme', !isDarkNow ? 'dark' : 'light');
+          renderTympChart(activeCurveKey);
+        });
+      }
+    }
+
+    function applyTheme(isDark) {
+      const htmlEl = document.documentElement;
+      const sunIcon = document.getElementById('sunIcon');
+      const moonIcon = document.getElementById('moonIcon');
+      if (isDark) {
+        htmlEl.classList.add('dark');
+        if (sunIcon) sunIcon.classList.remove('hidden');
+        if (moonIcon) moonIcon.classList.add('hidden');
+      } else {
+        htmlEl.classList.remove('dark');
+        if (sunIcon) sunIcon.classList.add('hidden');
+        if (moonIcon) moonIcon.classList.remove('hidden');
+      }
+    }
+
+    /**
+     * Отрисовка кнопок переключения кривых тимпанограммы.
+     */
+    function renderCurveButtons() {
+      const container = document.getElementById('tympCurveButtons');
+      if (!container) return;
+      container.innerHTML = '';
+
+      Object.entries(TYMP_CURVES).forEach(([key, data]) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', key === activeCurveKey ? 'true' : 'false');
+        btn.dataset.curveKey = key;
+
+        const isActive = key === activeCurveKey;
+        btn.className = isActive
+          ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white shadow-sm transition'
+          : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition';
+
+        btn.textContent = data.title;
+        btn.addEventListener('click', () => {
+          activeCurveKey = key;
+          renderCurveButtons();
+          renderTympChart(key);
+        });
+
+        container.appendChild(btn);
+      });
+    }
+
+    /**
+     * Отрисовка интерактивного SVG-графика тимпанограммы и обновление пояснений.
+     */
+    function renderTympChart(key) {
+      const data = TYMP_CURVES[key] || TYMP_CURVES.C;
+      const svg = document.getElementById('tympChartSvg');
+      if (!svg) return;
+
+      const isDark = document.documentElement.classList.contains('dark');
+      const gridColor = isDark ? '#1e293b' : '#e2e8f0';
+      const axisColor = isDark ? '#94a3b8' : '#475569';
+      const labelColor = isDark ? '#cbd5e1' : '#334155';
+      const normFill = isDark ? 'rgba(16, 185, 129, 0.14)' : 'rgba(16, 185, 129, 0.12)';
+      const normStroke = isDark ? 'rgba(52, 211, 153, 0.5)' : 'rgba(5, 150, 105, 0.45)';
+      const curveStroke = isDark ? '#60a5fa' : '#2563eb';
+
+      // Координаты области графика в viewBox 640x360
+      const padLeft = 64;
+      const padRight = 28;
+      const padTop = 26;
+      const padBottom = 52;
+      const plotW = 640 - padLeft - padRight;
+      const plotH = 360 - padTop - padBottom;
+
+      // Диапазоны осей: X от -350 до +250 даПа; Y от 0.0 до 1.8 мл
+      const xMin = -350;
+      const xMax = 250;
+      const yMin = 0.0;
+      const yMax = 1.8;
+
+      const toX = (p) => padLeft + ((p - xMin) / (xMax - xMin)) * plotW;
+      const toY = (c) => padTop + plotH - ((c - yMin) / (yMax - yMin)) * plotH;
+
+      // Зона нормы давления от -100 до +50 даПа
+      const normX1 = toX(-100);
+      const normX2 = toX(50);
+
+      let svgParts = [];
+
+      // Фон зоны нормы давления (+50...-100 даПа)
+      svgParts.push(`
+        <rect x="${normX1}" y="${padTop}" width="${Math.max(0, normX2 - normX1)}" height="${plotH}" fill="${normFill}" />
+        <line x1="${normX1}" y1="${padTop}" x2="${normX1}" y2="${padTop + plotH}" stroke="${normStroke}" stroke-dasharray="4 3" stroke-width="1.2" />
+        <line x1="${normX2}" y1="${padTop}" x2="${normX2}" y2="${padTop + plotH}" stroke="${normStroke}" stroke-dasharray="4 3" stroke-width="1.2" />
+      `);
+
+      // Горизонтальные линии сетки (податливость)
+      const yTicks = [0, 0.3, 0.6, 0.9, 1.2, 1.5, 1.8];
+      yTicks.forEach((val) => {
+        const yPos = toY(val);
+        svgParts.push(`
+          <line x1="${padLeft}" y1="${yPos}" x2="${padLeft + plotW}" y2="${yPos}" stroke="${gridColor}" stroke-width="1" />
+          <text x="${padLeft - 10}" y="${yPos + 4}" text-anchor="end" fill="${labelColor}" font-size="11">${val.toFixed(1)}</text>
+        `);
+      });
+
+      // Вертикальные линии сетки (давление, даПа)
+      const xTicks = [-300, -200, -100, 0, 50, 100, 200];
+      xTicks.forEach((val) => {
+        const xPos = toX(val);
+        const isZero = val === 0;
+        svgParts.push(`
+          <line x1="${xPos}" y1="${padTop}" x2="${xPos}" y2="${padTop + plotH}" stroke="${isZero ? axisColor : gridColor}" stroke-width="${isZero ? '1.3' : '1'}" ${isZero ? 'stroke-dasharray="3 3"' : ''} />
+          <text x="${xPos}" y="${padTop + plotH + 18}" text-anchor="middle" fill="${labelColor}" font-size="11">${val}</text>
+        `);
+      });
+
+      // Оси X и Y
+      svgParts.push(`
+        <line x1="${padLeft}" y1="${padTop}" x2="${padLeft}" y2="${padTop + plotH}" stroke="${axisColor}" stroke-width="1.5" />
+        <line x1="${padLeft}" y1="${padTop + plotH}" x2="${padLeft + plotW}" y2="${padTop + plotH}" stroke="${axisColor}" stroke-width="1.5" />
+        <text x="${padLeft + plotW / 2}" y="${352}" text-anchor="middle" fill="${labelColor}" font-size="12" font-weight="600">Давление в слуховом проходе (даПа)</text>
+        <text x="18" y="${padTop + plotH / 2}" text-anchor="middle" transform="rotate(-90 18 ${padTop + plotH / 2})" fill="${labelColor}" font-size="12" font-weight="600">Податливость (мл / см³)</text>
+      `);
+
+      // Построение плавной кривой через точки
+      if (data.points && data.points.length > 1) {
+        const mapped = data.points.map(([p, c]) => [toX(p), toY(c)]);
+        let d = `M ${mapped[0][0].toFixed(1)} ${mapped[0][1].toFixed(1)}`;
+        for (let i = 1; i < mapped.length; i++) {
+          const [xPrev, yPrev] = mapped[i - 1];
+          const [xCurr, yCurr] = mapped[i];
+          const cx = ((xPrev + xCurr) / 2).toFixed(1);
+          d += ` Q ${cx} ${yPrev.toFixed(1)}, ${xCurr.toFixed(1)} ${yCurr.toFixed(1)}`;
+        }
+
+        svgParts.push(`
+          <path d="${d}" fill="none" stroke="${curveStroke}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+        `);
+
+        // Маркеры точек
+        mapped.forEach(([mx, my]) => {
+          svgParts.push(`
+            <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="4" fill="${curveStroke}" />
+          `);
+        });
+      }
+
+      svg.innerHTML = svgParts.join('\n');
+
+      // Обновление текстовых блоков справа
+      document.getElementById('tympSelectedTitle').textContent = data.title;
+      document.getElementById('tympSelectedSubtitle').textContent = data.subtitle;
+
+      const badge = document.getElementById('tympPressureBadge');
+      badge.textContent = data.badge;
+      badge.className = `px-3 py-1 rounded-full text-xs font-bold ${data.badgeClass}`;
+
+      document.getElementById('tympBehindDrumBox').textContent = data.behindDrum;
+      document.getElementById('tympTubeInfo').textContent = data.tubeInfo;
+      document.getElementById('tympFluidOssiclesInfo').textContent = data.fluidOssicles;
+      document.getElementById('tympReflexInfo').textContent = data.reflexInfo;
+    }
+
+    /**
+     * Инициализация интерактивного симулятора ETF-теста.
+     */
+    function initEtfSimulator() {
+      const buttons = document.querySelectorAll('.etf-btn');
+      const titleEl = document.getElementById('etfResultTitle');
+      const badgeEl = document.getElementById('etfResultBadge');
+      const descEl = document.getElementById('etfResultDesc');
+
+      function updateEtf(key) {
+        const scenario = ETF_SCENARIOS[key] || ETF_SCENARIOS.normal;
+        titleEl.textContent = scenario.title;
+        badgeEl.textContent = scenario.badge;
+        badgeEl.className = `px-2.5 py-0.5 rounded-full text-xs font-semibold ${scenario.badgeClass}`;
+        descEl.textContent = scenario.desc;
+
+        buttons.forEach((btn) => {
+          const active = btn.dataset.etf === key;
+          btn.className = active
+            ? 'etf-btn text-left px-4 py-3 rounded-xl border text-sm font-semibold transition bg-blue-600 text-white border-blue-600'
+            : 'etf-btn text-left px-4 py-3 rounded-xl border text-sm font-semibold transition bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-blue-400';
+        });
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => updateEtf(btn.dataset.etf));
+      });
+
+      updateEtf('normal');
+    }
+
+    /**
+     * Инициализация фильтра дифференциальной диагностики.
+     */
+    function initDiffFilter() {
+      const filterButtons = document.querySelectorAll('.diff-filter-btn');
+      const rows = document.querySelectorAll('#diffTableBody tr[data-diff-row]');
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.diff;
+
+          filterButtons.forEach((b) => {
+            const selected = b.dataset.diff === target;
+            b.className = selected
+              ? 'diff-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 text-white'
+              : 'diff-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300';
+          });
+
+          rows.forEach((row) => {
+            if (target === 'all' || row.dataset.diffRow === target) {
+              row.classList.remove('hidden');
+            } else {
+              row.classList.add('hidden');
+            }
+          });
+        });
+      });
+    }
+
+    /**
+     * Генератор заключения для медицинской карты и ВВК.
+     */
+    function initConclusionGenerator() {
+      const sideEl = document.getElementById('genSide');
+      const formEl = document.getElementById('genForm');
+      const tympEl = document.getElementById('genTymp');
+      const etfEl = document.getElementById('genEtf');
+      const triggerEl = document.getElementById('genTrigger');
+      const outputEl = document.getElementById('generatedNoteOutput');
+      const genBtn = document.getElementById('generateNoteBtn');
+      const copyBtn = document.getElementById('copyNoteBtn');
+
+      function buildConclusion() {
+        const side = sideEl.value;
+        const form = formEl.value;
+        const tymp = tympEl.value;
+        const etf = etfEl.value;
+        const trigger = triggerEl.value.trim() || 'уточняется при осмотре ВДП';
+
+        const text = [
+          `ЛОР-заключение / данные обследования (${side}):`,
+          `Диагноз (предварительный/уточняемый): ${form}.`,
+          `Факторы / верхние дыхательные пути: ${trigger}.`,
+          `Импедансометрия и функция слуховой трубы: тимпанограмма — ${tymp}; ${etf}.`,
+          `Рекомендации: санация полости носа, носоглотки и околоносовых пазух по показаниям, восстановление носового дыхания и проходимости слуховой трубы (местная противоотёчная терапия, продувание/катетеризация, физиотерапия под контролем врача), контрольная тимпанометрия и ETF-тест в динамике (для ВВК — оценка стойкости восстановления функции слуховой трубы и переносимости перепадов давления).`
+        ].join('\n');
+
+        outputEl.value = text;
+      }
+
+      genBtn.addEventListener('click', () => {
+        buildConclusion();
+        showToast('Заключение обновлено');
+      });
+
+      copyBtn.addEventListener('click', () => {
+        if (!outputEl.value.trim()) return;
+        outputEl.select();
+        try {
+          document.execCommand('copy');
+          showToast('Текст заключения скопирован в буфер обмена');
+        } catch (err) {
+          showToast('Выделите текст и скопируйте его вручную');
+        }
+      });
+
+      buildConclusion();
+    }
+
+    /**
+     * Живой поиск по разделам справочника.
+     */
+    function initSearch() {
+      const input = document.getElementById('searchInput');
+      const statusBar = document.getElementById('searchStatusBar');
+      const countText = document.getElementById('searchCountText');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      const blocks = document.querySelectorAll('.searchable-block');
+
+      function runSearch() {
+        const q = input.value.trim().toLowerCase();
+        if (!q) {
+          blocks.forEach((b) => {
+            b.classList.remove('hidden', 'ring-2', 'ring-blue-500/40');
+          });
+          statusBar.classList.add('hidden');
+          return;
+        }
+
+        let matched = 0;
+        blocks.forEach((b) => {
+          const text = b.textContent.toLowerCase();
+          if (text.includes(q)) {
+            b.classList.remove('hidden');
+            b.classList.add('ring-2', 'ring-blue-500/40');
+            matched++;
+          } else {
+            b.classList.add('hidden');
+            b.classList.remove('ring-2', 'ring-blue-500/40');
+          }
+        });
+
+        statusBar.classList.remove('hidden');
+        countText.textContent = `Найдено разделов по запросу «${input.value.trim()}»: ${matched}`;
+      }
+
+      input.addEventListener('input', runSearch);
+      clearBtn.addEventListener('click', () => {
+        input.value = '';
+        runSearch();
+        input.focus();
+      });
+    }
+
+    /**
+     * Скачивание текущего автономного HTML-файла (eustachitis.html).
+     */
+    function initDownloadHtml() {
+      const downloadAction = () => {
+        try {
+          const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+          const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'eustachitis.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('Файл eustachitis.html готов к загрузке на GitHub Pages');
+        } catch (e) {
+          showToast('Не удалось сформировать файл для скачивания');
+        }
+      };
+
+      const topBtn = document.getElementById('downloadHtmlBtn');
+      const footerBtn = document.getElementById('footerDownloadBtn');
+      if (topBtn) topBtn.addEventListener('click', downloadAction);
+      if (footerBtn) footerBtn.addEventListener('click', downloadAction);
+    }
+
+    // Запуск всех модулей после загрузки DOM
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderCurveButtons();
+      renderTympChart(activeCurveKey);
+      initEtfSimulator();
+      initDiffFilter();
+      initConclusionGenerator();
+      initSearch();
+      initDownloadHtml();
+    });
+  </script>
+</body>
+</html>
