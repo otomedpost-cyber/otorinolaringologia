@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Шум в ушах (Tinnitus) — Клинический справочник ЛОР-врача, приёма и ВВК</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Настройка Tailwind для работы по классу .dark
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* ==========================================================================
+       ЦВЕТОВЫЕ ПЕРЕМЕННЫЕ И БАЗОВАЯ ТИПОГРАФИКА
+       ========================================================================== */
+    :root {
+      --bg-page: #f3f6fb;
+      --bg-card: #ffffff;
+      --bg-soft: #eef3f9;
+      --bg-soft-hover: #e2ebf5;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-color: #d6e0ec;
+      --accent-blue: #1d4ed8;
+      --accent-blue-soft: rgba(29, 78, 216, 0.09);
+      --accent-teal: #0f766e;
+      --accent-teal-soft: rgba(15, 118, 110, 0.1);
+      --accent-amber: #b45309;
+      --accent-amber-soft: rgba(180, 83, 9, 0.11);
+      --accent-rose: #be123c;
+      --accent-rose-soft: rgba(190, 18, 60, 0.1);
+      --shadow-card: 0 4px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    html.dark {
+      --bg-page: #090e1a;
+      --bg-card: #11192c;
+      --bg-soft: #18233c;
+      --bg-soft-hover: #213052;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #243352;
+      --accent-blue: #60a5fa;
+      --accent-blue-soft: rgba(96, 165, 250, 0.14);
+      --accent-teal: #2dd4bf;
+      --accent-teal-soft: rgba(45, 212, 191, 0.13);
+      --accent-amber: #fbbf24;
+      --accent-amber-soft: rgba(251, 191, 36, 0.14);
+      --accent-rose: #fb7185;
+      --accent-rose-soft: rgba(251, 113, 133, 0.14);
+      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.58;
+      overflow-x: clip;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .soft-box {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+    }
+
+    .text-sec {
+      color: var(--text-secondary);
+    }
+
+    .text-mut {
+      color: var(--text-muted);
+    }
+
+    .border-theme {
+      border-color: var(--border-color);
+    }
+
+    mark.search-mark {
+      background-color: #fde047;
+      color: #0f172a;
+      padding: 0 2px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .hidden-match {
+      display: none !important;
+    }
+
+    /* Кастомный стиль карточек чек-листа причин */
+    .cause-checkbox-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .cause-checkbox-card:hover {
+      border-color: var(--accent-blue);
+    }
+
+    .cause-checkbox-card.is-selected {
+      border-color: var(--accent-teal);
+      background-color: var(--accent-teal-soft);
+    }
+
+    .cause-checkbox-card input[type="checkbox"] {
+      margin-top: 3px;
+      width: 17px;
+      height: 17px;
+      accent-color: #0f766e;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background-color: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================================
+       ВЕРХНЯЯ ПАНЕЛЬ НАВИГАЦИИ, ПОИСКА И УПРАВЛЕНИЯ
+       ====================================================================== -->
+  <header class="sticky top-0 z-40 border-b border-theme backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-card) 92%, transparent);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Заголовок и английское название Tinnitus -->
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full" style="background: var(--accent-blue-soft); color: var(--accent-blue);">
+              ЛОР-приём и ВВК
+            </span>
+            <span class="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full" style="background: var(--accent-teal-soft); color: var(--accent-teal);">
+              Tinnitus
+            </span>
+            <span class="text-xs font-medium px-2.5 py-0.5 rounded-full text-mut" style="background: var(--bg-soft);">
+              tinnitus.html
+            </span>
+          </div>
+          <div class="text-base sm:text-lg font-extrabold tracking-tight truncate">
+            Шум в ушах (<span style="color: var(--accent-blue);">Tinnitus</span>)
+          </div>
+        </div>
+
+        <!-- Поиск, тема, экспорт HTML -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative flex-1 sm:w-64 lg:w-72">
+            <label for="quickSearchInput" class="sr-only">Быстрый поиск по разделу Tinnitus</label>
+            <input
+              id="quickSearchInput"
+              type="search"
+              placeholder="Поиск: гипертензия, неврит, ФУНГ, блокада..."
+              class="w-full rounded-xl border border-theme px-3.5 py-2 pr-14 text-sm outline-none focus:ring-2"
+              style="background-color: var(--bg-soft); color: var(--text-primary);"
+            />
+            <button
+              id="clearSearchBtn"
+              type="button"
+              class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 text-xs font-semibold px-2 py-1 rounded-lg cursor-pointer"
+              style="background-color: var(--bg-soft-hover); color: var(--text-primary);"
+            >
+              Сброс
+            </button>
+          </div>
+
+          <button
+            id="themeToggleBtn"
+            type="button"
+            class="rounded-xl border border-theme px-3 py-2 text-xs sm:text-sm font-semibold cursor-pointer transition hover:opacity-90"
+            style="background-color: var(--bg-soft); color: var(--text-primary);"
+            aria-label="Переключить светлую или тёмную тему"
+          >
+            <span id="themeLabel">Тёмная тема</span>
+          </button>
+
+          <button
+            id="copyAllCodeBtn"
+            type="button"
+            class="rounded-xl border border-theme px-3 py-2 text-xs sm:text-sm font-semibold cursor-pointer transition hover:opacity-90"
+            style="background-color: var(--bg-soft); color: var(--text-primary);"
+          >
+            Копировать HTML
+          </button>
+
+          <button
+            id="downloadHtmlBtn"
+            type="button"
+            class="rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold text-white cursor-pointer transition hover:opacity-95 shadow-sm"
+            style="background-color: #0f766e;"
+          >
+            Скачать tinnitus.html
+          </button>
+        </div>
+      </div>
+
+      <!-- Якорная навигация -->
+      <nav aria-label="Разделы справочника" class="flex items-center gap-1.5 overflow-x-auto pt-2.5 pb-1 text-xs sm:text-sm font-semibold">
+        <a href="#sec-overview" class="px-3 py-1.5 rounded-xl whitespace-nowrap transition" style="background: var(--bg-soft); color: var(--text-secondary);">1. Обзор и 3 группы причин</a>
+        <a href="#sec-types" class="px-3 py-1.5 rounded-xl whitespace-nowrap transition" style="background: var(--bg-soft); color: var(--text-secondary);">2. Виды шума</a>
+        <a href="#sec-triage" class="px-3 py-1.5 rounded-xl whitespace-nowrap transition" style="background: var(--bg-soft); color: var(--text-secondary);">3. Селектор причин и врачи</a>
+        <a href="#sec-diagnostics" class="px-3 py-1.5 rounded-xl whitespace-nowrap transition" style="background: var(--bg-soft); color: var(--text-secondary);">4. Диагностика и план обследования</a>
+        <a href="#sec-treatment" class="px-3 py-1.5 rounded-xl whitespace-nowrap transition" style="background: var(--bg-soft); color: var(--text-secondary);">5. План лечения</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Уведомление / статус-сообщение (вместо alert()) -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-3">
+    <div id="statusBanner" class="hidden items-center justify-between gap-3 rounded-2xl px-4 py-2.5 text-sm font-medium border" style="background-color: var(--accent-blue-soft); border-color: var(--accent-blue); color: var(--text-primary);" role="status" aria-live="polite">
+      <span id="statusBannerText"></span>
+      <button id="closeBannerBtn" type="button" class="text-xs font-bold px-2.5 py-1 rounded-lg cursor-pointer" style="background-color: var(--bg-card);">Скрыть</button>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       ОСНОВНОЙ КОНТЕНТ
+       ====================================================================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-8">
+
+    <!-- ГЕРОЙ-ЗАГОЛОВОК И КЛИНИЧЕСКАЯ СУТЬ -->
+    <section id="sec-overview" class="surface-card p-5 sm:p-7 search-section">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-5 border-b border-theme pb-5 mb-6">
+        <div class="max-w-3xl">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background: var(--accent-blue-soft); color: var(--accent-blue);">
+              Отдельный клинический модуль • Оториноларингология
+            </span>
+            <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-full" style="background: var(--accent-teal-soft); color: var(--accent-teal);">
+              English term: Tinnitus
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-black tracking-tight mb-2.5">
+            Шум в ушах (<span style="color: var(--accent-blue);">Tinnitus</span>)
+          </h1>
+          <p class="text-sm sm:text-base text-sec mb-3">
+            <strong>Шум в ушах (Tinnitus)</strong> — восприятие звуковых ощущений (звона, гула, шипения, пульсации, свиста или жужжания) в одном ухе, обоих ушах или в голове при отсутствии соответствующего внешнего звукового источника (при субъективном шуме) либо при наличии реальных акустических/мышечных/сосудистых колебаний в области уха и шеи (при объективном шуме).
+          </p>
+          <p class="text-sm text-sec rounded-2xl p-3.5" style="background-color: var(--accent-amber-soft); border: 1px solid rgba(180, 83, 9, 0.25);">
+            <strong>Ключевое объяснение для пациента на приёме и на ВВК:</strong> шум в ушах (<em>Tinnitus</em>) редко бывает вызван только одной изолированной причиной. На практике чаще всего выделяют <strong>три основные большие группы причин</strong> — <strong>ЛОР-причины</strong>, <strong>неврологические и ретрокохлеарные причины</strong>, а также <strong>артериальную гипертензию и сосудистые / системные факторы</strong> (обменные, эндокринные, токсические, лекарственные и инфекционные). Поэтому обследование и маршрутизацию важно выстраивать системно, последовательно исключая каждую группу.
+          </p>
+        </div>
+
+        <div class="soft-box p-4 lg:w-80 shrink-0 space-y-2.5 text-sm">
+          <div class="font-extrabold text-xs uppercase tracking-wider" style="color: var(--accent-teal);">
+            Краткая сводка по частоте (руководства)
+          </div>
+          <div class="flex justify-between gap-2 border-b border-theme pb-1.5">
+            <span class="text-sec">Отосклероз</span>
+            <span class="font-bold">80–85%</span>
+          </div>
+          <div class="flex justify-between gap-2 border-b border-theme pb-1.5">
+            <span class="text-sec">Кохлеарный неврит</span>
+            <span class="font-bold">~80%</span>
+          </div>
+          <div class="flex justify-between gap-2 border-b border-theme pb-1.5">
+            <span class="text-sec">Острый и хр. средний отит</span>
+            <span class="font-bold">60–65%</span>
+          </div>
+          <div class="flex justify-between gap-2 border-b border-theme pb-1.5">
+            <span class="text-sec">Невринома VIII нерва</span>
+            <span class="font-bold">~55%</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-sec">Болезнь Меньера</span>
+            <span class="font-bold">40–45%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ТРИ ОСНОВНЫЕ ГРУППЫ ПРИЧИН -->
+      <div>
+        <h2 class="text-lg sm:text-xl font-extrabold mb-1">Три основные группы причин шума в ушах (Tinnitus) и дополнительные факторы</h2>
+        <p class="text-sm text-mut mb-4">
+          Ниже собраны все три ведущие группы причин с расшифровкой механизмов и сопутствующих факторов по материалам руководств по оториноларингологии.
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <!-- Группа 1: ЛОР-причины -->
+          <article class="soft-box p-4 sm:p-5 flex flex-col justify-between search-card" style="border-top: 4px solid #1d4ed8;">
+            <div class="space-y-2.5 text-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-full" style="background: var(--accent-blue-soft); color: var(--accent-blue);">
+                  Группа 1 • Оториноларингология
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-extrabold">ЛОР-причины (наружное, среднее и внутреннее ухо)</h3>
+              <p class="text-sec">
+                <strong>Наружное и среднее ухо:</strong> серные пробки, закрытие слуховой (евстахиевой) трубы, острые и хронические средние отиты, отосклероз, изменения резонанса и условий звукопроведения.
+              </p>
+              <p class="text-sec">
+                <strong>Внутреннее ухо и слуховой анализатор:</strong> кохлеарный неврит / дистрофия слухового нерва, болезнь Меньера (эндолимфатический гидропс — при ней шум часто носит низкочастотный характер и может предшествовать вестибулярным приступам), лабиринтит, акустическая и шумовая травма, механические травмы уха.
+              </p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-theme text-xs font-semibold" style="color: var(--accent-blue);">
+              Куда направить: ЛОР-врач, оториноларинголог-сурдолог (при гнойных/осложнённых формах — ЛОР-стационар).
+            </div>
+          </article>
+
+          <!-- Группа 2: Неврологические и ретрокохлеарные -->
+          <article class="soft-box p-4 sm:p-5 flex flex-col justify-between search-card" style="border-top: 4px solid #0f766e;">
+            <div class="space-y-2.5 text-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-full" style="background: var(--accent-teal-soft); color: var(--accent-teal);">
+                  Группа 2 • Неврология и ЦНС
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-extrabold">Неврологические и ретрокохлеарные причины</h3>
+              <p class="text-sec">
+                <strong>Проводящие пути и центральные отделы:</strong> поражение слухового (VIII) нерва и центральных кохлео-вестибулярных путей в стволе мозга и коре головного мозга, сосудистые центральные нарушения, раздражение ретикулярной субстанции, вегетососудистые и вертеброгенные лабиринтно-ядерные влияния (в том числе при заболеваниях шейного отдела позвоночника).
+              </p>
+              <p class="text-sec">
+                <strong>Объёмные и мышечные факторы:</strong> невринома VIII черепного нерва (особенно при одностороннем снижении слуха и шуме), внутричерепные процессы, а также локальные мышечные сокращения в области уха и мягкого нёба.
+              </p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-theme text-xs font-semibold" style="color: var(--accent-teal);">
+              Куда направить: невропатолог / невролог, при объёмном процессе — нейрохирург + МРТ головного мозга / ММУ.
+            </div>
+          </article>
+
+          <!-- Группа 3: Артериальная гипертензия и сосудистые / системные -->
+          <article class="soft-box p-4 sm:p-5 flex flex-col justify-between search-card" style="border-top: 4px solid #b45309;">
+            <div class="space-y-2.5 text-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-full" style="background: var(--accent-amber-soft); color: var(--accent-amber);">
+                  Группа 3 • АД, сосуды и системные
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-extrabold">Артериальная гипертензия и сосудистые / системные причины</h3>
+              <p class="text-sec">
+                <strong>Давление и сосуды:</strong> артериальная гипертензия, колебания артериального и спинномозгового давления, артериосклероз, вибрация стенок сосудов рядом с ухом (внутренняя сонная артерия, яремная вена, сосуды мозга), аневризмы / патологическое расширение сосудов или опухоли головы и шеи.
+              </p>
+              <p class="text-sec">
+                <strong>Эндокринные, обменные, токсические и инфекционные факторы:</strong> сахарный диабет, патология щитовидной железы, гормональные изменения, авитаминозы и дефицит витаминов, почечная интоксикация, аллергия, заболевания крови, ототоксические/лекарственные и химические воздействия (стрептомицин, салицилаты, хинин, свинец, мышьяк, ртуть) и инфекции.
+              </p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-theme text-xs font-semibold" style="color: var(--accent-amber);">
+              Куда направить: терапевт / врач общей практики, кардиолог, эндокринолог (контроль АД, гликемии, ТТГ/гормонов).
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         РАЗДЕЛ 2. ВИДЫ ШУМА В УШАХ (TINNITUS)
+         ====================================================================== -->
+    <section id="sec-types" class="surface-card p-5 sm:p-7 search-section">
+      <div class="border-b border-theme pb-4 mb-5">
+        <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-teal);">
+          Раздел 2 • Классификация шума
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold mt-1">Виды шума в ушах (Tinnitus)</h2>
+        <p class="text-sm text-mut mt-1">
+          Разделение по акустической/физической природе (субъективный и объективный шум) и по патогенетическому механизму / локализации.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+        <div class="soft-box p-4 sm:p-5 search-card">
+          <span class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-full" style="background: var(--accent-blue-soft); color: var(--accent-blue);">
+            По слышимости и природе
+          </span>
+          <h3 class="text-base sm:text-lg font-extrabold mt-2 mb-1.5">1. Субъективный (невибраторный) шум</h3>
+          <p class="text-sm text-sec mb-2">
+            Звуковое ощущение, возникающее при раздражении или поражении периферического (рецепторы улитки, слуховой нерв) либо центрального (ствол мозга, слуховые пути и кора) отдела слухового анализатора без внешнего механического источника колебаний рядом с ухом.
+          </p>
+          <p class="text-xs text-mut">
+            Характерен для кохлеарного неврита, болезни Меньера (часто низкочастотный), отосклероза, отитов, ототоксических/лекарственных воздействий, невриномы VIII нерва и сосудисто-нервных нарушений.
+          </p>
+        </div>
+
+        <div class="soft-box p-4 sm:p-5 search-card">
+          <span class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-full" style="background: var(--accent-amber-soft); color: var(--accent-amber);">
+            По слышимости и природе
+          </span>
+          <h3 class="text-base sm:text-lg font-extrabold mt-2 mb-1.5">2. Объективный (вибраторный) шум</h3>
+          <p class="text-sm text-sec mb-2">
+            Реальный физический звук в ухе или околоушной области, обусловленный сокращением мышц (например, мышц мягкого нёба или среднего уха), сосудистой вибрацией/турбулентностью или изменением резонанса и костной проводимости.
+          </p>
+          <p class="text-xs text-mut">
+            При мышечном или выраженном сосудистом компоненте может выслушиваться врачом при аускультации или даже на расстоянии до <strong>0,5–1 м</strong> от пациента.
+          </p>
+        </div>
+      </div>
+
+      <div class="soft-box p-4 sm:p-5 search-card">
+        <h3 class="text-base font-extrabold mb-3">3. Виды шума по механизму и локализации</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-sm">
+          <div class="p-3 rounded-xl border border-theme" style="background: var(--bg-card);">
+            <div class="font-bold mb-1" style="color: var(--accent-rose);">Сосудистые</div>
+            <p class="text-xs text-sec m-0">Артериальная гипертензия, колебания АД и ликвора, артериосклероз, вибрация сонной артерии, яремной вены, сосудов мозга.</p>
+          </div>
+          <div class="p-3 rounded-xl border border-theme" style="background: var(--bg-card);">
+            <div class="font-bold mb-1" style="color: var(--accent-blue);">Нервные и лабиринтные</div>
+            <p class="text-xs text-sec m-0">Кохлеарный неврит, эндолимфатический гидропс / болезнь Меньера, поражение VIII нерва, стволовых и корковых структур.</p>
+          </div>
+          <div class="p-3 rounded-xl border border-theme" style="background: var(--bg-card);">
+            <div class="font-bold mb-1" style="color: var(--accent-teal);">Воспалительно-инфекционные</div>
+            <p class="text-xs text-sec m-0">Острые и хронические средние отиты, тубоотит, лабиринтит, перенесённые инфекции (грипп, нейроинфекции и др.).</p>
+          </div>
+          <div class="p-3 rounded-xl border border-theme" style="background: var(--bg-card);">
+            <div class="font-bold mb-1" style="color: var(--accent-amber);">Токсические и лекарственные</div>
+            <p class="text-xs text-sec m-0">Стрептомицин, салицилаты, хинин, тяжёлые металлы (свинец, мышьяк, ртуть), почечная и метаболическая интоксикация.</p>
+          </div>
+          <div class="p-3 rounded-xl border border-theme" style="background: var(--bg-card);">
+            <div class="font-bold mb-1" style="color: var(--text-primary);">Рефлекторные</div>
+            <p class="text-xs text-sec m-0">Рефлекторные и вертеброгенно-вегетативные влияния (в т.ч. при патологии шейного отдела позвоночника и сопредельных зон).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         РАЗДЕЛ 3. ИНТЕРАКТИВНЫЙ СЕЛЕКТОР ПРИЧИН И МАРШРУТИЗАЦИЯ К ВРАЧАМ
+         ====================================================================== -->
+    <section id="sec-triage" class="surface-card p-5 sm:p-7 search-section">
+      <div class="border-b border-theme pb-4 mb-5">
+        <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-blue);">
+          Раздел 3 • Интерактивный отбор причин и маршрутизация
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold mt-1">Чек-лист / селектор причин и направление к специалистам</h2>
+        <p class="text-sm text-mut mt-1">
+          Отметьте выявленные у пациента признаки или предполагаемые причины шума (<em>Tinnitus</em>): система автоматически сформирует список профильных врачей (<strong>терапевт / врач общей практики, кардиолог, эндокринолог; невропатолог / невролог, нейрохирург; оториноларинголог-сурдолог</strong>), рекомендуемые обследования и готовый текст для пациента, амбулаторной карты и ВВК.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Левая колонка: Чек-лист причин по 3 группам -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-sm font-bold" id="selectedCausesCounter">Отмечено признаков/причин: 0</span>
+            <button id="clearCausesBtn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-xl border border-theme cursor-pointer" style="background: var(--bg-soft);">
+              Очистить выбор
+            </button>
+          </div>
+
+          <!-- Блок 1: ЛОР -->
+          <div class="soft-box p-4 space-y-2.5">
+            <div class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--accent-blue);">
+              1. ЛОР-признаки (ухо, слуховая труба, улитка, лабиринт)
+            </div>
+            <div id="causesGroupLor" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <!-- Блок 2: Неврология -->
+          <div class="soft-box p-4 space-y-2.5">
+            <div class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--accent-teal);">
+              2. Неврологические и ретрокохлеарные признаки
+            </div>
+            <div id="causesGroupNeuro" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <!-- Блок 3: АД / сосуды / системные -->
+          <div class="soft-box p-4 space-y-2.5">
+            <div class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--accent-amber);">
+              3. Артериальная гипертензия, сосудистые и системные факторы
+            </div>
+            <div id="causesGroupCardioSys" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Маршрутизация к врачам и готовый текст для карты / ВВК / пациента -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="soft-box p-4" style="border-color: var(--accent-teal);">
+            <div class="text-xs font-extrabold uppercase tracking-wider mb-2" style="color: var(--accent-teal);">
+              Рекомендуемые консультации смежных и профильных врачей
+            </div>
+            <div id="specialistRecommendations" class="space-y-2 text-sm"></div>
+          </div>
+
+          <div class="soft-box p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="triageSummaryText" class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--accent-blue);">
+                Текст для пациента / амбулаторной карты / ВВК
+              </label>
+              <button
+                id="copyTriageTextBtn"
+                type="button"
+                class="text-xs font-bold text-white px-3 py-1.5 rounded-xl cursor-pointer transition hover:opacity-95"
+                style="background-color: #1d4ed8;"
+              >
+                Копировать текст
+              </button>
+            </div>
+            <textarea
+              id="triageSummaryText"
+              rows="12"
+              readonly
+              class="w-full rounded-xl border border-theme p-3 text-xs sm:text-sm leading-relaxed resize-y"
+              style="background-color: var(--bg-card); color: var(--text-primary);"
+            ></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         РАЗДЕЛ 4. МЕТОДЫ ОБСЛЕДОВАНИЯ И ПОШАГОВЫЙ ПЛАН ОБСЛЕДОВАНИЯ
+         ====================================================================== -->
+    <section id="sec-diagnostics" class="surface-card p-5 sm:p-7 search-section">
+      <div class="border-b border-theme pb-4 mb-5">
+        <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-teal);">
+          Раздел 4 • Диагностика при шуме в ушах (Tinnitus)
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold mt-1">Методы обследования и пошаговый план обследования</h2>
+        <p class="text-sm text-mut mt-1">
+          Все ключевые оториноларингологические, аудиологические, вестибулярные, лучевые и общемедицинские методы диагностики при шуме в ушах на приёме и при экспертизе ВВК.
+        </p>
+      </div>
+
+      <!-- Перечень методов обследования -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 mb-7">
+        <div class="soft-box p-4 search-card">
+          <div class="font-bold text-sm mb-1" style="color: var(--accent-blue);">1. Анамнез и оценка жалоб</div>
+          <p class="text-xs sm:text-sm text-sec m-0">
+            Характер шума (субъективный или объективный), длительность, одно- или двусторонний характер, наличие аутофонии или ощущения переливающейся жидкости, связь с приёмом лекарств/токсинов, шумом, инфекциями, АД и головокружением.
+          </p>
+        </div>
+
+        <div class="soft-box p-4 search-card">
+          <div class="font-bold text-sm mb-1" style="color: var(--accent-blue);">2. Отоскопия, акуметрия и камертоны</div>
+          <p class="text-xs sm:text-sm text-sec m-0">
+            Осмотр наружного слухового прохода и барабанной перепонки (исключение серной пробки, воспаления, изменений резонанса), шёпотная и разговорная речь, камертональные пробы (разграничение звукопроведения и звуковосприятия).
+          </p>
+        </div>
+
+        <div class="soft-box p-4 search-card">
+          <div class="font-bold text-sm mb-1" style="color: var(--accent-teal);">3. Тональная пороговая и речевая аудиометрия + ФУНГ</div>
+          <p class="text-xs sm:text-sm text-sec m-0">
+            Оценка порогов слуха по воздушной и костной проводимости, костно-воздушного разрыва, разборчивости речи и надпороговых тестов (выявление ФУНГ — феномена ускорения нарастания громкости при кохлеарном поражении).
+          </p>
+        </div>
+
+        <div class="soft-box p-4 search-card">
+          <div class="font-bold text-sm mb-1" style="color: var(--accent-teal);">4. Импедансометрия / тимпанометрия и ОАЭ (ОАЭПИ)</div>
+          <p class="text-xs sm:text-sm text-sec m-0">
+            Тимпанометрия с регистрацией акустического рефлекса (оценка среднего уха, слуховой трубы и ретрокохлеарного проведения) и отоакустическая эмиссия / ОАЭПИ (объективная оценка наружных волосковых клеток улитки).
+          </p>
+        </div>
+
+        <div class="soft-box p-4 search-card">
+          <div class="font-bold text-sm mb-1" style="color: var(--accent-amber);">5. Дегидратационные тесты и вестибулометрия</div>
+          <p class="text-xs sm:text-sm text-sec m-0">
+            Дегидратационные пробы с контролем аудиометрии через 2–3 часа при подозрении на эндолимфатический гидропс / болезнь Меньера; при сопутствующем головокружении — оценка нистагма, статики, походки и вестибулярных проб.
+          </p>
+        </div>
+
+        <div class="soft-box p-4 search-card">
+          <div class="font-bold text-sm mb-1" style="color: var(--accent-rose);">6. МРТ/КТ, контроль АД и базовые анализы</div>
+          <p class="text-xs sm:text-sm text-sec m-0">
+            МРТ головного мозга / мостомозжечкового угла (при односторонней НСТ — исключить невриному VIII нерва), КТ/рентгенография височных костей; контроль АД, общие анализы крови и мочи, гликемия, показатели обмена и щитовидной железы.
+          </p>
+        </div>
+      </div>
+
+      <!-- Пошаговый план обследования -->
+      <div class="soft-box p-4 sm:p-5">
+        <h3 class="text-base sm:text-lg font-extrabold mb-3">Пошаговый план обследования пациента с шумом в ушах (Tinnitus)</h3>
+        <div class="space-y-3">
+          <div class="flex items-start gap-3 p-3 rounded-xl border border-theme" style="background: var(--bg-card);">
+            <span class="step-badge">1</span>
+            <div class="text-xs sm:text-sm">
+              <div class="font-bold">Шаг 1. Первичный ЛОР-осмотр, анамнез и контроль АД</div>
+              <p class="text-sec m-0 mt-0.5">Собрать анамнез, измерить АД, выполнить отоскопию (удалить серную пробку или выявить отит/изменения перепонки), оценить речевой слух и камертональные пробы.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3 p-3 rounded-xl border border-theme" style="background: var(--bg-card);">
+            <span class="step-badge">2</span>
+            <div class="text-xs sm:text-sm">
+              <div class="font-bold">Шаг 2. Базовая аудиология, импедансометрия, ОАЭ и лабораторный скрининг</div>
+              <p class="text-sec m-0 mt-0.5">Направить на тональную пороговую и речевую аудиометрию с надпороговыми тестами (ФУНГ), тимпанометрию с акустическим рефлексом и ОАЭ/ОАЭПИ; назначить общие анализы крови и мочи, гликемию, показатели обмена и функцию щитовидной железы.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3 p-3 rounded-xl border border-theme" style="background: var(--bg-card);">
+            <span class="step-badge">3</span>
+            <div class="text-xs sm:text-sm">
+              <div class="font-bold">Шаг 3. Лучевая диагностика, функциональные тесты и консультации смежных врачей</div>
+              <p class="text-sec m-0 mt-0.5">При односторонней НСТ или неясном шуме выполнить МРТ головного мозга / мостомозжечкового угла (исключить невриному VIII нерва), при костно-ушной патологии — КТ/рентгенографию височных костей, при подозрении на гидропс — дегидратационный тест с аудиометрией, а также направить к терапевту/кардиологу/эндокринологу и невропатологу/неврологу.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         РАЗДЕЛ 5. ПЛАН ЛЕЧЕНИЯ ПРИ ШУМЕ В УШАХ (TINNITUS)
+         ====================================================================== -->
+    <section id="sec-treatment" class="surface-card p-5 sm:p-7 search-section">
+      <div class="border-b border-theme pb-4 mb-5">
+        <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-blue);">
+          Раздел 5 • Терапевтическая и хирургическая тактика
+        </span>
+        <h2 class="text-xl sm:text-2xl font-extrabold mt-1">План лечения шума в ушах (Tinnitus)</h2>
+        <p class="text-sm text-mut mt-1">
+          Комплексный подход, сочетающий устранение причины, коррекцию системных нарушений, патогенетическую/локальную терапию, реабилитацию и при показаниях — хирургию или слухопротезирование.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <article class="soft-box p-4 sm:p-5 search-card">
+          <div class="font-extrabold text-sm sm:text-base mb-1.5" style="color: var(--accent-blue);">
+            1. Устранение причины, контроль АД и эндокринно-обменных нарушений
+          </div>
+          <p class="text-xs sm:text-sm text-sec m-0">
+            Лечение воспаления или удаление серной пробки, прекращение действия ототоксических/лекарственных или химических факторов, плановый контроль артериальной гипертензии у терапевта/кардиолога, коррекция сахарного диабета, нарушений функции щитовидной железы и обменных/витаминных дефицитов.
+          </p>
+        </article>
+
+        <article class="soft-box p-4 sm:p-5 search-card">
+          <div class="font-extrabold text-sm sm:text-base mb-1.5" style="color: var(--accent-teal);">
+            2. Бетагистин (бетасерк), сосудисто-метаболическая и витаминная поддержка
+          </div>
+          <p class="text-xs sm:text-sm text-sec m-0">
+            При болезни Меньера и эндолимфатическом гидропсе — бетагистин (бетасерк) для улучшения микроциркуляции и нормализации давления эндолимфы, диетические меры (ограничение жидкости и соли) и купирование приступов; при кохлеарных/сосудистых нарушениях — средства сосудисто-метаболического действия и витамины по показаниям.
+          </p>
+        </article>
+
+        <article class="soft-box p-4 sm:p-5 search-card">
+          <div class="font-extrabold text-sm sm:text-base mb-1.5" style="color: var(--accent-amber);">
+            3. Локальные блокады, беллоид и физиотерапия / реабилитация
+          </div>
+          <p class="text-xs sm:text-sm text-sec m-0">
+            При интенсивных ушных шумах по показаниям — интрамеатальные или заушные новокаиновые / лидокаиновые блокады либо беллоид; в комплексе лечения — физиотерапевтические методы (гипербарическая оксигенация, электрофорез, фонофорез), вестибулярная реабилитация и тренировки.
+          </p>
+        </article>
+
+        <article class="soft-box p-4 sm:p-5 search-card">
+          <div class="font-extrabold text-sm sm:text-base mb-1.5" style="color: var(--accent-rose);">
+            4. Слухопротезирование и хирургическое лечение по показаниям
+          </div>
+          <p class="text-xs sm:text-sm text-sec m-0">
+            При стойком снижении слуха — слухопротезирование; при хирургических формах тугоухости (отосклероз, хронический средний отит) или невриноме VIII нерва — профильное хирургическое вмешательство по показаниям.
+          </p>
+        </article>
+      </div>
+
+      <p class="text-xs text-mut mt-4 mb-0">
+        Примечание: конкретные лекарственные средства, дозировки, длительность курсов и показания к вмешательствам подбираются индивидуально врачом по результатам обследования и действующим клиническим протоколам.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-theme py-5 text-xs text-mut" style="background-color: var(--bg-card);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <span>Шум в ушах (<strong>Tinnitus</strong>) • Автономный файл <code>tinnitus.html</code></span>
+      <span>Справочник для врача-оториноларинголога, приёма и ВВК</span>
+    </div>
+  </footer>
+
+  <script>
+    /* ========================================================================
+       ДАННЫЕ ДЛЯ ИНТЕРАКТИВНОГО СЕЛЕКТОРА ПРИЧИН И МАРШРУТИЗАЦИИ
+       ======================================================================== */
+    const CAUSES_CATALOG = [
+      // Группа 1: ЛОР-причины
+      {
+        id: 'lor_cerumen_etd',
+        group: 'lor',
+        label: 'Серная пробка / дисфункция слуховой (евстахиевой) трубы',
+        specialists: ['Оториноларинголог-сурдолог'],
+        exams: ['Отоскопия', 'Тимпанометрия / импедансометрия', 'Тональная пороговая аудиометрия'],
+        note: 'Устранение механического препятствия или восстановление проходимости слуховой трубы'
+      },
+      {
+        id: 'lor_otitis_otosclerosis',
+        group: 'lor',
+        label: 'Острый/хронический средний отит, отосклероз или изменение резонанса',
+        specialists: ['Оториноларинголог-сурдолог'],
+        exams: ['Отоскопия', 'Камертональные пробы', 'Тональная пороговая аудиометрия с оценкой костно-воздушного разрыва', 'Импедансометрия', 'КТ/рентгенография височных костей'],
+        note: 'Оценка звукопроведения и показаний к консервативному или хирургическому лечению'
+      },
+      {
+        id: 'lor_cochlear_trauma',
+        group: 'lor',
+        label: 'Кохлеарный неврит / дистрофия слухового нерва или акустическая травма',
+        specialists: ['Оториноларинголог-сурдолог', 'Невропатолог / невролог'],
+        exams: ['Тональная пороговая и речевая аудиометрия с надпороговыми тестами (ФУНГ)', 'Отоакустическая эмиссия / ОАЭПИ', 'МРТ головного мозга / ММУ (при одностороннем снижении слуха)'],
+        note: 'Уточнение уровня звуковосприятия и исключение ретрокохлеарного процесса'
+      },
+      {
+        id: 'lor_meniere_labyrinthitis',
+        group: 'lor',
+        label: 'Болезнь Меньера (гидропс, низкочастотный шум) или лабиринтит',
+        specialists: ['Оториноларинголог-сурдолог', 'Невропатолог / невролог'],
+        exams: ['Аудиометрия в динамике', 'Дегидратационные тесты с контролем аудиометрии через 2–3 часа', 'Вестибулометрия / оценка нистагма и равновесия', 'КТ височных костей и/или МРТ головного мозга'],
+        note: 'Оценка эндолимфатического гидропса и вестибулярной функции (в т.ч. для ВВК)'
+      },
+
+      // Группа 2: Неврологические и ретрокохлеарные
+      {
+        id: 'neuro_eighth_nerve_cns',
+        group: 'neuro',
+        label: 'Поражение VIII нерва, центральных путей (ствол/кора) или ретикулярной субстанции',
+        specialists: ['Невропатолог / невролог', 'Оториноларинголог-сурдолог'],
+        exams: ['МРТ головного мозга / мостомозжечкового угла', 'Тональная и речевая аудиометрия (ФУНГ)', 'ОАЭ / ОАЭПИ и вестибулометрия'],
+        note: 'Исключение центральных и ретрокохлеарных нарушений слухового и вестибулярного анализатора'
+      },
+      {
+        id: 'neuro_vestibular_nuclear_cervical',
+        group: 'neuro',
+        label: 'Вегетососудистые / вертеброгенные лабиринтно-ядерные влияния (шейный отдел)',
+        specialists: ['Невропатолог / невролог', 'Оториноларинголог-сурдолог'],
+        exams: ['Вестибулометрия / оценка нистагма и равновесия', 'МРТ/КТ шейного отдела и сосудов по показаниям', 'Контроль АД'],
+        note: 'Разграничение периферического лабиринтного и центрального/вертеброгенного влияния'
+      },
+      {
+        id: 'neuro_acoustic_neuroma_icp',
+        group: 'neuro',
+        label: 'Одностороннее снижение слуха с шумом (исключить невриному VIII нерва / внутричерепной процесс)',
+        specialists: ['Невропатолог / невролог', 'Нейрохирург', 'Оториноларинголог-сурдолог'],
+        exams: ['МРТ головного мозга и мостомозжечкового угла', 'Тональная пороговая и речевая аудиометрия (ФУНГ)', 'Импедансометрия и ОАЭ / ОАЭПИ'],
+        note: 'Обязательное исключение невриномы VIII черепного нерва и объёмного процесса'
+      },
+      {
+        id: 'neuro_muscle_contraction',
+        group: 'neuro',
+        label: 'Мышечные сокращения в области уха и мягкого нёба (объективный шум)',
+        specialists: ['Невропатолог / невролог', 'Оториноларинголог-сурдолог'],
+        exams: ['Осмотр полости рта/глотки и мягкого нёба', 'Аускультация / оценка шума (в т.ч. на расстоянии до 0,5–1 м)', 'Тимпанометрия'],
+        note: 'Подтверждение вибраторного/мышечного компонента объективного шума'
+      },
+
+      // Группа 3: Артериальная гипертензия и сосудистые / системные
+      {
+        id: 'cardio_hypertension_bp',
+        group: 'cardio_sys',
+        label: 'Артериальная гипертензия или колебания артериального / спинномозгового давления',
+        specialists: ['Терапевт / врач общей практики', 'Кардиолог'],
+        exams: ['Регулярный контроль АД и дневник давления', 'Общие анализы крови и мочи', 'Оценка сосудистого статуса и осмотр глазного дна по показаниям'],
+        note: 'Коррекция артериального давления и сосудистых колебаний как ведущего системного фактора'
+      },
+      {
+        id: 'cardio_vessels_neck_head',
+        group: 'cardio_sys',
+        label: 'Артериосклероз, вибрация сосудов (сонная артерия, яремная вена, сосуды мозга) или опухоли шеи/головы',
+        specialists: ['Терапевт / врач общей практики', 'Кардиолог', 'Невропатолог / невролог', 'Нейрохирург'],
+        exams: ['Ультразвуковое / лучевое исследование сосудов головы и шеи', 'МРТ/КТ головного мозга и мягких тканей шеи по показаниям', 'Контроль АД'],
+        note: 'Оценка сосудистой вибрации, стенозов/расширений сосудов и объёмных образований головы и шеи'
+      },
+      {
+        id: 'sys_endocrine_metabolic_renal',
+        group: 'cardio_sys',
+        label: 'Сахарный диабет, щитовидная железа, гормональные изменения, авитаминозы или почечная интоксикация',
+        specialists: ['Терапевт / врач общей практики', 'Эндокринолог'],
+        exams: ['Гликемия / показатели углеводного обмена', 'Гормоны и функции щитовидной железы', 'Общие анализы крови и мочи, биохимические показатели обмена и функции почек'],
+        note: 'Выявление и коррекция эндокринных, обменных, витаминных и почечных факторов'
+      },
+      {
+        id: 'sys_ototoxic_infection_allergy',
+        group: 'cardio_sys',
+        label: 'Ототоксические препараты/химия (стрептомицин, салицилаты, хинин, металлы), инфекции или аллергия',
+        specialists: ['Терапевт / врач общей практики', 'Оториноларинголог-сурдолог'],
+        exams: ['Детальный лекарственный, профессиональный и инфекционный анамнез', 'Тональная аудиометрия и ОАЭ / ОАЭПИ', 'Базовые анализы крови'],
+        note: 'Отмена провоцирующих/ототоксических воздействий и санация инфекционно-аллергического фона'
+      }
+    ];
+
+    const state = {
+      theme: 'light',
+      search: '',
+      selectedCauses: new Set(['lor_cochlear_trauma', 'cardio_hypertension_bp', 'neuro_eighth_nerve_cns'])
+    };
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function highlightText(rawText) {
+      const safe = escapeHtml(rawText);
+      const q = state.search.trim();
+      if (!q) return safe;
+      const escapedQ = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return safe.replace(new RegExp(`(${escapedQ})`, 'gi'), '<mark class="search-mark">$1</mark>');
+    }
+
+    function showStatusBanner(msg) {
+      const banner = document.getElementById('statusBanner');
+      const textEl = document.getElementById('statusBannerText');
+      textEl.textContent = msg;
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+    }
+
+    function hideStatusBanner() {
+      const banner = document.getElementById('statusBanner');
+      banner.classList.add('hidden');
+      banner.classList.remove('flex');
+    }
+
+    function setTheme(theme) {
+      state.theme = theme;
+      const root = document.documentElement;
+      if (theme === 'dark') {
+        root.classList.add('dark');
+        root.setAttribute('data-theme', 'dark');
+        document.getElementById('themeLabel').textContent = 'Светлая тема';
+      } else {
+        root.classList.remove('dark');
+        root.setAttribute('data-theme', 'light');
+        document.getElementById('themeLabel').textContent = 'Тёмная тема';
+      }
+      try {
+        localStorage.setItem('tinnitus_app_theme', theme);
+      } catch (err) {}
+    }
+
+    function renderCausesChecklist() {
+      const groups = {
+        lor: document.getElementById('causesGroupLor'),
+        neuro: document.getElementById('causesGroupNeuro'),
+        cardio_sys: document.getElementById('causesGroupCardioSys')
+      };
+
+      Object.keys(groups).forEach((gKey) => {
+        const items = CAUSES_CATALOG.filter((c) => c.group === gKey);
+        groups[gKey].innerHTML = items.map((c) => {
+          const checked = state.selectedCauses.has(c.id);
+          return `
+            <label class="cause-checkbox-card ${checked ? 'is-selected' : ''}">
+              <input type="checkbox" data-cause-id="${c.id}" ${checked ? 'checked' : ''} />
+              <span class="text-xs sm:text-sm font-medium leading-snug">${highlightText(c.label)}</span>
+            </label>
+          `;
+        }).join('');
+      });
+
+      document.getElementById('selectedCausesCounter').textContent =
+        `Отмечено признаков/причин: ${state.selectedCauses.size} из ${CAUSES_CATALOG.length}`;
+    }
+
+    function updateRoutingAndSummary() {
+      const selectedList = CAUSES_CATALOG.filter((c) => state.selectedCauses.has(c.id));
+      const specOrder = [
+        'Оториноларинголог-сурдолог',
+        'Терапевт / врач общей практики',
+        'Кардиолог',
+        'Эндокринолог',
+        'Невропатолог / невролог',
+        'Нейрохирург'
+      ];
+
+      const specReasonMap = new Map();
+      const examSet = new Set();
+
+      selectedList.forEach((item) => {
+        item.exams.forEach((ex) => examSet.add(ex));
+        item.specialists.forEach((sp) => {
+          if (!specReasonMap.has(sp)) specReasonMap.set(sp, []);
+          specReasonMap.get(sp).push(item.label);
+        });
+      });
+
+      const recContainer = document.getElementById('specialistRecommendations');
+      const orderedSpecs = specOrder.filter((sp) => specReasonMap.has(sp));
+
+      if (orderedSpecs.length === 0) {
+        recContainer.innerHTML = `<p class="text-xs sm:text-sm text-mut m-0">Выберите хотя бы один признак или причину слева, чтобы увидеть рекомендуемых врачей и текст для карты / ВВК.</p>`;
+        document.getElementById('triageSummaryText').value =
+          'Шум в ушах (Tinnitus): признаки не выбраны. Отметьте в чек-листе выявленные причины (ЛОР, неврологические, артериальная гипертензия / сосудистые или системные факторы), чтобы сформировать маршрутизацию для пациента, амбулаторной карты и ВВК.';
+        return;
+      }
+
+      recContainer.innerHTML = orderedSpecs.map((sp) => {
+        const reasons = specReasonMap.get(sp);
+        return `
+          <div class="p-2.5 rounded-xl border border-theme" style="background-color: var(--bg-card);">
+            <div class="font-bold text-xs sm:text-sm" style="color: var(--accent-blue);">${escapeHtml(sp)}</div>
+            <div class="text-xs text-sec mt-0.5">Повод: ${escapeHtml(reasons.join('; '))}</div>
+          </div>
+        `;
+      }).join('');
+
+      const examsArray = Array.from(examSet);
+      const summaryLines = [
+        'ШУМ В УШАХ (Tinnitus) — ЗАКЛЮЧЕНИЕ И МАРШРУТИЗАЦИЯ (ПРИЁМ / АМБУЛАТОРНАЯ КАРТА / ВВК)',
+        '',
+        '1. Выявленные / предполагаемые причины и факторы:',
+        ...selectedList.map((c, i) => `   ${i + 1}) ${c.label}`),
+        '',
+        '2. Рекомендуемые консультации врачей для исключения/уточнения причин:',
+        ...orderedSpecs.map((sp) => `   • ${sp} — по поводу: ${specReasonMap.get(sp).join(', ')}`),
+        '',
+        '3. План методов обследования:',
+        '   • Базово на приёме: анамнез, контроль АД, отоскопия, акуметрия, камертональные пробы.',
+        ...examsArray.map((ex) => `   • ${ex}`),
+        '   • Дополнительно по показаниям: общие анализы крови и мочи, показатели обмена/гликемии/щитовидной железы.',
+        '',
+        '4. Пояснение пациенту: шум в ушах (Tinnitus) нередко связан сразу с несколькими направлениями (ЛОР-органы, неврологические/ретрокохлеарные механизмы, артериальная гипертензия и сосудисто-системные факторы), поэтому требуется последовательная оценка и коррекция выявленных причин.'
+      ];
+
+      document.getElementById('triageSummaryText').value = summaryLines.join('\n');
+    }
+
+    function applySearchFilter() {
+      const q = state.search.trim().toLowerCase();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      clearBtn.classList.toggle('hidden', q.length === 0);
+
+      renderCausesChecklist();
+
+      document.querySelectorAll('.search-card').forEach((card) => {
+        if (!q) {
+          card.classList.remove('hidden-match');
+          return;
+        }
+        const match = card.textContent.toLowerCase().includes(q);
+        card.classList.toggle('hidden-match', !match);
+      });
+    }
+
+    function copyTextToClipboard(text, message) {
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      tempArea.style.position = 'fixed';
+      tempArea.style.left = '-9999px';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showStatusBanner(message);
+      } catch (err) {
+        showStatusBanner('Копирование выполнено с ограничениями — при необходимости скопируйте текст из поля вручную.');
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      let savedTheme = 'light';
+      try {
+        savedTheme = localStorage.getItem('tinnitus_app_theme') || 'light';
+      } catch (err) {}
+      setTheme(savedTheme);
+
+      renderCausesChecklist();
+      updateRoutingAndSummary();
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        setTheme(state.theme === 'dark' ? 'light' : 'dark');
+      });
+
+      const searchInput = document.getElementById('quickSearchInput');
+      searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        applySearchFilter();
+      });
+
+      document.getElementById('clearSearchBtn').addEventListener('click', () => {
+        searchInput.value = '';
+        state.search = '';
+        applySearchFilter();
+      });
+
+      document.getElementById('clearCausesBtn').addEventListener('click', () => {
+        state.selectedCauses.clear();
+        renderCausesChecklist();
+        updateRoutingAndSummary();
+      });
+
+      document.addEventListener('change', (e) => {
+        const cb = e.target.closest('input[type="checkbox"][data-cause-id]');
+        if (cb) {
+          const cid = cb.getAttribute('data-cause-id');
+          if (cb.checked) state.selectedCauses.add(cid);
+          else state.selectedCauses.delete(cid);
+          renderCausesChecklist();
+          updateRoutingAndSummary();
+        }
+      });
+
+      document.getElementById('copyTriageTextBtn').addEventListener('click', () => {
+        const txt = document.getElementById('triageSummaryText').value;
+        copyTextToClipboard(txt, 'Текст для пациента, амбулаторной карты и ВВК скопирован в буфер обмена.');
+      });
+
+      document.getElementById('copyAllCodeBtn').addEventListener('click', () => {
+        const fullCode = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        copyTextToClipboard(fullCode, 'Полный автономный HTML-код приложения (tinnitus.html) скопирован в буфер обмена.');
+      });
+
+      document.getElementById('downloadHtmlBtn').addEventListener('click', () => {
+        const fullCode = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([fullCode], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'tinnitus.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showStatusBanner('Файл tinnitus.html скачан. Его можно открыть в браузере или загрузить в репозиторий GitHub Pages.');
+      });
+
+      document.getElementById('closeBannerBtn').addEventListener('click', hideStatusBanner);
+    });
+  </script>
+</body>
+</html>
