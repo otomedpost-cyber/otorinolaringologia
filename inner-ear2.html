@@ -1,0 +1,2054 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Клинический справочник ЛОР-врача и врача ВВК: Внутреннее ухо, болезнь Меньера, улитковые и вестибулярные нарушения, нистагмы и мозжечковая дискоординация</title>
+  <style>
+    /* ==========================================================================
+       ДИЗАЙН-СИСТЕМА И ПЕРЕМЕННЫЕ ТЕМЫ (СВЕТЛАЯ / ТЁМНАЯ)
+       ========================================================================== */
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-surface: #ffffff;
+      --bg-subtle: #edf2f8;
+      --bg-hover: #e4ecf6;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --border: #d8e1ec;
+      --border-strong: #b8c7da;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: rgba(29, 78, 216, 0.1);
+      --teal: #0f766e;
+      --teal-soft: rgba(15, 118, 110, 0.11);
+      --amber: #b45309;
+      --amber-soft: rgba(180, 83, 9, 0.12);
+      --danger: #b91c1c;
+      --danger-soft: rgba(185, 28, 28, 0.1);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #0b111e;
+      --bg-surface: #121b2e;
+      --bg-subtle: #18233b;
+      --bg-hover: #21304f;
+      --text-main: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --border: #253451;
+      --border-strong: #374b73;
+      --primary: #60a5fa;
+      --primary-hover: #93c5fd;
+      --primary-soft: rgba(96, 165, 250, 0.14);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.13);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.36);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      overflow-x: clip;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* ==========================================================================
+       ШАПКА, ПАНЕЛЬ УПРАВЛЕНИЯ И НАВИГАЦИЯ
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .topbar-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 0 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      max-width: 720px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #1d4ed8, #0f766e);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .badge-primary {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(29, 78, 216, 0.25);
+    }
+
+    .badge-teal {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid rgba(15, 118, 110, 0.25);
+    }
+
+    .badge-vvk {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(180, 83, 9, 0.28);
+    }
+
+    .badge-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(185, 28, 28, 0.28);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--text-main);
+    }
+
+    @media (min-width: 768px) {
+      .brand-title {
+        font-size: 19px;
+      }
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 360px;
+      justify-content: flex-end;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 250px;
+      max-width: 380px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 64px 9px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: var(--bg-hover);
+      color: var(--text-main);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .search-clear.visible {
+      display: inline-block;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .btn-primary {
+      background-color: #1d4ed8;
+      border-color: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: #1e40af;
+      border-color: #1e40af;
+    }
+
+    .btn-teal {
+      background-color: #0f766e;
+      border-color: #0f766e;
+      color: #ffffff;
+    }
+
+    .btn-teal:hover {
+      background-color: #115e59;
+    }
+
+    .toast-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid rgba(29, 78, 216, 0.3);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .toast-bar.visible {
+      display: flex;
+    }
+
+    .nav-anchors {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 6px 0 11px;
+      scrollbar-width: thin;
+    }
+
+    .nav-link {
+      display: inline-block;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: rgba(29, 78, 216, 0.28);
+    }
+
+    /* ==========================================================================
+       СЕКЦИИ И КАРТОЧКИ
+       ========================================================================== */
+    main {
+      padding: 24px 0 48px;
+    }
+
+    .section-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (max-width: 640px) {
+      .section-card {
+        padding: 16px;
+      }
+    }
+
+    .section-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .section-kicker {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--teal);
+      margin-bottom: 3px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.28;
+    }
+
+    .section-subtitle {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+    }
+
+    .subcard {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .subcard:hover {
+      border-color: var(--border-strong);
+    }
+
+    .subcard h3, .subcard h4 {
+      margin: 0 0 8px;
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .subcard p {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .subcard p:last-child {
+      margin-bottom: 0;
+    }
+
+    .level-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .level-box {
+      border-radius: var(--radius-md);
+      padding: 15px;
+      border: 1px solid var(--border);
+    }
+
+    .level-box.periph {
+      background: var(--primary-soft);
+      border-color: rgba(29, 78, 216, 0.28);
+    }
+
+    .level-box.central {
+      background: var(--teal-soft);
+      border-color: rgba(15, 118, 110, 0.28);
+    }
+
+    .level-box h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .level-box p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       СЕЛЕКТОР НОЗОЛОГИЙ (РАЗДЕЛ 2)
+       ========================================================================== */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-hover);
+    }
+
+    .tab-btn.active {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .nosology-panel {
+      border: 1px solid rgba(29, 78, 216, 0.3);
+      background: var(--primary-soft);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .nosology-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nosology-panel-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .nosology-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 13px;
+    }
+
+    .nosology-cell {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .nosology-cell h4 {
+      margin: 0 0 7px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .nosology-cell.vvk-focus h4 {
+      color: var(--amber);
+    }
+
+    .nosology-cell p, .nosology-cell li {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .nosology-cell ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    /* ==========================================================================
+       ТАБЛИЦЫ И СХЕМА НИСТАГМОВ (РАЗДЕЛ 3)
+       ========================================================================== */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    thead th {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 12px 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 12px 13px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text-muted);
+    }
+
+    tbody td:first-child {
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--bg-subtle);
+      min-width: 190px;
+    }
+
+    .diagram-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .diagram-title {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    /* ==========================================================================
+       ДОПОЛНИТЕЛЬНЫЕ МЕТОДЫ ОБСЛЕДОВАНИЯ + КОНСТРУКТОР ВВК (РАЗДЕЛ 4)
+       ========================================================================== */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .pill-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      background: var(--bg-hover);
+    }
+
+    .pill-btn.active {
+      background: #0f766e;
+      border-color: #0f766e;
+      color: #ffffff;
+    }
+
+    .method-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .method-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .method-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 26px;
+      padding: 0 7px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    html[data-theme="dark"] .method-num {
+      color: #0b111e;
+    }
+
+    .method-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.35;
+      flex: 1;
+    }
+
+    .method-meta {
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .method-meta strong {
+      color: var(--text-main);
+    }
+
+    .vvk-note {
+      background: var(--amber-soft);
+      border: 1px solid rgba(180, 83, 9, 0.28);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+      color: var(--text-main);
+    }
+
+    .constructor-box {
+      margin-top: 22px;
+      border: 2px solid rgba(15, 118, 110, 0.35);
+      background: var(--teal-soft);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .constructor-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin: 12px 0;
+    }
+
+    .constructor-select {
+      flex: 1 1 320px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 600;
+      font-family: inherit;
+    }
+
+    .constructor-output {
+      width: 100%;
+      min-height: 175px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    /* ==========================================================================
+       СИТУАЦИОННЫЕ ЗАДАЧИ И КРАСНЫЕ ФЛАГИ (РАЗДЕЛ 6)
+       ========================================================================== */
+    .case-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .case-vignette {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      margin: 10px 0 12px;
+    }
+
+    .case-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .case-answer {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--bg-surface);
+      border-left: 4px solid var(--primary);
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .case-answer.open {
+      display: block;
+    }
+
+    .red-flags-box {
+      margin-top: 20px;
+      border: 2px solid rgba(185, 28, 28, 0.35);
+      background: var(--danger-soft);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .flag-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 13px;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .flag-item.checked {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      font-weight: 600;
+    }
+
+    .flag-item input {
+      margin-top: 3px;
+      accent-color: #b91c1c;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .flag-status {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .hidden-by-search {
+      display: none !important;
+    }
+
+    mark.hl {
+      background: #fde047;
+      color: #0f172a;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-surface);
+      padding: 18px 0;
+      font-size: 12.5px;
+      color: var(--text-soft);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       ВЕРХНЯЯ ПАНЕЛЬ УПРАВЛЕНИЯ
+       ======================================================================== -->
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-main">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">ЛОР</div>
+          <div>
+            <div class="brand-badges">
+              <span class="badge badge-primary">Отоневрология и внутреннее ухо</span>
+              <span class="badge badge-vvk">Приём и экспертиза ВВК</span>
+              <span class="badge badge-teal">inner-ear.html</span>
+            </div>
+            <h1 class="brand-title">
+              Клинический справочник ЛОР-врача и врача ВВК: Внутреннее ухо, болезнь Меньера, улитковые и вестибулярные нарушения, нистагмы и мозжечковая дискоординация
+            </h1>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="search-box">
+            <label for="globalSearch" style="position:absolute;width:1px;height:1px;overflow:hidden;">Поиск по справочнику</label>
+            <input
+              id="globalSearch"
+              class="search-input"
+              type="search"
+              placeholder="Живой поиск: Меньер, ФУНГ, КСВП, ВВК, Эвальд..."
+              autocomplete="off"
+            />
+            <button id="clearSearchBtn" class="search-clear" type="button">Сброс</button>
+          </div>
+
+          <button id="themeBtn" class="btn" type="button" aria-label="Переключить тему оформления">
+            <span id="themeBtnText">Тёмная тема</span>
+          </button>
+
+          <button id="copyCodeBtn" class="btn" type="button">
+            Скопировать HTML-код
+          </button>
+
+          <button id="downloadHtmlBtn" class="btn btn-primary" type="button">
+            Скачать inner-ear.html
+          </button>
+        </div>
+      </div>
+
+      <div id="toastBar" class="toast-bar" role="status" aria-live="polite">
+        <span id="toastMessage"></span>
+        <button id="toastCloseBtn" class="btn" type="button" style="padding:4px 9px;font-size:11.5px;">Закрыть</button>
+      </div>
+
+      <nav class="nav-anchors" aria-label="Навигация по разделам">
+        <a class="nav-link" href="#sec-classification">Обзор и классификация</a>
+        <a class="nav-link" href="#sec-selector">Селектор нозологий</a>
+        <a class="nav-link" href="#sec-nystagmus">Нистагмы и атаксия</a>
+        <a class="nav-link" href="#sec-diagnostics">Дополнительные методы обследования (ВВК)</a>
+        <a class="nav-link" href="#sec-therapy">Схемы терапии</a>
+        <a class="nav-link" href="#sec-cases">Кейсы и ВВК</a>
+        <a class="nav-link" href="#sec-red-flags">Красные флаги</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ======================================================================
+         РАЗДЕЛ 1. КЛИНИЧЕСКАЯ СИСТЕМАТИКА ПАТОЛОГИИ ВНУТРЕННЕГО УХА И ЦНС
+         ====================================================================== -->
+    <section id="sec-classification" class="section-card searchable-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Раздел 1 • Систематика и топическая основа</span>
+          <h2 class="section-title">Клиническая систематика патологии внутреннего уха и ЦНС</h2>
+          <p class="section-subtitle">
+            Разграничение периферического (лабиринтного / корешкового) и центрального (стволового / мозжечкового / мостомозжечкового угла) уровней поражения по классической школе (В.Т. Пальчун, А.И. Крюков, В.В. Вишняков, А.Г. Лихачёв, М.М. Магомедов, Л.А. Лучихин).
+          </p>
+        </div>
+      </div>
+
+      <div class="level-banner">
+        <div class="level-box periph">
+          <h3>Периферический уровень (лабиринт и корешок VIII нерва)</h3>
+          <p>
+            Рецепторы улитки (спиральный орган), преддверия и полукружных каналов, а также ствол преддверно-улиткового нерва до входа в ствол мозга. Характерны приступообразное или острое системное (вращательное) головокружение с иллюзией вращения предметов, выраженные вегетативные реакции (тошнота, рвота, потливость), гармоничность отклонения туловища/рук в сторону медленного компонента нистагма и часто сопутствующие кохлеарные симптомы (шум, снижение слуха по типу звуковосприятия).
+          </p>
+        </div>
+        <div class="level-box central">
+          <h3>Центральный уровень (ядра ствола мозга, мозжечок, мостомозжечковый угол)</h3>
+          <p>
+            Вестибулярные ядра ромбовидной ямки, медиальный продольный пучок, мозжечок и его ножки, структуры мостомозжечкового угла (ММУ) и задней черепной ямки. Характерны несистемное головокружение или выраженная атаксия, диссоциация вестибулярных реакций, вертикальный, диагональный или меняющий направление нистагм, нарушение оптокинетического нистагма, мозжечковая дисметрия/адиадохокинез и очаговая неврологическая симптоматика.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="subcard searchable-item">
+          <span class="badge badge-primary" style="margin-bottom:8px;">Периферический • Невоспалительный</span>
+          <h3>Болезнь Меньера (эндолимфатический гидропс)</h3>
+          <p>
+            Повышение давления эндолимфы в перепончатом лабиринте с классической триадой: 1) приступы системного головокружения с тошнотой и рвотой; 2) флюктуирующее, затем прогрессирующее снижение слуха на одно ухо; 3) ушной шум и чувство распирания.
+          </p>
+          <p>
+            <strong>Стадии течения:</strong> I — начальная обратимая (гидропс выявляется перед/во время приступа, слух восстанавливается); II — выраженных клинических проявлений (стойкий гидропс, прогрессирование нейросенсорной тугоухости, положительный ФУНГ и глицерол-тест); III — конечная / «перегоревшая» (резкая тугоухость/глухота, головокружения стихают, остаётся шаткость при резких движениях).
+          </p>
+        </article>
+
+        <article class="subcard searchable-item">
+          <span class="badge badge-danger" style="margin-bottom:8px;">Периферический • Воспалительный</span>
+          <h3>Острый и хронический лабиринтит</h3>
+          <p>
+            Воспаление внутреннего уха (чаще тимпаногенное при остром или хроническом гнойном среднем отите / холестеатоме через окна лабиринта или горизонтальный полукружный канал; реже менингогенное или гематогенное).
+          </p>
+          <p>
+            <strong>Формы и фазы:</strong> ограниченный (чаще с фистулой латерального полукружного канала и положительным прессорным симптомом) и разлитой (диффузный); серозный, гнойный и некротический. Динамика включает фазу <em>раздражения</em> (нистагм в больную сторону), фазу <em>угнетения</em> и фазу <em>выпадения</em> (нистагм в здоровую сторону, арефлексия лабиринта).
+          </p>
+        </article>
+
+        <article class="subcard searchable-item">
+          <span class="badge badge-primary" style="margin-bottom:8px;">Кохлеарный уровень</span>
+          <h3>Кохлеарный неврит / нейросенсорная тугоухость (НСТ)</h3>
+          <p>
+            Поражение рецепторного аппарата улитки и улитковой порции VIII нерва (инфекционное, сосудистое, ототоксическое, шумовое, травматическое). Проявляется субъективным шумом в ухе и снижением слуха по типу нарушения звуковосприятия (положительный опыт Ринне при укорочении, латерализация опыта Вебера в лучше слышащее ухо, укорочение опыта Швабаха).
+          </p>
+          <p>
+            <strong>Для ВВК:</strong> требует обязательной объективизации (ОАЭ, КСВП, тимпанометрия + акустические рефлексы) для исключения аггравации и уточнения степени тугоухости.
+          </p>
+        </article>
+
+        <article class="subcard searchable-item">
+          <span class="badge badge-primary" style="margin-bottom:8px;">Вестибулярный корешок</span>
+          <h3>Вестибулярный нейронит (H81.2)</h3>
+          <p>
+            Острое одностороннее поражение вестибулярного нерва / ганглия Скарпы (часто постинфекционной/вирусной природы). Внезапно развивается длительное (от нескольких часов до дней) выраженное системное головокружение с тошнотой, рвотой и спонтанным горизонтально-ротаторным нистагмом в здоровую сторону.
+          </p>
+          <p>
+            <strong>Ключевое отличие:</strong> слух полностью сохранён (нет тугоухости и шума), барабанная перепонка не изменена, очаговой неврологической симптоматики нет; при калорической пробе — односторонняя гипо- или арефлексия.
+          </p>
+        </article>
+
+        <article class="subcard searchable-item">
+          <span class="badge badge-vvk" style="margin-bottom:8px;">Ретрокохлеарный / ММУ</span>
+          <h3>Невринома VIII черепного нерва (вестибулярная шваннома)</h3>
+          <p>
+            Доброкачественная опухоль из шванновских клеток вестибулярной порции VIII нерва во внутреннем слуховом проходе и мостомозжечковом углу (ММУ). Проявляется односторонним прогрессирующим снижением слуха, ушным шумом, непропорционально плохим пониманием речи, реже — неустойчивостью.
+          </p>
+          <p>
+            <strong>Критически важно:</strong> при любой односторонней НСТ, отсутствии ФУНГ, распаде акустического рефлекса и асимметрии КСВП обязательна МРТ головного мозга и ММУ с контрастированием.
+          </p>
+        </article>
+
+        <article class="subcard searchable-item">
+          <span class="badge badge-teal" style="margin-bottom:8px;">Центральный • Ствол / Мозжечок</span>
+          <h3>Лабиринтно-ядерные, вертеброгенные синдромы и мозжечковая атаксия</h3>
+          <p>
+            <strong>Лабиринтно-ядерные и вертеброгенные синдромы:</strong> вовлечение вестибулярных ядер ствола при вертебробазилярной недостаточности и патологии шейного отдела позвоночника; головокружение провоцируется поворотами/запрокидыванием головы, возможны парадоксальные реакции (отклонение в сторону быстрого компонента нистагма).
+          </p>
+          <p>
+            <strong>Мозжечковая атаксия:</strong> поражение полушарий или червя мозжечка (сосудистое, опухолевое, отогенный абсцесс мозжечка). Характерны дисметрия, асинергия, адиадохокинез, крупноразмашистый или меняющий направление нистагм, грубое расстройство походки и статики.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         РАЗДЕЛ 2. ИНТЕРАКТИВНЫЙ СЕЛЕКТОР НОЗОЛОГИЙ И ТАКТИКИ ВРАЧА / ВВК
+         ====================================================================== -->
+    <section id="sec-selector" class="section-card searchable-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Раздел 2 • Клинический алгоритм приёма и ВВК</span>
+          <h2 class="section-title">Интерактивный селектор нозологий и тактики врача / ВВК</h2>
+          <p class="section-subtitle">
+            Выберите клиническую ситуацию, чтобы получить готовый алгоритм осмотра, перечень обязательных и дополнительных обследований (включая направление в специализированный центр при отсутствии аппаратуры на месте) и лечебную тактику.
+          </p>
+        </div>
+      </div>
+
+      <div id="nosologyTabs" class="tab-bar" role="tablist" aria-label="Выбор нозологии"></div>
+      <div id="nosologyPanel" class="nosology-panel" role="tabpanel"></div>
+    </section>
+
+    <!-- ======================================================================
+         РАЗДЕЛ 3. НИСТАГМЫ И КООРДИНАТОРНЫЕ ПРОБЫ: ПЕРИФЕРИЯ VS ЦЕНТР
+         ====================================================================== -->
+    <section id="sec-nystagmus" class="section-card searchable-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Раздел 3 • Топическая дифференциальная диагностика</span>
+          <h2 class="section-title">Нистагмы и координаторные пробы: Периферия vs Центр</h2>
+          <p class="section-subtitle">
+            Практические правила оценки спонтанного и вызванного нистагма, статокинетических и мозжечковых проб на амбулаторном приёме и ВВК.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Диагностический критерий</th>
+              <th>Периферическое поражение (лабиринт / корешок VIII нерва)</th>
+              <th>Центральное поражение (ствол мозга / ядра / мозжечок / ММУ)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Плоскость и направление нистагма</td>
+              <td>Горизонтальный или горизонтально-ротаторный; всегда однонаправленный (не меняет направление при взгляде вправо/влево; усиливается при взгляде в сторону быстрого компонента — закон Александера, I–II–III степень).</td>
+              <td>Может менять направление при отведении глаз вправо и влево (двусторонний), бывать чисто <strong>вертикальным</strong>, <strong>диагональным</strong>, ротаторным или множественным; часто крупноразмашистый, стойкий.</td>
+            </tr>
+            <tr>
+              <td>Фаза раздражения vs фаза угнетения / выпадения</td>
+              <td>При <em>раздражении</em> (серозный лабиринтит, начало приступа Меньера) быстрый компонент направлен в <strong>больную</strong> сторону; при <em>угнетении/выпадении</em> (гнойный лабиринтит, вестибулярный нейронит) — в <strong>здоровую</strong> сторону.</td>
+              <td>Чёткой зависимости от функционального состояния одного лабиринта нет; нередко наблюдается диссоциация между выраженным нистагмом и слабым головокружением (или наоборот).</td>
+            </tr>
+            <tr>
+              <td>Связь отклонения рук и туловища с компонентами нистагма</td>
+              <td><strong>Гармоничность реакций:</strong> отклонение в позе Ромберга, отклонение походки (прямой и фланговой) и промахивание обеими руками (пробы Барани, Водака — Фишера) всегда направлены в сторону <strong>медленного</strong> компонента нистагма.</td>
+              <td><strong>Дисгармоничность / парадоксальность:</strong> при лабиринтно-ядерных и стволовых синдромах возможно отклонение рук и латеропульсия в сторону <strong>быстрого</strong> компонента нистагма; при поражении мозжечка — отклонение и промахивание одной рукой на стороне очага независимо от нистагма.</td>
+            </tr>
+            <tr>
+              <td>Поза Ромберга (влияние закрывания глаз и поворота головы)</td>
+              <td>Неустойчивость усиливается при закрывании глаз (выключение зрительного контроля); при повороте головы направо/налево направление падения меняется и остаётся строго в сторону <strong>медленного</strong> компонента нистагма.</td>
+              <td>Грубая неустойчивость или падение в сторону поражённого полушария мозжечка (или назад при поражении червя), сохраняется даже с открытыми глазами и <strong>не меняется</strong> при поворотах головы.</td>
+            </tr>
+            <tr>
+              <td>Пальценосовая, пяточно-коленная пробы и проба на адиадохокинез</td>
+              <td>Гармоничное мимопопадание обеими руками в сторону медленного компонента нистагма; интенционного дрожания нет; <strong>адиадохокинез отсутствует</strong> (пронация и супинация симметричны).</td>
+              <td><strong>Мозжечковая атаксия:</strong> дисметрия (гиперметрия/промахивание на стороне поражения), интенционный тремор при приближении к цели, асинергия, положительная проба на <strong>адиадохокинез</strong> (резкое отставание и неловкость кисти на стороне очага).</td>
+            </tr>
+            <tr>
+              <td>Оптокинетический нистагм (ОКН)</td>
+              <td>Как правило, сохранён и симметричен в обе стороны.</td>
+              <td>Выпадение, ослабление или выраженная асимметрия ОКН — важный признак поражения ствола мозга, мозжечковых путей или корково-стволовых связей.</td>
+            </tr>
+            <tr>
+              <td>Характер головокружения и вегетативные реакции</td>
+              <td>Отчётливое системное (вращательное) головокружение («предметы вращаются вокруг»), сопровождается тошнотой, рвотой, бледностью, холодным потом, нередко шумом и снижением слуха.</td>
+              <td>Чаще несистемное головокружение («проваливание», неустойчивость, шаткость), вегетативные реакции могут быть слабее, но присутствуют головная боль, диплопия, дизартрия, парезы ЧН или проводниковые расстройства.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Визуальная SVG-схема правил нистагма и законов Эвальда -->
+      <div class="diagram-box">
+        <h3 class="diagram-title">Визуальная схема-памятка: куда направлен нистагм и куда падает пациент</h3>
+        <svg viewBox="0 0 960 250" width="100%" height="auto" role="img" aria-label="Схема направления нистагма и отклонения тела при периферическом и центральном поражении" style="display:block;border-radius:12px;background:#0f172a;padding:6px;">
+          <!-- Блок 1: Периферия -->
+          <rect x="14" y="14" width="452" height="222" rx="14" fill="#1e293b" stroke="#3b82f6" stroke-width="2" />
+          <text x="32" y="42" fill="#93c5fd" font-size="15" font-weight="bold">1. ПЕРИФЕРИЧЕСКОЕ УГНЕТЕНИЕ (напр., правый лабиринт выпал)</text>
+          <text x="32" y="68" fill="#e2e8f0" font-size="13">• Медленный компонент (лабиринтный тонус): ВПРАВО (в больную сторону)</text>
+          <text x="32" y="92" fill="#e2e8f0" font-size="13">• Быстрый компонент (корковый нистагм): ВЛЕВО (в здоровую сторону)</text>
+          <line x1="32" y1="115" x2="220" y2="115" stroke="#38bdf8" stroke-width="3" />
+          <polygon points="32,115 44,108 44,122" fill="#38bdf8" />
+          <text x="232" y="120" fill="#38bdf8" font-size="13" font-weight="bold">← Быстрый компонент (ВЛЕВО)</text>
+          <line x1="32" y1="145" x2="220" y2="145" stroke="#fbbf24" stroke-width="3" />
+          <polygon points="220,145 208,138 208,152" fill="#fbbf24" />
+          <text x="232" y="150" fill="#fbbf24" font-size="13" font-weight="bold">→ Медленный компонент (ВПРАВО)</text>
+          <rect x="32" y="168" width="416" height="52" rx="9" fill="#0f172a" stroke="#475569" />
+          <text x="44" y="190" fill="#f8fafc" font-size="12.5" font-weight="bold">Правило гармонии: отклонение рук (Барани) и падение в позе Ромберга</text>
+          <text x="44" y="209" fill="#fde047" font-size="12.5">всегда идут в сторону МЕДЛЕННОГО компонента (вправо)!</text>
+
+          <!-- Блок 2: Центр / Мозжечок -->
+          <rect x="494" y="14" width="452" height="222" rx="14" fill="#1e293b" stroke="#14b8a6" stroke-width="2" />
+          <text x="512" y="42" fill="#5eead4" font-size="15" font-weight="bold">2. ЦЕНТРАЛЬНОЕ / МОЗЖЕЧКОВОЕ ПОРАЖЕНИЕ</text>
+          <text x="512" y="68" fill="#e2e8f0" font-size="13">• Нистагм: вертикальный, диагональный или меняет направление</text>
+          <text x="512" y="92" fill="#e2e8f0" font-size="13">• Лабиринтно-ядерный синдром: отклонение в сторону БЫСТРОГО компонента</text>
+          <text x="512" y="116" fill="#e2e8f0" font-size="13">• Мозжечок: падение в сторону очага НЕ зависит от поворота головы</text>
+          <text x="512" y="140" fill="#e2e8f0" font-size="13">• Дисметрия + интенционный тремор + адиадохокинез на стороне очага</text>
+          <rect x="512" y="168" width="416" height="52" rx="9" fill="#0f172a" stroke="#ef4444" />
+          <text x="524" y="190" fill="#fca5a5" font-size="12.5" font-weight="bold">Тревожный маркер ЦНС: вертикальный нистагм или нарушение ОКН</text>
+          <text x="524" y="209" fill="#f8fafc" font-size="12.5">требуют экстренной МРТ головного мозга и осмотра невролога!</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         РАЗДЕЛ 4. ДОПОЛНИТЕЛЬНЫЕ МЕТОДЫ ОБСЛЕДОВАНИЯ (РАСШИРЕННЫЙ МОДУЛЬ ВВК)
+         ====================================================================== -->
+    <section id="sec-diagnostics" class="section-card searchable-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Раздел 4 • Инструментальная и объективная диагностика (ВВК и приём)</span>
+          <h2 class="section-title">Дополнительные методы обследования при сложной патологии внутреннего уха</h2>
+          <p class="section-subtitle">
+            Подробный справочник 15 методов обследования с акцентом на объективизацию диагноза при экспертизе ВВК и аргументированное направление пациента в сурдологический / диагностический центр при отсутствии аппаратуры на месте.
+          </p>
+        </div>
+      </div>
+
+      <div id="methodFilters" class="filter-pills" role="group" aria-label="Фильтр групп методов обследования">
+        <button class="pill-btn active" data-group="all" type="button">Все методы (15)</button>
+        <button class="pill-btn" data-group="audiology" type="button">Слух и объективная аудиология</button>
+        <button class="pill-btn" data-group="vestibular" type="button">Вестибулометрия и нистагмография</button>
+        <button class="pill-btn" data-group="posturo" type="button">Статика и координация</button>
+        <button class="pill-btn" data-group="imaging" type="button">Лучевая диагностика (КТ/МРТ)</button>
+        <button class="pill-btn" data-group="functional" type="button">Нагрузочные, функциональные и смежные</button>
+      </div>
+
+      <div id="methodsGrid" class="grid-3"></div>
+
+      <!-- Сводная таблица по всем 15 методам -->
+      <div style="margin-top:20px;">
+        <h3 style="margin:0 0 10px;font-size:16px;font-weight:800;">Сводная таблица дополнительных методов обследования для амбулаторной карты и ВВК</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>№ и метод исследования</th>
+                <th>Что выявляет (норма и патология)</th>
+                <th>Обязательные показания</th>
+                <th>Значимость для ВВК / направление из района</th>
+              </tr>
+            </thead>
+            <tbody id="methodsSummaryTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ИНТЕРАКТИВНЫЙ КОНСТРУКТОР НАПРАВЛЕНИЯ НА ДООБСЛЕДОВАНИЕ (ВВК / КАРТА) -->
+      <div class="constructor-box">
+        <span class="badge badge-teal" style="margin-bottom:6px;">Инструмент врача приёма и ВВК</span>
+        <h3 style="margin:0 0 4px;font-size:17px;font-weight:800;">Конструктор направления на дообследование (для амбулаторной карты / акта ВВК)</h3>
+        <p style="margin:0;font-size:13.5px;color:var(--text-muted);">
+          Выберите ведущий клинический синдром или экспертную задачу — система сформирует аргументированный перечень методов обследования, которые невозможно выполнить на месте, с клиническим и экспертным обоснованием для направления в специализированный центр.
+        </p>
+
+        <div class="constructor-controls">
+          <label for="syndromeSelect" style="position:absolute;width:1px;height:1px;overflow:hidden;">Выберите синдром для направления</label>
+          <select id="syndromeSelect" class="constructor-select">
+            <option value="unilateral_hl">1. Односторонняя тугоухость + шум в ухе (исключение невриномы VIII нерва / экспертиза ВВК)</option>
+            <option value="meniere_attacks">2. Приступы системного головокружения + шум + снижение слуха (болезнь Меньера)</option>
+            <option value="cso_fistula">3. ХГСО + головокружение и нистагм при туалете уха / нажатии на козелок (фистула лабиринта)</option>
+            <option value="central_ataxia">4. Нистагм + шаткость походки / промахивание / подозрение на мозжечково-стволовой процесс</option>
+            <option value="acute_vestibular">5. Острое длительное системное головокружение без снижения слуха (вестибулярный нейронит vs инсульт)</option>
+            <option value="vvk_aggravation">6. Экспертиза ВВК: подозрение на аггравацию / симуляцию тугоухости или вестибулярной неустойчивости</option>
+          </select>
+
+          <button id="copyReferralBtn" class="btn btn-teal" type="button">
+            Скопировать текст направления
+          </button>
+        </div>
+
+        <label for="referralOutput" style="position:absolute;width:1px;height:1px;overflow:hidden;">Готовый текст направления</label>
+        <textarea id="referralOutput" class="constructor-output" readonly></textarea>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         РАЗДЕЛ 5. МЕДИКАМЕНТОЗНЫЕ И ЛЕЧЕБНЫЕ СХЕМЫ
+         ====================================================================== -->
+    <section id="sec-therapy" class="section-card searchable-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Раздел 5 • Терапия и хирургическая тактика</span>
+          <h2 class="section-title">Медикаментозные и лечебные схемы (по классическим руководствам)</h2>
+          <p class="section-subtitle">
+            Неотложная помощь при вестибулярном кризе, плановая противорецидивная терапия болезни Меньера, тактика при лабиринтитах и острой нейросенсорной тугоухости.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <article class="subcard searchable-item">
+          <span class="badge badge-danger" style="margin-bottom:8px;">Болезнь Меньера • Купирование приступа</span>
+          <h3>Неотложная помощь при приступе болезни Меньера</h3>
+          <p>
+            <strong>Режим и положение:</strong> уложить больного в удобное положение (в котором головокружение минимально), исключить яркий свет, резкие звуки и лишние движения головы; грелка к ногам, горчичники на затылок и икроножные мышцы.
+          </p>
+          <p>
+            <strong>Купирование вестибуло-вегетативной бури:</strong> подкожно 1 мл 0,1% раствора <strong>атропина</strong> (в тяжёлых случаях в/в 0,5–1 мл); антигистаминные и седативные средства: <strong>прометазин (пипольфен)</strong> 2,5% — 1–2 мл в/м, <strong>дифенгидрамин (димедрол)</strong> 1% — 1–2 мл в/м или <strong>хлоропирамин (супрастин)</strong>; при упорной рвоте — нейролептики / противорвотные (тиэтилперазин / торекан, аминазин 2,5% — 1 мл в/м с новокаином под контролем АД).
+          </p>
+          <p>
+            <strong>Дегидратация:</strong> внутривенно 20 мл 40% раствора <strong>глюкозы</strong> с 5 мл 40% раствора <strong>уротропина</strong> (гексаметилентетрамина), 10 мл 25% раствора <strong>сульфата магния</strong> в/м или в/в медленно; ограничение приёма жидкости и поваренной соли.
+          </p>
+        </article>
+
+        <article class="subcard searchable-item">
+          <span class="badge badge-primary" style="margin-bottom:8px;">Болезнь Меньера • Межприступный период</span>
+          <h3>Плановая и противорецидивная терапия болезни Меньера</h3>
+          <p>
+            <strong>Базисная вестибулотропная терапия:</strong> <strong>бетагистин (бетасерк)</strong> длительными курсами (улучшает микроциркуляцию в сосудистой полоске улитки и снижает эндолимфатическое давление).
+          </p>
+          <p>
+            <strong>Сосудистые, спазмолитические и венотонические средства:</strong> <strong>папаверин</strong>, <strong>дибазол</strong>, <strong>эуфиллин</strong>, <strong>циннаризин (стугерон)</strong>, <strong>винпоцетин (кавинтон)</strong>, венотоники (<strong>детралекс</strong>, <strong>эскузан</strong>), дегидратирующие средства по показаниям (ацетазоламид / диакарб с препаратами калия), бессолевая диета.
+          </p>
+          <p>
+            <strong>Метаболическая поддержка и реабилитация:</strong> <strong>пирацетам (ноотропил)</strong>, <strong>триметазидин (предуктал)</strong>, витамины группы <strong>B (B1, B6, B12)</strong>, <strong>PP</strong>, <strong>A, E, K, P</strong>, <strong>АТФ</strong>, <strong>кокарбоксилаза</strong>; вестибулярная гимнастика и компьютерный стабилотренинг. При неэффективности консервативного лечения — хирургические вмешательства (дренирование/шунтирование эндолимфатического мешка, лазеродеструкция, селективная вестибулярная нейрэктомия).
+          </p>
+        </article>
+
+        <article class="subcard searchable-item">
+          <span class="badge badge-danger" style="margin-bottom:8px;">Лабиринтит • Неотложная стационарная тактика</span>
+          <h3>Лечение острого и хронического лабиринтита</h3>
+          <p>
+            <strong>Консервативный комплекс (при ограниченном и серозном лабиринтите):</strong> срочная госпитализация в ЛОР-стационар, строгий постельный режим, массивная антибактериальная терапия широкого спектра действия с учётом чувствительности флоры (<strong>категорически исключить ототоксические антибиотики</strong> — стрептомицин, гентамицин, канамицин, неомицин, мономицин!), дегидратационная и дезинтоксикационная терапия, блокирование патологической афферентации при выраженной вестибулярной реакции.
+          </p>
+          <p>
+            <strong>Хирургическая тактика:</strong> при остром гнойном / диффузном лабиринтите, нарастании симптомов или холестеатоме с фистулой на фоне ХГСО — <strong>срочная санирующая операция</strong> на среднем ухе (антромастоидотомия или общеполостная радикальная операция) для ликвидации гнойного очага. <em>Важно:</em> при обнаружении фистулы полукружного канала грануляции и матрикс холестеатомы удаляют предельно щадяще, <strong>без грубого выскабливания фистулы</strong> во избежание инфицирования перилимфатического пространства.
+          </p>
+        </article>
+
+        <article class="subcard searchable-item">
+          <span class="badge badge-teal" style="margin-bottom:8px;">Кохлеарный неврит / Острая НСТ</span>
+          <h3>Терапия острой нейросенсорной тугоухости и кохлеарного неврита</h3>
+          <p>
+            <strong>Принцип «золотого окна»:</strong> при острой и внезапной НСТ лечение начинают в первые часы/сутки в условиях стационара, так как в ранние сроки ишемия и отёк волосковых клеток обратимы.
+          </p>
+          <p>
+            <strong>Схема терапии:</strong> сосудистая и реологическая терапия (<strong>кавинтон</strong>, <strong>трентал / пентоксифиллин</strong>, <strong>стугерон</strong>), ноотропные и нейропротекторные средства (<strong>ноотропил</strong>, <strong>церебролизин</strong>), коферменты и витамины (<strong>кокарбоксилаза</strong>, <strong>витамины B1, B6, B12</strong>, аскорбиновая кислота), по показаниям — пульс-терапия / короткий курс <strong>глюкокортикостероидов</strong> (дексаметазон / преднизолон), гипербарическая оксигенация (ГБО), исключение ототоксичных препаратов и шумовой нагрузки.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         РАЗДЕЛ 6. СИТУАЦИОННЫЕ ЗАДАЧИ (ПРИЁМ И ВВК) И ЧЕК-ЛИСТ «КРАСНЫХ ФЛАГОВ»
+         ====================================================================== -->
+    <section id="sec-cases" class="section-card searchable-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Раздел 6 • Клинический разбор и экспертиза</span>
+          <h2 class="section-title">Ситуационные задачи (амбулаторный приём и ВВК) и чек-лист «красных флагов»</h2>
+          <p class="section-subtitle">
+            Разбор типичных сложных случаев, с которыми сталкивается ЛОР-врач на приёме и при проведении военно-врачебной экспертизы. Нажимайте на кнопки шагов для самопроверки.
+          </p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="expandAllCasesBtn" class="btn" type="button">Раскрыть все разборы</button>
+          <button id="collapseAllCasesBtn" class="btn" type="button">Свернуть все разборы</button>
+        </div>
+      </div>
+
+      <div id="casesList"></div>
+
+      <!-- ЧЕК-ЛИСТ КРАСНЫХ ФЛАГОВ -->
+      <div id="sec-red-flags" class="red-flags-box">
+        <span class="badge badge-danger" style="margin-bottom:6px;">Безопасность пациента и врача</span>
+        <h3 style="margin:0 0 4px;font-size:17px;font-weight:800;color:var(--danger);">
+          Чек-лист «Красных флагов» — показания к экстренной госпитализации (ЛОР / неврология / нейрохирургия)
+        </h3>
+        <p style="margin:0 0 12px;font-size:13.5px;color:var(--text-muted);">
+          Отметьте выявленные у больного симптомы: при наличии хотя бы одного признака амбулаторное наблюдение опасно — необходима экстренная госпитализация и нейровизуализация.
+        </p>
+
+        <div id="redFlagsGrid" class="grid-2"></div>
+
+        <div class="flag-status">
+          <span id="flagCountText">Выявлено тревожных признаков: 0 из 8</span>
+          <span id="flagActionText" style="color:var(--text-muted);font-weight:600;">Тревожные признаки не отмечены.</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;">
+      <span>Клинический справочник ЛОР-врача и врача ВВК • Файл <code>inner-ear.html</code></span>
+      <span>Источники: руководства В.Т. Пальчуна, А.И. Крюкова, В.В. Вишнякова, А.Г. Лихачёва, М.М. Магомедова, Л.А. Лучихина</span>
+    </div>
+  </footer>
+
+  <script>
+    /* ========================================================================
+       БАЗА ДАННЫХ СПРАВОЧНИКА (НОЗОЛОГИИ, 15 МЕТОДОВ, КОНСТРУКТОР ВВК, ЗАДАЧИ)
+       ======================================================================== */
+    const NOSOLOGIES = [
+      {
+        id: 'meniere',
+        tab: 'Болезнь Меньера',
+        title: 'Болезнь Меньера (эндолимфатический гидропс, H81.0)',
+        badge: 'Периферический гидропс • ВВК',
+        pathogenesis: 'Невоспалительное заболевание внутреннего уха с повышением давления эндолимфы (эндолимфатический гидропс) и периодическим разрывом/растяжением перепончатого лабиринта. Характеризуется классической триадой: 1) рецидивирующие приступы системного (вращательного) головокружения длительностью от 20 минут до нескольких часов с тошнотой и рвотой; 2) флюктуирующее, затем прогрессирующее снижение слуха на одно ухо; 3) субъективный ушной шум и чувство распирания/заложенности уха.',
+        exam: [
+          'Отоскопия: барабанная перепонка без воспалительных изменений (серая, с перламутровым оттенком, опознавательные знаки чёткие).',
+          'Камертоны: опыт Ринне положительный (укорочен), опыт Вебера латерализуется в лучше слышащее ухо, опыт Швабаха укорочен (тип нарушения звуковосприятия).',
+          'Нистагм и статика: во время приступа — спонтанный горизонтально-ротаторный нистагм, гармоничное отклонение рук и туловища в сторону медленного компонента нистагма; в межприступном периоде спонтанный нистагм исчезает, статика в покое компенсирована.'
+        ],
+        diagnosticsLocal: 'В кабинете: отоскопия, акуметрия (ШР/РР), камертональные пробы (C128, C2048), оценка спонтанного нистагма, проба Ромберга, пальценосовая и указательная пробы, оформление слухового и вестибулярного паспортов.',
+        diagnosticsCenter: 'Направление в специализированный центр / для ВВК: 1) Тональная пороговая аудиометрия в динамике (фиксация флюктуации на низких частотах); 2) Надпороговая аудиометрия (выявление положительного ФУНГ); 3) Дегидратационный тест (глицерол- или фуросемид-тест: улучшение порогов на ≥10 дБ через 2–3 часа подтверждает гидропс); 4) Калорическая проба с ВНГ/ЭНГ (односторонняя гипорефлексия); 5) Компьютерная стабилометрия; 6) МРТ головного мозга и ММУ с контрастом (исключение невриномы VIII нерва).',
+        therapy: 'В приступ: покой, п/к 1 мл 0,1% атропина, в/м пипольфен 2,5% 1–2 мл или димедрол/супрастин, в/в 40% глюкоза 20 мл + 40% уротропин 5 мл, 25% сульфат магния 10 мл, ограничение соли и воды. Вне приступа: бетагистин (бетасерк) длительными курсами, стугерон, кавинтон, детралекс, витамины группы B, PP, АТФ, кокарбоксилаза, стабилотренинг; при резистентности — дренирование эндолимфатического мешка.'
+      },
+      {
+        id: 'labyrinthitis',
+        tab: 'Лабиринтит',
+        title: 'Острый и хронический лабиринтит (ограниченный / разлитой, серозный / гнойный)',
+        badge: 'Периферический воспалительный • Неотложно',
+        pathogenesis: 'Проникновение инфекции или токсинов во внутреннее ухо из среднего уха (тимпаногенный — при ОГСО, мастоидите, ХГСО с холестеатомой через окна лабиринта или узуру горизонтального полукружного канала), со стороны мозговых оболочек (менингогенный) или гематогенно. Проходит фазы раздражения, угнетения и выпадения функции лабиринта.',
+        exam: [
+          'Отоскопия / отомикроскопия: признаки острого или хронического гнойного среднего отита (перфорация барабанной перепонки, гнойное отделяемое, полипы, грануляции, холестеатомные массы, нависание задневерхней стенки слухового прохода).',
+          'Прессорная (фистульная) проба: при надавливании на козелок или сгущении воздуха баллоном Политцера при ограниченном лабиринтите появляются головокружение и нистагм.',
+          'Нистагм и координация: спонтанный горизонтально-ротаторный нистагм (в фазу раздражения — в сторону больного уха, при выпадении — в здоровую сторону), отклонение тела и промахивание в сторону медленного компонента; при некротическом лабиринтите возможен парез лицевого нерва.'
+        ],
+        diagnosticsLocal: 'В кабинете: отоскопия, аккуратная прессорная проба (без промывания уха!), исследование спонтанного нистагма, оценка функции VII черепного нерва, ориентировочная акуметрия и камертоны, мазок из уха на флору и чувствительность, экстренное направление в ЛОР-стационар.',
+        diagnosticsCenter: 'В стационаре / диагностическом центре: 1) КТ височных костей высокого разрешения (срезы 1–2 мм в костном режиме — выявление фистулы полукружного канала, холестеатомы, деструкции кости); 2) МРТ головного мозга с контрастом при подозрении на внутричерепные осложнения; 3) Тональная аудиометрия и воздушная калорическая проба с ВНГ/ЭНГ (после стихания острых явлений; водная проба при перфорации противопоказана!).',
+        therapy: 'Срочная госпитализация в ЛОР-отделение. Антибиотики широкого спектра действия в максимальных терапевтических дозах (строго без ототоксических аминогликозидов!), дегидратация, дезинтоксикация. При гнойном/диффузном лабиринтите или деструктивном ХГСО с фистулой — срочная санирующая операция на среднем ухе (антромастоидотомия / радикальная операция) без грубого выскабливания фистулы.'
+      },
+      {
+        id: 'cochlear_schwannoma',
+        tab: 'Кохлеарный неврит / Невринома VIII нерва',
+        title: 'Кохлеарный неврит (НСТ) и невринома VIII черепного нерва (ММУ)',
+        badge: 'Улитковый vs Ретрокохлеарный • Ключ для ВВК',
+        pathogenesis: 'Поражение волосковых клеток спирального органа (кохлеарный уровень) либо ретрокохлеарное сдавление/поражение корешка VIII нерва во внутреннем слуховом проходе и мостомозжечковом углу (вестибулярная шваннома / невринома). При односторонней прогрессирующей НСТ главная задача врача — не пропустить опухоль ММУ, а на ВВК — объективно подтвердить пороги слуха.',
+        exam: [
+          'Отоскопия: барабанная перепонка не изменена, признаков активного воспаления среднего уха нет.',
+          'Камертоны: снижение восприятия высоких тонов (C2048), опыт Ринне положительный при укорочении воздушной и костной проводимости, опыт Вебера латерализуется в здоровое или лучше слышащее ухо, опыт Швабаха укорочен.',
+          'Неврологический скрининг: при невриноме VIII нерва проверяют роговичный рефлекс и чувствительность лица (V нерв), симметрию мимики (VII нерв) и мозжечковые пробы.'
+        ],
+        diagnosticsLocal: 'В кабинете: отоскопия, речевая акуметрия (ШР/РР), камертональный паспорт (C128, C2048, R, W, Sch), проверка черепных нервов (V, VII, VIII) и координаторных проб.',
+        diagnosticsCenter: 'Обязательное направление для верификации и ВВК: 1) Тональная пороговая и речевая аудиометрия; 2) Надпороговая аудиометрия (ФУНГ: положителен при кохлеарном поражении, отсутствует при невриноме); 3) Импедансометрия + тест распада акустического рефлекса (патологический распад при ретрокохлеарном процессе); 4) ОАЭ (ЗВОАЭ / ОАЭПИ) и КСВП — объективная регистрация порогов слуха и ретрокохлеарной задержки (незаменимо на ВВК!); 5) МРТ головного мозга и ММУ с контрастированием (золотой стандарт исключения невриномы).',
+        therapy: 'При острой / внезапной НСТ — экстренная госпитализация: сосудистые препараты (кавинтон, пентоксифиллин, стугерон), ноотропы (ноотропил, церебролизин), витамины B1, B6, B12, кокарбоксилаза, глюкокортикоиды по схеме, ГБО. При хронической НСТ — поддерживающие курсы 1–2 раза в год, слухопротезирование. При выявлении невриномы VIII нерва — консультация нейрохирурга.'
+      },
+      {
+        id: 'vestibular_neuronitis',
+        tab: 'Вестибулярный нейронит',
+        title: 'Вестибулярный нейронит (острая односторонняя вестибулопатия, H81.2)',
+        badge: 'Периферический вестибулярный • Слух сохранён',
+        pathogenesis: 'Острое избирательное поражение вестибулярной порции VIII черепного нерва (чаще после вирусной инфекции). Возникает внезапная односторонняя вестибулярная деафферентация с резким дисбалансом тонуса между правым и левым лабиринтами при полной сохранности функции улитки.',
+        exam: [
+          'Отоскопия и слух: барабанная перепонка в норме, шёпотная и разговорная речь 6 м с обеих сторон, камертональные пробы в норме (слух не снижен!).',
+          'Нистагм: выраженный спонтанный горизонтально-ротаторный нистагм, направленный быстрым компонентом в здоровую сторону (усиливается при взгляде в сторону быстрого компонента).',
+          'Статика и координация: выраженное вращательное головокружение, тошнота/рвота, отклонение туловища и рук в сторону медленного компонента нистагма (в больную сторону), при этом очаговых стволовых и мозжечковых знаков (вертикального нистагма, диплопии, дисметрии) нет.'
+        ],
+        diagnosticsLocal: 'В кабинете: отоскопия, проверка слуха (исключение кохлеарных симптомов), оценка спонтанного нистагма, пробы Ромберга и Барани, исключение центральных «красных флагов» (оценка взора, речи, координации, АД).',
+        diagnosticsCenter: 'Направление в диагностический центр / для ВВК: 1) Тональная пороговая аудиометрия (документальное подтверждение нормы слуха); 2) Видеонистагмография (ВНГ) и битермальная калорическая проба (выявление односторонней гипо- или арефлексии поражённого лабиринта — ключевой объективный критерий для ВВК); 3) Компьютерная стабилометрия; 4) МРТ головного мозга (при атипичном течении или сосудистых факторах риска для исключения инфаркта ствола/мозжечка).',
+        therapy: 'В первые 1–3 суток — симптоматическое купирование выраженного головокружения и рвоты (вестибулярные супрессанты коротким курсом, противорвотные), затем ранняя отмена седативных средств и активная вестибулярная реабилитация / стабилотренинг для ускорения центральной вестибулярной компенсации; бетагистин, сосудисто-метаболическая терапия.'
+      },
+      {
+        id: 'cerebellar_central',
+        tab: 'Мозжечковая / стволовая патология',
+        title: 'Мозжечковая атаксия, стволовые и лабиринтно-ядерные синдромы',
+        badge: 'Центральный уровень • Невролог / Нейрохирург',
+        pathogenesis: 'Поражение мозжечка, его ножек, вестибулярных ядер ствола мозга или структур задней черепной ямки (вертебробазилярная ишемия, объёмные процессы ММУ, демиелинизация, отогенный абсцесс мозжечка, вертеброгенные лабиринтно-ядерные расстройства).',
+        exam: [
+          'Нистагм: нередко двусторонний (меняет направление при взгляде вправо и влево), вертикальный или диагональный; выявляется нарушение оптокинетического нистагма.',
+          'Координация и статика: мозжечковая атаксия, дисметрия (промахивание на стороне очага), интенционное дрожание при пальценосовой и пяточно-коленной пробах, асинергия, адиадохокинез; падение в позе Ромберга в сторону поражённого полушария независимо от поворота головы.',
+          'Сопутствующие признаки: головная боль, глазодвигательные нарушения, дизартрия, дисфагия, асимметрия рефлексов; при отогенном абсцессе мозжечка — наличие ХГСО или недавно перенесённого отита.'
+        ],
+        diagnosticsLocal: 'В кабинете: отоскопия (исключить отогенный источник), подробная оценка нистагма, пальценосовая проба, проба на адиадохокинез, поза Ромберга, проверка ЧН, измерение АД — немедленное направление на экстренную нейровизуализацию и к неврологу/нейрохирургу.',
+        diagnosticsCenter: 'Экстренное и специализированное обследование: 1) МРТ головного мозга и задней черепной ямки с контрастированием; 2) КТ височных костей и головного мозга (при подозрении на отогенный абсцесс мозжечка); 3) ВНГ с исследованием оптокинетического нистагма; 4) Компьютерная стабилометрия; 5) УЗДГ / дуплексное сканирование брахиоцефальных и позвоночных артерий, рентген/МРТ шейного отдела позвоночника; 6) Осмотр офтальмолога (глазное дно — застойные диски зрительных нервов).',
+        therapy: 'Экстренная госпитализация в неврологическое, нейрохирургическое отделение или ЛОР-стационар (при отогенном абсцессе мозжечка — срочная санирующая операция на ухе с дренированием абсцесса и массивной антибактериальной/дегидратационной терапией). При хронических сосудистых и вертеброгенных лабиринтно-ядерных синдромах — совместное ведение с неврологом.'
+      }
+    ];
+
+    /* 15 ДОПОЛНИТЕЛЬНЫХ МЕТОДОВ ОБСЛЕДОВАНИЯ ДЛЯ ПРИЁМА И ВВК */
+    const DIAGNOSTIC_METHODS = [
+      {
+        num: 1,
+        group: 'audiology',
+        groupLabel: 'Слух и объективная аудиология',
+        title: 'Тональная пороговая и речевая аудиометрия',
+        essence: 'Измерение порогов слышимости по воздушной (125–8000 Гц) и костной (250–4000 Гц) проводимости на аудиометре, а также оценка процента разборчивости речи.',
+        findings: 'Норма: пороги 0–20 дБ, костно-воздушный интервал отсутствует. Патология: при улитковых нарушениях — нисходящая или пологая нейросенсорная кривая (костная и воздушная кривые снижены параллельно); при болезни Меньера в ранней стадии — флюктуирующее снижение на низких и средних частотах; при невриноме VIII нерва — односторонняя асимметрия и резкое падение разборчивости речи.',
+        indications: 'Все пациенты с жалобами на снижение слуха, шум в ухе, головокружение, болезнь Меньера, лабиринтит, НСТ.',
+        contraindications: 'Относительные: невозможность контакта или неадекватное поведение пациента (субъективный метод).',
+        vvkNote: 'Базовый документ для ВВК, но поскольку метод субъективный, при призывной/военной экспертизе обязательно дополняется объективными тестами (ОАЭ, КСВП, импедансометрия).'
+      },
+      {
+        num: 2,
+        group: 'audiology',
+        groupLabel: 'Слух и объективная аудиология',
+        title: 'Надпороговая аудиометрия (выявление ФУНГ — рекруитмент-феномена)',
+        essence: 'Тесты Фаулера, Люшера, SISI-тест, определяющие патологически быстрое нарастание ощущения громкости при небольшом увеличении интенсивности звука.',
+        findings: 'Положительный ФУНГ (почти у 100% больных с поражением рецепторов спирального органа, в т.ч. при болезни Меньера и кохлеарном неврите) указывает на внутриулитковую (рецепторную) локализацию. Отрицательный ФУНГ при односторонней НСТ заставляет подозревать ретрокохлеарный процесс (невриному VIII нерва).',
+        indications: 'Дифференциальная диагностика кохлеарного (рецепторного) и ретрокохлеарного (корешкового) уровня поражения слуха.',
+        contraindications: 'Глухота или резкая тугоухость IV степени на исследуемое ухо.',
+        vvkNote: 'Помогает аргументировать направление пациента на МРТ мостомозжечкового угла при отрицательном ФУНГ или подтвердить рецепторный характер при болезни Меньера.'
+      },
+      {
+        num: 3,
+        group: 'audiology',
+        groupLabel: 'Слух и объективная аудиология',
+        title: 'Акустическая импедансометрия (тимпанометрия + акустический рефлекс)',
+        essence: 'Объективная регистрация податливости барабанной перепонки при изменении давления в слуховом проходе (тимпанометрия) и сокращения стременной мышцы в ответ на громкий звук (рефлексометрия + тест распада рефлекса).',
+        findings: 'Тип «A» исключает патологию среднего уха (подтверждает чистый нейросенсорный характер). При кохлеарном поражении с ФУНГ акустический рефлекс регистрируется при сниженном пороге (феномен Меца); при ретрокохлеарном поражении (невринома VIII нерва) рефлекс отсутствует или быстро истощается (патологический распад рефлекса более чем на 50% за 10 сек).',
+        indications: 'Любая тугоухость, подозрение на болезнь Меньера, кохлеарный неврит, невриному VIII нерва, парез VII нерва.',
+        contraindications: 'Острый наружный отит, гноетечение, свежая травма или перфорация барабанной перепонки.',
+        vvkNote: 'Незаменима на ВВК: полностью объективный метод, не зависит от ответов обследуемого; выявляет скрытую кондуктивную патологию или ретрокохлеарный распад рефлекса.'
+      },
+      {
+        num: 4,
+        group: 'audiology',
+        groupLabel: 'Слух и объективная аудиология',
+        title: 'Отоакустическая эмиссия (ЗВОАЭ и ОАЭПИ на частоте 2f1−f2)',
+        essence: 'Регистрация высокочувствительным микрофоном в наружном слуховом проходе сверхслабых звуковых колебаний, генерируемых подвижностью наружных волосковых клеток улитки.',
+        findings: 'Регистрация нормальной ОАЭ свидетельствует о сохранности наружных волосковых клеток улитки (пороги слуха не хуже 25–30 дБ). Отсутствие ОАЭ при тимпанограмме типа «A» объективно подтверждает поражение рецепторного аппарата улитки.',
+        indications: 'Объективная оценка функции улитки при кохлеарном неврите, болезни Меньера, ототоксическом поражении, экспертизе ВВК.',
+        contraindications: 'Серная пробка, экссудативный/гнойный средний отит, перфорация перепонки, высокий уровень внешнего шума.',
+        vvkNote: 'Ключевой скрининговый метод на ВВК при подозрении на симуляцию или аггравацию тугоухости: если пациент заявляет о глухоте, а ЗВОАЭ/ОАЭПИ чётко регистрируются при тимпанограмме «A», кохлеарная глухота исключается.'
+      },
+      {
+        num: 5,
+        group: 'audiology',
+        groupLabel: 'Слух и объективная аудиология',
+        title: 'Коротколатентные слуховые вызванные потенциалы (КСВП / СВП)',
+        essence: 'Компьютерная регистрация биоэлектрических потенциалов слухового нерва и ствола мозга (пики I–V) в первые 10 мс после подачи звуковых щелчков.',
+        findings: 'Позволяет объективно определить пороги слуха (с точностью до 10 дБ) и оценить время проведения импульса по VIII нерву и стволу (интервал I–V). Удлинение латентности V пика и межпикового интервала I–V (>4,4 мс или межушная разница >0,2–0,4 мс) — признак ретрокохлеарного поражения (невриномы VIII нерва).',
+        indications: 'Экспертиза ВВК, расхождение субъективной аудиометрии и ОАЭ, односторонняя НСТ, подозрение на невриному VIII нерва и стволовые нарушения.',
+        contraindications: 'Абсолютных нет (требуется спокойное расслабленное состояние без мышечных артефактов).',
+        vvkNote: '«Золотой стандарт» объективизации порогов слуха для военно-врачебной комиссии. При отсутствии прибора в городе пациента направляют в областной или республиканский сурдологический центр.'
+      },
+      {
+        num: 6,
+        group: 'functional',
+        groupLabel: 'Нагрузочные, функциональные и смежные',
+        title: 'Дегидратационный тест (глицерол-тест / фуросемид-тест)',
+        essence: 'Проведение тональной пороговой аудиометрии до приёма осмотического диуретика (глицерол 1,5 г/кг внутрь с фруктовым соком или фуросемид/лазикс) и повторно через 2–3 часа.',
+        findings: 'Понижение порогов слышимости (улучшение слуха) на речевых частотах на 10 дБ и более (или прирост разборчивости речи ≥12%) объективно подтверждает наличие обратимого эндолимфатического гидропса (болезнь Меньера).',
+        indications: 'Подтверждение диагноза болезни Меньера в начальной и выраженной стадиях, выбор тактики лечения.',
+        contraindications: 'Тяжёлая почечная и сердечная недостаточность, декомпенсированный сахарный диабет, глаукома (для глицерола).',
+        vvkNote: 'Высокодоказательный функциональный тест для ВВК, позволяющий документально подтвердить гидропс лабиринта в межприступном периоде.'
+      },
+      {
+        num: 7,
+        group: 'vestibular',
+        groupLabel: 'Вестибулометрия и нистагмография',
+        title: 'Видеонистагмография (ВНГ) и электронистагмография (ЭНГ)',
+        essence: 'Компьютерная запись движений глазных яблок с помощью инфракрасных видеокамер (ВНГ) или регистрации корнеоретинального потенциала (ЭНГ) для количественного анализа нистагма (направление, частота, амплитуда, скорость медленной фазы).',
+        findings: 'Выявляет скрытый спонтанный и позиционный нистагм (при снятии фиксации взора в темноте), объективизирует калорическую, вращательную и оптокинетическую пробы, дифференцирует периферический и центральный нистагм.',
+        indications: 'Болезнь Меньера, вестибулярный нейронит, последствия лабиринтита, головокружения неясного генеза, экспертиза ВВК.',
+        contraindications: 'Острые воспалительные заболевания глаз, тяжёлая офтальмопатология с невозможностью слежения.',
+        vvkNote: 'Переводит визуальную оценку нистагма в строгий графический протокол с цифрами асимметрии лабиринтов, необходимый для заключения ВВК.'
+      },
+      {
+        num: 8,
+        group: 'vestibular',
+        groupLabel: 'Вестибулометрия и нистагмография',
+        title: 'Калорическая проба (водная по Благовещенской или воздушная с ВНГ/ЭНГ)',
+        essence: 'Раздельная температурная стимуляция правого и левого горизонтальных полукружных каналов холодной (25 °C) и тёплой (42–45 °C) водой (100 мл за 30 сек) или воздухом при наклоне головы назад на 60°.',
+        findings: 'По законам Эвальда: холодная вода вызывает ампулофугальный ток эндолимфы и нистагм в <em>противоположную</em> сторону; тёплая вода — ампулопетальный ток и нистагм в <em>исследуемую</em> сторону (в норме 50–70 сек). Асимметрия лабиринтов >20–25% свидетельствует об односторонней гипо- или арефлексии лабиринта.',
+        indications: 'Оценка функции каждого лабиринта в отдельности при болезни Меньера, вестибулярном нейроните, лабиринтите, экспертизе ВВК.',
+        contraindications: 'Перфорация барабанной перепонки и гнойный средний отит (водная проба строго противопоказана — проводят только воздушную калоризацию!).',
+        vvkNote: 'Главный метод раздельной оценки правого и левого лабиринта для ВВК; при наличии сухой перфорации обязательно указывать в направлении необходимость воздушного калоризатора.'
+      },
+      {
+        num: 9,
+        group: 'vestibular',
+        groupLabel: 'Вестибулометрия и нистагмография',
+        title: 'Вращательная проба (кресло Барани / вестибулярный стенд с ВНГ/ЭНГ)',
+        essence: 'Стимуляция горизонтальных полукружных каналов угловым ускорением (10 оборотов за 20 сек при наклоне головы вперёд на 30° с резкой остановкой и регистрацией поствращательного нистагма).',
+        findings: 'В норме после остановки возникает поствращательный нистагм в сторону, противоположную вращению, длительностью 20–30 сек. Сопоставление с калорической пробой позволяет выявить диссоциацию реакций (признак центрального поражения).',
+        indications: 'Оценка суммарной вестибулярной возбудимости, центральных вестибулярных нарушений, профотбор и ВВК.',
+        contraindications: 'Острый вестибулярный криз с рвотой, выраженная сердечно-сосудистая недостаточность, гипертонический криз.',
+        vvkNote: 'Обязательный компонент вестибулярного паспорта при освидетельствовании по статьям расписания болезней, связанным с вестибулярной дисфункцией.'
+      },
+      {
+        num: 10,
+        group: 'functional',
+        groupLabel: 'Нагрузочные, функциональные и смежные',
+        title: 'Прессорная (фистульная) проба',
+        essence: 'Изменение давления воздуха в наружном слуховом проходе (надавливание на козелок, пневматическая воронка Зигле или баллон Политцера) при наблюдении за глазными яблоками.',
+        findings: 'В норме нистагма и головокружения нет. Появление нистагма (чаще в сторону исследуемого уха при сгущении воздуха и в противоположную при разрежении) и системного головокружения — положительный фистульный симптом (узура костной стенки горизонтального полукружного канала).',
+        indications: 'Хронический гнойный средний отит (эпитимпанит, холестеатома), подозрение на ограниченный лабиринтит, перенесённые операции на ухе.',
+        contraindications: 'Выполняют осторожно без чрезмерного давления; при отрицательной пробе фистулу нельзя полностью исключить (она может быть прикрыта холестеатомой или густым гноем).',
+        vvkNote: 'Выполняется непосредственно в кабинете ЛОР-врача; при положительном результате пациент подлежит срочному направлению на КТ височных костей и в ЛОР-стационар.'
+      },
+      {
+        num: 11,
+        group: 'posturo',
+        groupLabel: 'Статика и координация',
+        title: 'Компьютерная стабилометрия (стабилография / постурография)',
+        essence: 'Регистрация колебаний проекции центра давления тела пациента на тензометрическую платформу в сагиттальной и фронтальной плоскостях (тест Ромберга с открытыми/закрытыми глазами, пробы с поворотом головы).',
+        findings: 'Количественно оценивает площадь статокинезиограммы, скорость перемещения центра давления и коэффициент Ромберга. Позволяет на ранней стадии разграничить вестибулярные, проприоцептивные, вертеброгенные и мозжечковые нарушения равновесия.',
+        indications: 'Расстройства равновесия, болезнь Меньера, лабиринтно-ядерные и мозжечковые синдромы, контроль реабилитации, экспертиза ВВК.',
+        contraindications: 'Невозможность пациента самостоятельно стоять без опоры.',
+        vvkNote: 'Объективно документирует степень нарушения функции равновесия при освидетельствовании на ВВК и исключает произвольную симуляцию шаткости.'
+      },
+      {
+        num: 12,
+        group: 'posturo',
+        groupLabel: 'Статика и координация',
+        title: 'Исследование оптокинетического нистагма (ОКН)',
+        essence: 'Оценка непроизвольных следяще-скачкообразных движений глаз при фиксации взгляда на движущихся чёрно-белых полосах вращающегося барабана или экрана ВНГ.',
+        findings: 'В норме ОКН живой, симметричный при движении полос вправо и влево. Выпадение, ослабление или выраженная асимметрия ОКН указывает на центральное поражение ствола мозга, мозжечка или корково-стволовых путей.',
+        indications: 'Дифференциальная диагностика периферического и центрального вестибулярного синдрома, подозрение на мозжечковую или стволовую патологию.',
+        contraindications: 'Выраженное снижение остроты зрения (слепота).',
+        vvkNote: 'Быстрый топический маркёр поражения ЦНС; при нарушении ОКН необходимы консультация невролога и МРТ головного мозга.'
+      },
+      {
+        num: 13,
+        group: 'imaging',
+        groupLabel: 'Лучевая диагностика (КТ/МРТ)',
+        title: 'КТ височных костей высокого разрешения (срезы 1–2 мм в костном режиме)',
+        essence: 'Послойная рентгеновская компьютерная томография пирамид височных костей в аксиальной и коронарной проекциях с высоким пространственным разрешением.',
+        findings: 'Детально визуализирует костные стенки барабанной полости, цепь слуховых косточек, клетки сосцевидного отростка, костную капсулу улитки и полукружных каналов (фистула лабиринта), канал лицевого нерва, холестеатому и переломы пирамиды.',
+        indications: 'ХГСО с головокружением (фистульный симптом), лабиринтит, отогенный парез лицевого нерва, травма височной кости, подготовка к операции.',
+        contraindications: 'Беременность (строго по жизненным показаниям).',
+        vvkNote: 'Метод выбора для оценки костных структур уха при хронических отитах и посттравматических изменениях на ВВК.'
+      },
+      {
+        num: 14,
+        group: 'imaging',
+        groupLabel: 'Лучевая диагностика (КТ/МРТ)',
+        title: 'МРТ головного мозга и мостомозжечкового угла с контрастированием',
+        essence: 'Магнитно-резонансная томография задней черепной ямки, ствола мозга, мозжечка и внутренних слуховых проходов в режимах Т1, Т2, DWI, CISS/FIESTA и с внутривенным контрастированием (гадолиний).',
+        findings: 'Выявляет даже мелкие интраканальные невриномы VIII нерва (от 2–3 мм), ишемические очаги ствола и мозжечка, демиелинизацию, отогенный абсцесс мозжечка, арахноидит ЗЧЯ и нейроваскулярный конфликт.',
+        indications: 'Любая односторонняя или асимметричная НСТ, асимметрия КСВП, распад акустического рефлекса, вертикальный/центральный нистагм, мозжечковая атаксия.',
+        contraindications: 'Несовместимые ферромагнитные имплантаты, кардиостимуляторы (не МР-совместимые), клаустрофобия.',
+        vvkNote: 'Обязательное исследование при односторонней НСТ и подозрении на центральную вестибулопатию; позволяет снять вопрос о пропущенной опухоли ММУ.'
+      },
+      {
+        num: 15,
+        group: 'functional',
+        groupLabel: 'Нагрузочные, функциональные и смежные',
+        title: 'Смежные исследования: УЗДГ БЦА и ПА, рентген/МРТ ШОП, невролог и офтальмолог',
+        essence: 'Дуплексное сканирование брахиоцефальных и позвоночных артерий (с поворотными пробами), лучевая диагностика шейного отдела позвоночника (ШОП), осмотр глазного дна и неврологического статуса.',
+        findings: 'Выявляет вертебробазилярную недостаточность, экстравазальную компрессию позвоночных артерий при нестабильности/остеохондрозе ШОП (лабиринтно-ядерные синдромы), гипертензионные изменения на глазном дне.',
+        indications: 'Головокружение при поворотах/запрокидывании головы, лабиринтно-ядерные синдромы, сочетание с головными болями, подъёмами АД.',
+        contraindications: 'Отсутствуют.',
+        vvkNote: 'Необходимы для разграничения изолированной ЛОР-патологии и неврологических / сосудистых заболеваний при вынесении экспертного заключения ВВК.'
+      }
+    ];
+
+    /* ШАБЛОНЫ КОНСТРУКТОРА НАПРАВЛЕНИЯ НА ДООБСЛЕДОВАНИЕ (ДЛЯ КАРТЫ / ВВК) */
+    const REFERRAL_TEMPLATES = {
+      unilateral_hl: `НАПРАВЛЕНИЕ НА СПЕЦИАЛИЗИРОВАННОЕ СУРДОЛОГИЧЕСКОЕ И ЛУЧЕВОЕ ДООБСЛЕДОВАНИЕ (АМБУЛАТОРНЫЙ ПРИЁМ / ВВК)
+
+Клиническая задача: Односторонняя (асимметричная) нейросенсорная тугоухость и ушной шум неясного генеза.
+Цель дообследования: Дифференциальная диагностика кохлеарного (рецепторного) и ретрокохлеарного уровня поражения, исключение объёмного образования внутреннего слухового прохода / мостомозжечкового угла (невриномы VIII черепного нерва), объективизация порогов слуха для ВВК.
+
+Рекомендуемый объём обследования (в связи с отсутствием специализированного оборудования по месту жительства):
+1. Тональная пороговая и речевая аудиометрия.
+2. Надпороговая аудиометрия (определение ФУНГ / рекруитмент-феномена).
+3. Акустическая импедансометрия (тимпанометрия + регистрация акустического рефлекса и тест распада рефлекса).
+4. Объективная аудиология: отоакустическая эмиссия (ЗВОАЭ / ОАЭПИ) и коротколатентные слуховые вызванные потенциалы (КСВП).
+5. МРТ головного мозга и мостомозжечкового угла (внутренних слуховых проходов) с внутривенным контрастированием (режимы T1, T2, CISS/FIESTA).
+6. Консультация врача-сурдолога-оториноларинголога (по показаниям — невролога).`,
+
+      meniere_attacks: `НАПРАВЛЕНИЕ НА СПЕЦИАЛИЗИРОВАННОЕ ОТОНЕВРОЛОГИЧЕСКОЕ ДООБСЛЕДОВАНИЕ (АМБУЛАТОРНЫЙ ПРИЁМ / ВВК)
+
+Клиническая задача: Рецидивирующие приступы системного (вращательного) головокружения в сочетании с односторонним шумом в ухе и флюктуирующим снижением слуха (подозрение на болезнь Меньера / эндолимфатический гидропс).
+Цель дообследования: Объективное подтверждение эндолимфатического гидропса и односторонней вестибулярной гипорефлексии, исключение ретрокохлеарной патологии, оформление экспертного заключения для ВВК.
+
+Рекомендуемый объём обследования (в связи с отсутствием специализированного оборудования по месту жительства):
+1. Тональная пороговая аудиометрия в динамике + надпороговая аудиометрия (определение ФУНГ).
+2. Дегидратационный тест (глицерол-тест или фуросемид-тест с контролем аудиометрии через 2–3 часа).
+3. Акустическая импедансометрия (тимпанометрия + акустическая рефлексометрия).
+4. Видеонистагмография (ВНГ) или электронистагмография (ЭНГ) с проведением битермальной калорической пробы.
+5. Компьютерная стабилометрия (оценка функции равновесия).
+6. МРТ головного мозга и мостомозжечкового угла с контрастированием (исключение невриномы VIII нерва).
+7. Консультация сурдолога-вестибулолога.`,
+
+      cso_fistula: `НАПРАВЛЕНИЕ НА СРОЧНОЕ ЛУЧЕВОЕ И СТАЦИОНАРНОЕ ОТОХИРУРГИЧЕСКОЕ ОБСЛЕДОВАНИЕ
+
+Клиническая задача: Хронический гнойный средний отит (эпитимпанит / подозрение на холестеатому) с головокружением и нистагмом при изменении давления в наружном слуховом проходе (положительный фистульный симптом — подозрение на ограниченный лабиринтит).
+Цель дообследования: Выявление костной деструкции и фистулы полукружного канала, исключение внутричерепных осложнений, решение вопроса о санирующей операции на среднем ухе.
+
+Рекомендуемый объём обследования:
+1. КТ височных костей высокого разрешения (срезы 1–2 мм в костном режиме).
+2. Тональная пороговая аудиометрия (оценка сохранности кохлеарного резерва перед операцией).
+3. Воздушная калорическая проба с ВНГ/ЭНГ (водная проба противопоказана ввиду перфорации барабанной перепонки!).
+4. При наличии головной боли, лихорадки или неврологических знаков — экстренная МРТ/КТ головного мозга с контрастом и консультация невролога/офтальмолога.
+5. Госпитализация в профильное ЛОР-отделение для санирующего вмешательства.`,
+
+      central_ataxia: `НАПРАВЛЕНИЕ НА ЭКСТРЕННОЕ НЕЙРОВИЗУАЛИЗАЦИОННОЕ И ОТОНЕВРОЛОГИЧЕСКОЕ ОБСЛЕДОВАНИЕ
+
+Клиническая задача: Головокружение, нарушение координации/статики, признаки центрального нистагма и/или мозжечковой атаксии (дисметрия, адиадохокинез, нарушение оптокинетического нистагма).
+Цель дообследования: Исключение острого или объёмного поражения мозжечка, ствола мозга, мостомозжечкового угла и вертебробазилярного бассейна.
+
+Рекомендуемый объём обследования:
+1. Экстренная МРТ головного мозга и задней черепной ямки с контрастированием (режимы DWI, T1, T2, FLAIR).
+2. КТ височных костей (при наличии гнойного среднего отита — исключение отогенного абсцесса мозжечка).
+3. УЗДГ / дуплексное сканирование брахиоцефальных и позвоночных артерий с поворотными пробами.
+4. Видеонистагмография (ВНГ) с оценкой спонтанного, позиционного и оптокинетического нистагма, компьютерная стабилометрия.
+5. Консультация невролога, нейрохирурга и офтальмолога (осмотр глазного дна).`,
+
+      acute_vestibular: `НАПРАВЛЕНИЕ НА ДООБСЛЕДОВАНИЕ ПРИ ОСТРОМ ВЕСТИБУЛЯРНОМ СИНДРОМЕ (ВЕСТИБУЛЯРНЫЙ НЕЙРОНИТ VS ЦЕНТРАЛЬНЫЙ ОЧАГ)
+
+Клиническая задача: Острое длительное системное головокружение со спонтанным нистагмом без снижения слуха и без воспаления среднего уха.
+Цель дообследования: Объективное подтверждение односторонней периферической вестибулярной гипорефлексии, исключение ишемии ствола мозга/мозжечка, документальное оформление для ВВК.
+
+Рекомендуемый объём обследования:
+1. Тональная пороговая аудиометрия и импедансометрия (документальное подтверждение сохранности слуха).
+2. Видеонистагмография (ВНГ) и битермальная калорическая проба (выявление одностороннего выпадения возбудимости лабиринта).
+3. Компьютерная стабилометрия в динамике компенсации.
+4. МРТ головного мозга (при сосудистых факторах риска или неполном регрессе симптомов — исключение инфаркта в вертебробазилярном бассейне).
+5. Консультация отоневролога / невролога.`,
+
+      vvk_aggravation: `НАПРАВЛЕНИЕ НА ОБЪЕКТИВНУЮ АУДИОЛОГИЧЕСКУЮ И ВЕСТИБУЛОЛОГИЧЕСКУЮ ЭКСПЕРТИЗУ (ВВК)
+
+Клиническая задача: Военно-врачебная экспертиза при жалобах на одностороннее/двустороннее снижение слуха и/или головокружение и шаткость при отсутствии грубой органической патологии на первичном осмотре (необходимость исключения аггравации / симуляции и объективизации функционального состояния).
+Цель дообследования: Получение независимых от ответов обследуемого электрофизиологических и постурографических протоколов для вынесения экспертного заключения ВВК.
+
+Рекомендуемый объём обследования (в специализированном сурдологическом / экспертном центре):
+1. Акустическая импедансометрия (тимпанометрия + регистрация порогов акустического рефлекса стременной мышцы).
+2. Отоакустическая эмиссия (ЗВОАЭ и ОАЭПИ на частоте 2f1−f2).
+3. Коротколатентные слуховые вызванные потенциалы (КСВП) с определением объективных порогов слуха.
+4. Видеонистагмография (ВНГ) с битермальной калорической и вращательной пробами (вестибулярный паспорт).
+5. Компьютерная стабилометрия с функциональными пробами (открытые/закрытые глаза, поворот головы).`
+    };
+
+    /* СИТУАЦИОННЫЕ ЗАДАЧИ (ПРИЁМ И ВВК) */
+    const CLINICAL_CASES = [
+      {
+        id: 'case1',
+        badge: 'Экспертиза ВВК • Слух',
+        title: 'Задача 1. Призывник на ВВК с жалобами на одностороннюю глухоту справа',
+        vignette: 'Призывник 20 лет на комиссии ВВК предъявляет жалобы на отсутствие слуха на правое ухо в течение последнего года. При отоскопии: барабанные перепонки с обеих сторон серые, блестящие, опознавательные знаки чёткие. При речевой акуметрии заявляет, что не слышит даже крик у правого уха, при опыте Вебера утверждает, что «звук нигде не слышит».',
+        step1: 'Первичная оценка: субъективные ответы противоречивы (отсутствие латерализации опыта Вебера в здоровое ухо при односторонней тугоухости нехарактерно). Однако врач не имеет права выставить диагноз без объективного подтверждения или исключения как симуляции, так и редкой ретрокохлеарной патологии (невриномы VIII нерва).',
+        step2: 'Алгоритм направления на дообследование (если приборов нет в городе): направить в сурдологический центр на: 1) тимпанометрию + акустическую рефлексометрию; 2) отоакустическую эмиссию (ЗВОАЭ / ОАЭПИ); 3) коротколатентные слуховые вызванные потенциалы (КСВП) с определением порогов; 4) при выявлении реального снижения по КСВП/ОАЭ — МРТ мостомозжечкового угла с контрастом.',
+        step3: 'Интерпретация для ВВК: регистрация нормальной тимпанограммы типа «A», акустических рефлексов, ЗВОАЭ/ОАЭПИ и нормальных порогов V пика по КСВП объективно опровергает кохлеарную глухоту (аггравация). Если же ОАЭ отсутствует, а пороги КСВП повышены — диагноз НСТ объективно доказан и освидетельствуется по соответствующей статье.'
+      },
+      {
+        id: 'case2',
+        badge: 'Амбулаторный приём • Гидропс',
+        title: 'Задача 2. Пациентка с триадой Меньера в межприступном периоде',
+        vignette: 'Пациентка 38 лет обратилась в межприступный период с жалобами на повторяющиеся раз в 2–3 недели приступы сильного вращательного головокружения по 3–4 часа с рвотой, звон в левом ухе и снижение слуха слева, которое после приступа частично улучшается. При осмотре: отоскопия в норме, спонтанного нистагма на момент осмотра нет, в позе Ромберга устойчива.',
+        step1: 'Клинический диагноз: классическая триада болезни Меньера (эндолимфатический гидропс) в стадии выраженных клинических проявлений, межприступный период (отсутствие спонтанного нистагма вне криза — типичный признак, отличающий её от центральных процессов).',
+        step2: 'План обследования: тональная пороговая аудиометрия (ожидается низкочастотная или пологая НСТ слева), надпороговая аудиометрия (положительный ФУНГ), дегидратационный глицерол-тест (улучшение порогов на ≥10 дБ через 2–3 ч), ВНГ с битермальной калорической пробой (левосторонняя гипорефлексия) и МРТ ММУ с контрастом для исключения невриномы VIII нерва.',
+        step3: 'Тактика ведения: бессолевая диета, курсовая терапия бетагистином (бетасерком), стугерон / кавинтон, венотоники (детралекс), витамины группы B, стабилотренинг; выдача памятки по купированию острого приступа (покой, антигистаминные/противорвотные, дегидратация).'
+      },
+      {
+        id: 'case3',
+        badge: 'Неотложная ЛОР-помощь • ХГСО',
+        title: 'Задача 3. Больной ХГСО с головокружением и нистагмом при нажатии на козелок',
+        vignette: 'Мужчина 44 лет с хроническим правосторонним эпитимпанитом жалуется на появление кратковременного сильного головокружения и ощущение «толчка предметов в сторону» при чистке правого уха ватной палочкой или надавливании на козелок. При отоскопии в верхнезаднем отделе барабанной перепонки — краевая перфорация и белесоватые чешуйки холестеатомы.',
+        step1: 'Синдром и топика: тимпаногенный ограниченный лабиринтит с положительным фистульным (прессорным) симптомом — холестеатома разрушила костную капсулу правого горизонтального полукружного канала.',
+        step2: 'Действия врача: 1) НЕ промывать ухо! 2) Аккуратно проверить прессорную пробу; 3) Срочно направить на КТ височных костей высокого разрешения (срезы 1–2 мм в костном режиме) и аудиометрию; 4) Госпитализировать в ЛОР-стационар.',
+        step3: 'Лечебная тактика: антибактериальная терапия без ототоксических препаратов, дегидратация и санирующая операция на среднем ухе (радикальная операция / аттикоантротомия) с щадящим удалением холестеатомы в области фистулы без её выскабливания.'
+      },
+      {
+        id: 'case4',
+        badge: 'Красный флаг • ЦНС',
+        title: 'Задача 4. Пациент с головокружением, вертикальным нистагмом и промахиванием',
+        vignette: 'Мужчина 56 лет обратился с жалобами на выраженную шаткость при ходьбе, головокружение и тошноту в течение суток. Слух не снижен, отоскопия без патологии. При осмотре: выявлен вертикальный нистагм при взгляде вверх и крупноразмашистый горизонтальный нистагм, меняющий направление при взгляде вправо и влево; при пальценосовой пробе — грубое промахивание и интенционное дрожание левой рукой, адиадохокинез слева.',
+        step1: 'Топическая диагностика: центральное поражение задней черепной ямки / левого полушария мозжечка и стволовых структур (на это указывают вертикальный и двусторонний нистагм, односторонняя мозжечковая дисметрия, интенционный тремор и адиадохокинез при сохранном слухе).',
+        step2: 'Алгоритм действий: амбулаторное лечение противопоказано! Требуются экстренная МРТ головного мозга и задней черепной ямки (режим DWI для исключения ишемического инсульта мозжечка/ствола + контраст), УЗДГ брахиоцефальных и позвоночных артерий, осмотр глазного дна.',
+        step3: 'Маршрутизация: немедленный вызов бригады СМП и экстренная госпитализация в неврологическое (сосудистое) или нейрохирургическое отделение.'
+      }
+    ];
+
+    /* 8 КРАСНЫХ ФЛАГОВ */
+    const RED_FLAGS_LIST = [
+      'Вертикальный, диагональный или меняющий направление нистагм, либо выпадение оптокинетического нистагма (признак поражения ствола мозга / мозжечка)',
+      'Мозжечковая атаксия: дисметрия, интенционный тремор, адиадохокинез, грубое падение в позе Ромберга, не зависящее от поворота головы',
+      'Очаговая неврологическая симптоматика: диплопия, косоглазие, дизартрия, дисфагия, асимметрия лица, гемипарез или нарушение чувствительности',
+      'Внезапная (в течение часов/суток) односторонняя или двусторонняя нейросенсорная тугоухость («золотое окно» для экстренной сосудисто-стероидной терапии)',
+      'Положительный фистульный (прессорный) симптом или выраженное системное головокружение на фоне острого или хронического гнойного среднего отита',
+      'Отогенный периферический парез или паралич лицевого нерва (признак деструкции канала VII нерва / некротического лабиринтита)',
+      'Сильная распирающая головная боль, повторная рвота, лихорадка с ознобом, ригидность затылочных мышц или угнетение сознания (исключить менингит, абсцесс мозга/мозжечка, тромбоз синуса)',
+      'Отёк и болезненность в заушной области с оттопыриванием ушной раковины и нависанием задневерхней стенки слухового прохода (мастоидит / субпериостальный абсцесс)'
+    ];
+
+    /* ========================================================================
+       СОСТОЯНИЕ ПРИЛОЖЕНИЯ И РЕНДЕРИНГ
+       ======================================================================== */
+    const appState = {
+      theme: localStorage.getItem('lor_vvk_theme') || 'light',
+      activeNosologyId: 'meniere',
+      activeMethodGroup: 'all',
+      selectedReferralKey: 'unilateral_hl',
+      searchQuery: '',
+      checkedFlags: new Set()
+    };
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function hl(text) {
+      const safe = escapeHtml(text);
+      const q = appState.searchQuery.trim();
+      if (!q) return safe;
+      const esc = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return safe.replace(new RegExp(`(${esc})`, 'gi'), '<mark class="hl">$1</mark>');
+    }
+
+    function showToast(msg) {
+      const bar = document.getElementById('toastBar');
+      const txt = document.getElementById('toastMessage');
+      txt.textContent = msg;
+      bar.classList.add('visible');
+    }
+
+    function applyTheme(theme) {
+      appState.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      try {
+        localStorage.setItem('lor_vvk_theme', theme);
+      } catch (e) {}
+      document.getElementById('themeBtnText').textContent =
+        theme === 'dark' ? 'Светлая тема' : 'Тёмная тема';
+    }
+
+    /* Рендер Раздела 2: Селектор нозологий */
+    function renderNosologySelector() {
+      const tabsEl = document.getElementById('nosologyTabs');
+      const panelEl = document.getElementById('nosologyPanel');
+
+      tabsEl.innerHTML = NOSOLOGIES.map((n) => {
+        const active = n.id === appState.activeNosologyId;
+        return `<button type="button" class="tab-btn ${active ? 'active' : ''}" data-nosology="${n.id}" role="tab" aria-selected="${active}">${escapeHtml(n.tab)}</button>`;
+      }).join('');
+
+      const cur = NOSOLOGIES.find((n) => n.id === appState.activeNosologyId) || NOSOLOGIES[0];
+      panelEl.innerHTML = `
+        <div class="nosology-panel-head">
+          <h3 class="nosology-panel-title">${hl(cur.title)}</h3>
+          <span class="badge badge-vvk">${escapeHtml(cur.badge)}</span>
+        </div>
+        <div class="nosology-grid">
+          <div class="nosology-cell">
+            <h4>1. Патогенез и клиническая картина</h4>
+            <p>${hl(cur.pathogenesis)}</p>
+          </div>
+          <div class="nosology-cell">
+            <h4>2. Что врач видит при первичном осмотре</h4>
+            <ul>
+              ${cur.exam.map((item) => `<li>${hl(item)}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="nosology-cell vvk-focus">
+            <h4>3. Обязательные и дополнительные методы (приём / ВВК)</h4>
+            <p><strong>На месте в кабинете:</strong> ${hl(cur.diagnosticsLocal)}</p>
+            <p><strong>Направление в центр / для ВВК:</strong> ${hl(cur.diagnosticsCenter)}</p>
+          </div>
+          <div class="nosology-cell">
+            <h4>4. Тактика ведения и препараты</h4>
+            <p>${hl(cur.therapy)}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    /* Рендер Раздела 4: 15 методов обследования + сводная таблица */
+    function renderDiagnosticMethods() {
+      const gridEl = document.getElementById('methodsGrid');
+      const tbodyEl = document.getElementById('methodsSummaryTableBody');
+      const q = appState.searchQuery.trim().toLowerCase();
+
+      const filtered = DIAGNOSTIC_METHODS.filter((m) => {
+        const matchGroup = appState.activeMethodGroup === 'all' || m.group === appState.activeMethodGroup;
+        if (!matchGroup) return false;
+        if (!q) return true;
+        const blob = `${m.title} ${m.groupLabel} ${m.essence} ${m.findings} ${m.indications} ${m.contraindications} ${m.vvkNote}`.toLowerCase();
+        return blob.includes(q);
+      });
+
+      if (filtered.length === 0) {
+        gridEl.innerHTML = `<div class="subcard" style="grid-column:1/-1;"><p>По текущему фильтру и поисковому запросу методов не найдено. Сбросьте поиск или выберите «Все методы (15)».</p></div>`;
+      } else {
+        gridEl.innerHTML = filtered.map((m) => `
+          <article class="method-card">
+            <div>
+              <div class="method-card-top">
+                <span class="method-num">${m.num}</span>
+                <h3 class="method-title">${hl(m.title)}</h3>
+              </div>
+              <div style="margin:7px 0 9px;">
+                <span class="badge badge-teal">${escapeHtml(m.groupLabel)}</span>
+              </div>
+              <div class="method-meta">
+                <div><strong>Суть методики:</strong> ${hl(m.essence)}</div>
+                <div><strong>Норма и патология:</strong> ${hl(m.findings)}</div>
+                <div><strong>Показания:</strong> ${hl(m.indications)}</div>
+                <div><strong>Особенности / противопоказания:</strong> ${hl(m.contraindications)}</div>
+              </div>
+            </div>
+            <div class="vvk-note">
+              <strong>Значимость для ВВК и маршрутизации:</strong> ${hl(m.vvkNote)}
+            </div>
+          </article>
+        `).join('');
+      }
+
+      tbodyEl.innerHTML = filtered.map((m) => `
+        <tr>
+          <td>${m.num}. ${hl(m.title)}</td>
+          <td>${hl(m.findings)}</td>
+          <td>${hl(m.indications)}</td>
+          <td>${hl(m.vvkNote)}</td>
+        </tr>
+      `).join('');
+    }
+
+    /* Рендер Раздела 6: Ситуационные задачи */
+    function renderCases() {
+      const container = document.getElementById('casesList');
+      container.innerHTML = CLINICAL_CASES.map((c) => `
+        <article class="case-card searchable-item">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <h3 style="margin:0;font-size:16px;font-weight:800;">${hl(c.title)}</h3>
+            <span class="badge badge-primary">${escapeHtml(c.badge)}</span>
+          </div>
+          <div class="case-vignette">${hl(c.vignette)}</div>
+          <div class="case-actions">
+            <button type="button" class="btn" data-toggle-answer="${c.id}-1">Шаг 1: Клинико-топическая оценка</button>
+            <button type="button" class="btn" data-toggle-answer="${c.id}-2">Шаг 2: Дополнительные методы (ВВК / центр)</button>
+            <button type="button" class="btn" data-toggle-answer="${c.id}-3">Шаг 3: Тактика и заключение</button>
+          </div>
+          <div id="${c.id}-1" class="case-answer"><strong>Шаг 1:</strong> ${hl(c.step1)}</div>
+          <div id="${c.id}-2" class="case-answer"><strong>Шаг 2:</strong> ${hl(c.step2)}</div>
+          <div id="${c.id}-3" class="case-answer"><strong>Шаг 3:</strong> ${hl(c.step3)}</div>
+        </article>
+      `).join('');
+    }
+
+    /* Рендер чек-листа красных флагов */
+    function renderRedFlags() {
+      const grid = document.getElementById('redFlagsGrid');
+      grid.innerHTML = RED_FLAGS_LIST.map((text, idx) => {
+        const checked = appState.checkedFlags.has(idx);
+        return `
+          <label class="flag-item ${checked ? 'checked' : ''}">
+            <input type="checkbox" data-flag-idx="${idx}" ${checked ? 'checked' : ''} />
+            <span>${hl(text)}</span>
+          </label>
+        `;
+      }).join('');
+
+      const cnt = appState.checkedFlags.size;
+      document.getElementById('flagCountText').textContent = `Выявлено тревожных признаков: ${cnt} из ${RED_FLAGS_LIST.length}`;
+      const actionEl = document.getElementById('flagActionText');
+      if (cnt > 0) {
+        actionEl.style.color = 'var(--danger)';
+        actionEl.textContent = 'ВНИМАНИЕ! Показана экстренная госпитализация (ЛОР-стационар / неврология / нейрохирургия) и экстренная КТ/МРТ!';
+      } else {
+        actionEl.style.color = 'var(--text-muted)';
+        actionEl.textContent = 'Тревожные признаки не отмечены.';
+      }
+    }
+
+    /* Живой поиск по всему справочнику */
+    function applyLiveSearch() {
+      const q = appState.searchQuery.trim().toLowerCase();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      clearBtn.classList.toggle('visible', q.length > 0);
+
+      renderNosologySelector();
+      renderDiagnosticMethods();
+      renderCases();
+      renderRedFlags();
+
+      // Фильтрация карточек в разделах 1 и 5
+      document.querySelectorAll('.searchable-item').forEach((item) => {
+        if (!q) {
+          item.classList.remove('hidden-by-search');
+        } else {
+          const match = item.textContent.toLowerCase().includes(q);
+          item.classList.toggle('hidden-by-search', !match);
+        }
+      });
+
+      // Фильтрация строк в таблице нистагмов
+      document.querySelectorAll('#sec-nystagmus tbody tr').forEach((row) => {
+        if (!q) {
+          row.classList.remove('hidden-by-search');
+        } else {
+          const match = row.textContent.toLowerCase().includes(q);
+          row.classList.toggle('hidden-by-search', !match);
+        }
+      });
+    }
+
+    function updateReferralOutput() {
+      const select = document.getElementById('syndromeSelect');
+      const output = document.getElementById('referralOutput');
+      appState.selectedReferralKey = select.value;
+      output.value = REFERRAL_TEMPLATES[appState.selectedReferralKey] || '';
+    }
+
+    function copyTextSafe(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Не удалось скопировать автоматически — выделите текст вручную.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    /* ========================================================================
+       ИНИЦИАЛИЗАЦИЯ И ОБРАБОТЧИКИ СОБЫТИЙ
+       ======================================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      applyTheme(appState.theme);
+      renderNosologySelector();
+      renderDiagnosticMethods();
+      updateReferralOutput();
+      renderCases();
+      renderRedFlags();
+
+      // Переключатель темы
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        applyTheme(appState.theme === 'dark' ? 'light' : 'dark');
+      });
+
+      // Живой поиск
+      const searchInput = document.getElementById('globalSearch');
+      searchInput.addEventListener('input', (e) => {
+        appState.searchQuery = e.target.value;
+        applyLiveSearch();
+      });
+
+      document.getElementById('clearSearchBtn').addEventListener('click', () => {
+        searchInput.value = '';
+        appState.searchQuery = '';
+        applyLiveSearch();
+      });
+
+      // Копировать HTML-код
+      document.getElementById('copyCodeBtn').addEventListener('click', () => {
+        const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        copyTextSafe(fullHtml, 'Полный автономный HTML-код справочника скопирован в буфер обмена!');
+      });
+
+      // Скачать inner-ear.html
+      document.getElementById('downloadHtmlBtn').addEventListener('click', () => {
+        const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'inner-ear.html';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('Файл inner-ear.html сохранён. Вы можете сразу загрузить его в корень репозитория GitHub Pages.');
+      });
+
+      document.getElementById('toastCloseBtn').addEventListener('click', () => {
+        document.getElementById('toastBar').classList.remove('visible');
+      });
+
+      // Конструктор направления ВВК
+      document.getElementById('syndromeSelect').addEventListener('change', updateReferralOutput);
+      document.getElementById('copyReferralBtn').addEventListener('click', () => {
+        const text = document.getElementById('referralOutput').value;
+        copyTextSafe(text, 'Текст направления на дообследование (для амбулаторной карты / ВВК) скопирован!');
+      });
+
+      // Делегирование кликов по табам, фильтрам и задачам
+      document.addEventListener('click', (e) => {
+        const nosBtn = e.target.closest('[data-nosology]');
+        if (nosBtn) {
+          appState.activeNosologyId = nosBtn.getAttribute('data-nosology');
+          renderNosologySelector();
+          return;
+        }
+
+        const pillBtn = e.target.closest('.pill-btn[data-group]');
+        if (pillBtn) {
+          appState.activeMethodGroup = pillBtn.getAttribute('data-group');
+          document.querySelectorAll('.pill-btn[data-group]').forEach((b) => {
+            b.classList.toggle('active', b === pillBtn);
+          });
+          renderDiagnosticMethods();
+          return;
+        }
+
+        const ansBtn = e.target.closest('[data-toggle-answer]');
+        if (ansBtn) {
+          const targetId = ansBtn.getAttribute('data-toggle-answer');
+          const box = document.getElementById(targetId);
+          if (box) box.classList.toggle('open');
+          return;
+        }
+
+        if (e.target.closest('#expandAllCasesBtn')) {
+          document.querySelectorAll('.case-answer').forEach((el) => el.classList.add('open'));
+          return;
+        }
+
+        if (e.target.closest('#collapseAllCasesBtn')) {
+          document.querySelectorAll('.case-answer').forEach((el) => el.classList.remove('open'));
+          return;
+        }
+      });
+
+      // Чек-лист красных флагов
+      document.addEventListener('change', (e) => {
+        const cb = e.target.closest('input[data-flag-idx]');
+        if (cb) {
+          const idx = Number(cb.getAttribute('data-flag-idx'));
+          if (cb.checked) appState.checkedFlags.add(idx);
+          else appState.checkedFlags.delete(idx);
+          renderRedFlags();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
